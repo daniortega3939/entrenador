@@ -103,9 +103,9 @@
   }
 
   // ---------------------------------------------------------------- piezas
-  const animacion = (ej, clase = '') => (ej.imgs.length > 1
-    ? `<div class="anim ${clase}"><img src="${ej.imgs[0]}" alt=""><img class="b" src="${ej.imgs[1]}" alt=""></div>`
-    : `<div class="anim ${clase}"><img src="${ej.imgs[0]}" alt=""></div>`);
+  const animacion = (ej, clase = '') => (window.Figuras && Figuras.hay(ej.clave)
+    ? `<div class="anim fig ${clase}"><svg data-fig="${ej.clave}" aria-label="${esc(ej.nombre)}"></svg></div>`
+    : `<div class="anim ${clase}"><img src="${ej.imgs[0]}" alt="">${ej.imgs[1] ? `<img class="b" src="${ej.imgs[1]}" alt="">` : ''}</div>`);
   const chip = (m, sec) => `<div class="chip"><div class="chip-label"><i class="punto" style="background:${sec ? '#ff9f0a' : '#fa114f'}"></i>${esc(D.musculos[m].nombre)}</div></div>`;
   const item = ({ href, media = '', titulo, sub = '', after = '', texto = '', attrs = '', liClase = '' }) => `<li class="${liClase}">${href
     ? `<a href="${href}" class="item-link item-content" ${attrs}>` : `<div class="item-content" ${attrs}>`}
@@ -435,7 +435,7 @@
         <li><label class="item-link list-button">Recuperar copia<input type="file" accept="application/json,.json" id="importar" hidden></label></li>
         <li><a href="#" class="item-link list-button color-red" data-borrar-todo>Borrar todos los datos</a></li></ul></div>
       <div class="block creditos">Tus datos solo se guardan en este iPhone. Interfaz: Framework7 (MIT). Modelo 3D: BodyParts3D, © The Database Center for Life Science (CC BY 4.0).
-        Dibujos: Everkinetic (CC BY-SA 4.0). Orientativo: no sustituye a un profesional si tienes lesiones.</div>`;
+        Figuras animadas propias; dibujos de los PDF: Everkinetic (CC BY-SA 4.0). Orientativo: no sustituye a un profesional si tienes lesiones.</div>`;
     return { titulo: 'Ajustes', atras: true, html };
   }
 

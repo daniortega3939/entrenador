@@ -3483,6 +3483,7 @@ window.DATOS = {
  ],
  "ejercicios": {
   "abductora": {
+   "clave": "abductora",
    "nombre": "Abducción de cadera en máquina",
    "equipo": "Máquina abductora",
    "principal": [
@@ -3501,6 +3502,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_abductora.webp"
   },
   "aperturas_manc": {
+   "clave": "aperturas_manc",
    "nombre": "Aperturas con mancuernas",
    "equipo": "Mancuernas y banco plano",
    "principal": [
@@ -3522,6 +3524,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_aperturas_manc.webp"
   },
   "bulgara": {
+   "clave": "bulgara",
    "nombre": "Sentadilla búlgara",
    "equipo": "Mancuernas o barra y banco",
    "principal": [
@@ -3545,6 +3548,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_bulgara.webp"
   },
   "cruce_poleas": {
+   "clave": "cruce_poleas",
    "nombre": "Cruce de poleas",
    "equipo": "Poleas altas",
    "principal": [
@@ -3566,6 +3570,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_cruce_poleas.webp"
   },
   "crunch_polea": {
+   "clave": "crunch_polea",
    "nombre": "Crunch en polea",
    "equipo": "Polea alta con cuerda",
    "principal": [
@@ -3586,6 +3591,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_crunch_polea.webp"
   },
   "curl_ez": {
+   "clave": "curl_ez",
    "nombre": "Curl con barra EZ",
    "equipo": "Barra EZ",
    "principal": [
@@ -3607,6 +3613,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_curl_ez.webp"
   },
   "curl_fem_sentado": {
+   "clave": "curl_fem_sentado",
    "nombre": "Curl femoral sentado",
    "equipo": "Máquina de curl femoral sentado",
    "principal": [
@@ -3627,6 +3634,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_curl_fem_sentado.webp"
   },
   "curl_fem_tumbado": {
+   "clave": "curl_fem_tumbado",
    "nombre": "Curl femoral tumbado",
    "equipo": "Máquina de curl femoral tumbado",
    "principal": [
@@ -3647,6 +3655,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_curl_fem_tumbado.webp"
   },
   "curl_inclinado": {
+   "clave": "curl_inclinado",
    "nombre": "Curl inclinado con mancuernas",
    "equipo": "Mancuernas y banco a 45-60°",
    "principal": [
@@ -3668,6 +3677,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_curl_inclinado.webp"
   },
   "curl_manc": {
+   "clave": "curl_manc",
    "nombre": "Curl de bíceps con mancuernas",
    "equipo": "Mancuernas",
    "principal": [
@@ -3689,6 +3699,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_curl_manc.webp"
   },
   "curl_martillo": {
+   "clave": "curl_martillo",
    "nombre": "Curl martillo",
    "equipo": "Mancuernas",
    "principal": [
@@ -3710,6 +3721,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_curl_martillo.webp"
   },
   "dominadas": {
+   "clave": "dominadas",
    "nombre": "Dominadas",
    "equipo": "Barra de dominadas (asistida si hace falta)",
    "principal": [
@@ -3733,6 +3745,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_dominadas.webp"
   },
   "elev_laterales": {
+   "clave": "elev_laterales",
    "nombre": "Elevaciones laterales con mancuernas",
    "equipo": "Mancuernas",
    "principal": [
@@ -3754,6 +3767,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_elev_laterales.webp"
   },
   "elev_piernas": {
+   "clave": "elev_piernas",
    "nombre": "Elevaciones de piernas en banco",
    "equipo": "Banco plano",
    "principal": [
@@ -3775,6 +3789,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_elev_piernas.webp"
   },
   "encogimientos": {
+   "clave": "encogimientos",
    "nombre": "Encogimientos con mancuernas",
    "equipo": "Mancuernas",
    "principal": [
@@ -3795,6 +3810,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_encogimientos.webp"
   },
   "ext_cuadriceps": {
+   "clave": "ext_cuadriceps",
    "nombre": "Extensión de cuádriceps",
    "equipo": "Máquina de extensiones",
    "principal": [
@@ -3813,6 +3829,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_ext_cuadriceps.webp"
   },
   "fondos_pecho": {
+   "clave": "fondos_pecho",
    "nombre": "Fondos en paralelas",
    "equipo": "Paralelas (lastre opcional)",
    "principal": [
@@ -3835,6 +3852,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_fondos_pecho.webp"
   },
   "gemelos_pie": {
+   "clave": "gemelos_pie",
    "nombre": "Elevación de talones de pie",
    "equipo": "Máquina de gemelos de pie",
    "principal": [
@@ -3855,6 +3873,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_gemelos_pie.webp"
   },
   "gemelos_sentado": {
+   "clave": "gemelos_sentado",
    "nombre": "Elevación de talones sentado",
    "equipo": "Máquina de gemelo sentado",
    "principal": [
@@ -3875,6 +3894,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_gemelos_sentado.webp"
   },
   "hack_squat": {
+   "clave": "hack_squat",
    "nombre": "Sentadilla hack en máquina",
    "equipo": "Máquina hack",
    "principal": [
@@ -3897,6 +3917,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_hack_squat.webp"
   },
   "hip_thrust": {
+   "clave": "hip_thrust",
    "nombre": "Hip thrust con barra",
    "equipo": "Barra, banco y almohadilla",
    "principal": [
@@ -3919,6 +3940,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_hip_thrust.webp"
   },
   "jalon_neutro": {
+   "clave": "jalon_neutro",
    "nombre": "Jalón al pecho con triángulo",
    "equipo": "Polea alta con triángulo",
    "principal": [
@@ -3941,6 +3963,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_jalon_neutro.webp"
   },
   "jalon_supino": {
+   "clave": "jalon_supino",
    "nombre": "Jalón al pecho con agarre supino",
    "equipo": "Polea alta con barra",
    "principal": [
@@ -3962,6 +3985,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_jalon_supino.webp"
   },
   "pajaro": {
+   "clave": "pajaro",
    "nombre": "Pájaro tumbado (elevación posterior)",
    "equipo": "Mancuernas y banco",
    "principal": [
@@ -3983,6 +4007,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_pajaro.webp"
   },
   "pajaro_polea": {
+   "clave": "pajaro_polea",
    "nombre": "Elevación posterior en polea",
    "equipo": "Polea baja o cruce de poleas",
    "principal": [
@@ -4003,6 +4028,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_pajaro_polea.webp"
   },
   "patada_polea": {
+   "clave": "patada_polea",
    "nombre": "Patada de glúteo en polea",
    "equipo": "Polea baja con tobillera",
    "principal": [
@@ -4023,7 +4049,27 @@ window.DATOS = {
    ],
    "mapa": "img/mapa/ej_patada_polea.webp"
   },
+  "patada_triceps": {
+   "clave": "patada_triceps",
+   "nombre": "Patada de tríceps con mancuerna",
+   "equipo": "Mancuerna y banco",
+   "principal": [
+    "triceps"
+   ],
+   "secundario": [],
+   "claves": [
+    "Brazo pegado al cuerpo y paralelo al suelo.",
+    "Extiende el codo del todo y aprieta un segundo."
+   ],
+   "nota_img": "",
+   "imgs": [
+    "img/ej/0204-relaxation.svg",
+    "img/ej/0204-tension.svg"
+   ],
+   "mapa": "img/mapa/ej_patada_triceps.webp"
+  },
   "peso_muerto": {
+   "clave": "peso_muerto",
    "nombre": "Peso muerto con barra",
    "equipo": "Barra y discos",
    "principal": [
@@ -4049,6 +4095,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_peso_muerto.webp"
   },
   "plancha_lateral": {
+   "clave": "plancha_lateral",
    "nombre": "Plancha lateral",
    "equipo": "Esterilla",
    "principal": [
@@ -4070,6 +4117,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_plancha_lateral.webp"
   },
   "prensa": {
+   "clave": "prensa",
    "nombre": "Prensa de piernas",
    "equipo": "Máquina de prensa",
    "principal": [
@@ -4092,6 +4140,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_prensa.webp"
   },
   "press_banca": {
+   "clave": "press_banca",
    "nombre": "Press de banca con barra",
    "equipo": "Barra y banco plano",
    "principal": [
@@ -4114,6 +4163,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_press_banca.webp"
   },
   "press_banca_manc": {
+   "clave": "press_banca_manc",
    "nombre": "Press de banca con mancuernas",
    "equipo": "Mancuernas y banco plano",
    "principal": [
@@ -4136,6 +4186,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_press_banca_manc.webp"
   },
   "press_frances": {
+   "clave": "press_frances",
    "nombre": "Press francés con barra",
    "equipo": "Barra EZ y banco plano",
    "principal": [
@@ -4155,6 +4206,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_press_frances.webp"
   },
   "press_incl_smith": {
+   "clave": "press_incl_smith",
    "nombre": "Press inclinado en multipower",
    "equipo": "Multipower y banco a 30°",
    "principal": [
@@ -4176,6 +4228,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_press_incl_smith.webp"
   },
   "press_inclinado_manc": {
+   "clave": "press_inclinado_manc",
    "nombre": "Press inclinado con mancuernas",
    "equipo": "Mancuernas y banco a 30°",
    "principal": [
@@ -4198,6 +4251,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_press_inclinado_manc.webp"
   },
   "press_militar": {
+   "clave": "press_militar",
    "nombre": "Press militar sentado con barra",
    "equipo": "Barra y banco con respaldo",
    "principal": [
@@ -4220,7 +4274,32 @@ window.DATOS = {
    ],
    "mapa": "img/mapa/ej_press_militar.webp"
   },
+  "pullover_manc": {
+   "clave": "pullover_manc",
+   "nombre": "Pullover con mancuerna",
+   "equipo": "Mancuerna y banco plano",
+   "principal": [
+    "dorsal"
+   ],
+   "secundario": [
+    "pecho",
+    "triceps",
+    "serrato"
+   ],
+   "claves": [
+    "Sujeta la mancuerna con las dos manos sobre el pecho.",
+    "Bájala por detrás de la cabeza con los brazos casi rectos.",
+    "Sube tirando con la espalda, no con los brazos."
+   ],
+   "nota_img": "",
+   "imgs": [
+    "img/ej/0079-relaxation.svg",
+    "img/ej/0079-tension.svg"
+   ],
+   "mapa": "img/mapa/ej_pullover_manc.webp"
+  },
   "pullover_polea": {
+   "clave": "pullover_polea",
    "nombre": "Pullover en polea alta",
    "equipo": "Polea alta con barra recta",
    "principal": [
@@ -4243,6 +4322,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_pullover_polea.webp"
   },
   "rdl": {
+   "clave": "rdl",
    "nombre": "Peso muerto rumano",
    "equipo": "Barra o mancuernas",
    "principal": [
@@ -4266,6 +4346,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_rdl.webp"
   },
   "remo_barra": {
+   "clave": "remo_barra",
    "nombre": "Remo con barra (agarre supino)",
    "equipo": "Barra",
    "principal": [
@@ -4290,6 +4371,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_remo_barra.webp"
   },
   "remo_polea": {
+   "clave": "remo_polea",
    "nombre": "Remo sentado en polea",
    "equipo": "Polea baja con triángulo",
    "principal": [
@@ -4313,6 +4395,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_remo_polea.webp"
   },
   "remo_t": {
+   "clave": "remo_t",
    "nombre": "Remo en barra T",
    "equipo": "Barra T o barra en esquina",
    "principal": [
@@ -4336,6 +4419,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_remo_t.webp"
   },
   "sentadilla": {
+   "clave": "sentadilla",
    "nombre": "Sentadilla con barra",
    "equipo": "Barra y jaula",
    "principal": [
@@ -4358,7 +4442,32 @@ window.DATOS = {
    ],
    "mapa": "img/mapa/ej_sentadilla.webp"
   },
+  "step_up": {
+   "clave": "step_up",
+   "nombre": "Subida al banco con mancuernas",
+   "equipo": "Mancuernas y banco o cajón",
+   "principal": [
+    "cuadriceps",
+    "gluteo_mayor"
+   ],
+   "secundario": [
+    "isquios",
+    "gluteo_medio"
+   ],
+   "claves": [
+    "Apoya todo el pie en el banco y sube empujando con esa pierna.",
+    "No te impulses con la pierna de abajo.",
+    "Baja controlando."
+   ],
+   "nota_img": "",
+   "imgs": [
+    "img/ej/0137-relaxation.svg",
+    "img/ej/0137-tension.svg"
+   ],
+   "mapa": "img/mapa/ej_step_up.webp"
+  },
   "triceps_cuerda": {
+   "clave": "triceps_cuerda",
    "nombre": "Extensión de tríceps en polea con cuerda",
    "equipo": "Polea alta con cuerda",
    "principal": [
@@ -4377,6 +4486,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_triceps_cuerda.webp"
   },
   "triceps_overhead": {
+   "clave": "triceps_overhead",
    "nombre": "Extensión de tríceps sobre la cabeza",
    "equipo": "Mancuerna y banco con respaldo",
    "principal": [
@@ -4396,6 +4506,7 @@ window.DATOS = {
    "mapa": "img/mapa/ej_triceps_overhead.webp"
   },
   "zancadas": {
+   "clave": "zancadas",
    "nombre": "Zancadas caminando con mancuernas",
    "equipo": "Mancuernas",
    "principal": [
