@@ -1,11 +1,12 @@
 {
- "triangulos": 126147,
+ "triangulos": 128242,
  "fuente": "BodyParts3D 4.0 (CC BY 4.0) vía human-atlas",
  "grupos": [
   "aductores",
   "antebrazo",
   "biceps",
   "braquial",
+  "cabeza",
   "cuadriceps",
   "deltoide_anterior",
   "deltoide_lateral",

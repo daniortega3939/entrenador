@@ -26,9 +26,12 @@ function montar(cont, op) {
   const contra = new THREE.DirectionalLight(0x88aaff, 1.2); contra.position.set(-2, 1.5, -2.5); escena.add(contra);
   const controles = new OrbitControls(camara, lienzo);
   controles.enablePan = false; controles.enableDamping = true; controles.dampingFactor = 0.09;
-  controles.rotateSpeed = 0.8; controles.minPolarAngle = Math.PI * 0.32; controles.maxPolarAngle = Math.PI * 0.62; // siempre de pie controles.autoRotate = !opciones.sinGiro; controles.autoRotateSpeed = 1.2;
+  // solo se gira alrededor del cuerpo (siempre de pie y a la misma distancia); deslizar en vertical mueve la página
+  controles.enableZoom = false; controles.rotateSpeed = 0.8;
+  controles.minPolarAngle = Math.PI * 0.5; controles.maxPolarAngle = Math.PI * 0.5;
+  lienzo.style.touchAction = 'pan-y';
 
-  let grupos = {}; let piezas = []; let centro = new THREE.Vector3(); let altura = 1.7; let vivo = true; let raiz = null;
+  let grupos = {}; let piezas = []; const bloqueos = []; let centro = new THREE.Vector3(); let altura = 1.7; let vivo = true; let raiz = null;
 
   const tamano = () => {
     const w = cont.clientWidth, h = cont.clientHeight; if (!w || !h) return;
@@ -49,9 +52,13 @@ function montar(cont, op) {
   cargarModelo().then((gltf) => {
     if (!vivo) return;
     raiz = gltf.scene.clone(true);
+    raiz.updateMatrixWorld(true);
     raiz.traverse((o) => {
       if (!o.isMesh) return;
       const clave = o.name.split('__')[0];
+      if (clave === 'cabeza') { // cabeza y cuello macizos, no se colorean ni se pueden tocar
+        o.material = new THREE.MeshStandardMaterial({ color: 0x3a3a3f, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }); bloqueos.push(o); return;
+      }
       if (clave === 'piel') {
         o.material = new THREE.MeshStandardMaterial({ color: 0x9fb0c8, transparent: true, opacity: 0.1, roughness: 0.3, depthWrite: false });
         o.renderOrder = 2; return;
@@ -59,7 +66,8 @@ function montar(cont, op) {
       o.material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.05 });
       o.userData.clave = clave; piezas.push(o);
       o.geometry.computeBoundingBox();
-      const c = new THREE.Vector3(); o.geometry.boundingBox.getCenter(c);
+      // centro en coordenadas del mundo (el modelo comprimido lleva escalas y desplazamientos en sus nodos)
+      const c = new THREE.Vector3(); o.geometry.boundingBox.getCenter(c); c.applyMatrix4(o.matrixWorld);
       (grupos[clave] = grupos[clave] || []).push({ malla: o, centro: c });
     });
     escena.add(raiz);
@@ -69,7 +77,8 @@ function montar(cont, op) {
     const dist = (altura * 0.62) / Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
     const e = estadoCamara[opciones.modo];
     if (e) { camara.position.copy(e.pos); } else camara.position.set(objetivo.x, objetivo.y, objetivo.z + dist);
-    controles.minDistance = dist * 0.6; controles.maxDistance = dist * 1.35;
+    controles.update(); // si la posición guardada era de otra versión, la ajusta a la distancia y altura fijas
+    controles.minDistance = controles.maxDistance = dist;
     tamano(); colorear(); controles.update(); cont.classList.add('listo');
     if (opciones.alCargar) opciones.alCargar();
   }).catch(() => { cont.classList.add('error'); if (opciones.alFallar) opciones.alFallar(); });
@@ -82,8 +91,8 @@ function montar(cont, op) {
     ini = null;
     const r = lienzo.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camara);
-    const hit = ray.intersectObjects(piezas, false)[0];
-    if (opciones.alTocar) opciones.alTocar(hit ? hit.object.userData.clave : null);
+    const hit = ray.intersectObjects([...piezas, ...bloqueos], false)[0];
+    if (opciones.alTocar) opciones.alTocar(hit && hit.object.userData.clave ? hit.object.userData.clave : null);
   });
   capaEt.addEventListener('click', (e) => { const t = e.target.closest('[data-clave]'); if (t && opciones.alTocar) opciones.alTocar(t.dataset.clave); });
 
@@ -163,7 +172,7 @@ function montar(cont, op) {
 
   function destruir() {
     vivo = false; ro.disconnect(); controles.dispose();
-    for (const p of piezas) p.material.dispose();
+    for (const p of [...piezas, ...bloqueos]) p.material.dispose();
     renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss();
   }
   return {

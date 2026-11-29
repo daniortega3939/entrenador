@@ -243,7 +243,7 @@ ul.claves li { margin-bottom: 6px; }
   cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.8); padding: 3px 2px; }
 .visor-etiquetas .ve.der { text-align: right; }
 .visor-etiquetas .ve.sel { color: var(--dia); font-weight: 800; }
-.visor-etiquetas .ve b { color: #ffd60a; }
+.visor-etiquetas .ve b { color: #ffd60a; display: block; }
 .visor-carga { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--gris); font-size: 14px; }
 .visor-carga .f7-icons { font-size: 34px; animation: latido 1.4s ease-in-out infinite; }
 @keyframes latido { 50% { opacity: .35; } }
@@ -267,11 +267,11 @@ ul.claves li { margin-bottom: 6px; }
 .tarjeta-hoy .boton-play { width: 100%; height: 60px; border-radius: 30px; font-size: 20px; }
 .ver-ej { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 14px; color: inherit; opacity: .85; font-size: 15px; font-weight: 600; }
 .ver-ej .f7-icons { font-size: 14px; }
-.otro { margin: 26px 20px 10px; color: var(--gris); font-size: 15px; font-weight: 600; }
-.chips-dias { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px; }
-.chips-dias button { border: 0; height: 40px; padding: 0 16px; border-radius: 20px; font: inherit; font-size: 15px; font-weight: 600;
-  background: var(--tarjeta); color: #fff; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent); cursor: pointer; }
-.chips-dias button.on { background: var(--c); color: var(--tc); box-shadow: none; }
+.lista-semana .item-content[data-elegir] { cursor: pointer; }
+.lista-semana li.dia-sel > .item-content, .lista-semana li.dia-sel > a { background: color-mix(in srgb, var(--dia) 18%, transparent); }
+.lista-semana li.dia-hecho .item-title { color: var(--gris); }
+.lista-semana .item-after { color: var(--dia); font-weight: 700; }
+.item-media .disco .f7-icons { font-size: 18px; font-weight: 900; color: inherit; }
 .ficha-ej { padding: 8px 16px 0; }
 .ficha-ej .anim.grande { aspect-ratio: auto; height: 300px; }
 .receta-linea { margin: 12px 2px 10px; font-size: 16px; color: var(--gris); }
@@ -296,5 +296,4 @@ ul.claves li { margin-bottom: 6px; }
 .periodo button { border: 0; background: none; color: var(--gris); font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 13px; cursor: pointer; }
 .periodo button.on { background: var(--tarjeta-2); color: #fff; }
 .navbar .right .link .f7-icons { font-size: 24px; }
-.chips-dias button { width: auto; flex: 0 0 auto; }
 .serie-n .objetivo-reps { color: var(--gris); }

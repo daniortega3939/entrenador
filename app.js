@@ -89,11 +89,21 @@
     if (todas) { const inc = peso >= 40 ? 2.5 : (peso >= 10 ? 2 : 1); return { peso: peso + inc, subir: true }; }
     return { peso };
   }
+  // días de la rutina ya hechos esta semana (de lunes a domingo): diaId -> última sesión de ese día
+  function hechosSemana(r = rutina()) {
+    const lunes = semana().lunes; const domingo = sumar(lunes, 6); const m = new Map();
+    for (const s of E.historial) { const f = isoDeInstante(s.fin); if (f >= lunes && f <= domingo && r.dias.some((d) => d.id === s.diaId)) m.set(s.diaId, s); }
+    return m;
+  }
+  // al empezar la semana toca el siguiente al último que hiciste; desde ahí, el primero que aún no has hecho
+  // esta semana (si te colaste uno, te sigue tocando el que dejaste pendiente)
   function siguienteDia(r = rutina()) {
-    const hechos = E.historial.filter((s) => { const b = buscarDia(s.diaId); return b && b.r.id === r.id; });
-    if (!hechos.length) return r.dias[0];
-    const ult = buscarDia(hechos[hechos.length - 1].diaId);
-    return r.dias[(r.dias.indexOf(ult.d) + 1) % r.dias.length];
+    const lunes = semana().lunes;
+    const antes = E.historial.filter((s) => r.dias.some((d) => d.id === s.diaId) && isoDeInstante(s.fin) < lunes);
+    const n = r.dias.length; const i = antes.length ? (r.dias.findIndex((d) => d.id === antes[antes.length - 1].diaId) + 1) % n : 0;
+    const ya = hechosSemana(r);
+    for (let k = 0; k < n; k++) { const d = r.dias[(i + k) % n]; if (!ya.has(d.id)) return d; }
+    return r.dias[i];
   }
   const sesionesDel = (s) => E.historial.filter((x) => isoDeInstante(x.fin) === s);
   function semana() {
@@ -127,6 +137,7 @@
       const total = E.activa.ejercicios.reduce((s, x) => s + x.series.length, 0);
       html += `<div class="tarjeta-hoy"><div class="eti">Entrenando</div><h3>${esc(a ? nombreCorto(a.d) : '')}</h3>
         <p>${hechas} de ${total} series</p><a href="/sesion/" class="boton-play">${ic('play_fill')}Seguir</a></div>`;
+      html += listaSemana(r, null, null, E.activa.diaId);
       return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html };
     }
     const sig = siguienteDia(r);
@@ -139,9 +150,24 @@
       <p>${d.ejercicios.length} ejercicios, unos ${minutosDia(d)} minutos</p>
       <button class="boton-play" data-empezar="${d.id}">${ic('play_fill')}Empezar</button>
       <a href="/dia/${d.id}/" class="ver-ej">Ver ejercicios ${ic('chevron_right')}</a></div>`;
-    html += `<div class="otro">¿Prefieres otro día?</div><div class="chips-dias">${r.dias.map((x) => { const c = colorDia(x.id);
-      return `<button data-elegir="${x.id}" class="${x.id === d.id ? 'on' : ''}" style="--c:${HEX[c]};--tc:${OSCURO.has(c) ? '#000' : '#fff'}">${esc(nombreCorto(x))}</button>`; }).join('')}</div>`;
+    html += listaSemana(r, d.id, sig.id, null);
     return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html };
+  }
+  // todos los días de la rutina: los hechos esta semana llevan una marca; se puede elegir cualquiera
+  const DIAS_LARGOS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  function listaSemana(r, elegido, toca, enCurso) {
+    const ya = hechosSemana(r);
+    const filas = r.dias.map((x) => {
+      const s = ya.get(x.id);
+      const sub = x.id === enCurso ? 'Lo estás haciendo' : s ? `Hecho el ${DIAS_LARGOS[deIso(isoDeInstante(s.fin)).getDay()]}`
+        : `${x.ejercicios.length} ejercicios, unos ${minutosDia(x)} min`;
+      const comun = { media: disco(x.id, 34, s ? ic('checkmark') : undefined), titulo: esc(nombreCorto(x)), sub,
+        after: x.id === toca ? 'Te toca' : '' };
+      const clase = [s ? 'dia-hecho' : '', x.id === elegido || x.id === enCurso ? 'dia-sel' : ''].join(' ');
+      return enCurso ? item({ ...comun, href: `/dia/${x.id}/`, liClase: clase })
+        : item({ ...comun, attrs: `data-elegir="${x.id}"`, liClase: clase });
+    });
+    return seccion('Tu semana') + lista(filas, 'media-list lista-semana');
   }
   const ajustesBtn = `<a href="/ajustes/" class="link icon-only" aria-label="Ajustes">${ic('gear_alt')}</a>`;
 
@@ -494,7 +520,8 @@
   function tras(pageEl) { if (pageEl.dataset.ruta === 'historial') montarCalendario(pageEl); montarVisores(pageEl); }
   const vistas = () => [...document.querySelectorAll('.view')].map((v) => v.f7View).filter(Boolean);
   const paginaActual = () => app.views.current && app.views.current.router.currentPageEl;
-  function refrescar() { for (const v of vistas()) repintar(v.router.currentPageEl); }
+  // la página que se ve se repinta la última para que su color sea el que quede
+  function refrescar() { const act = paginaActual(); for (const v of vistas()) if (v.router.currentPageEl !== act) repintar(v.router.currentPageEl); if (act) repintar(act); }
   function navegar(url, opts) { app.views.current.router.navigate(url, opts); }
   let toastActual = null;
   function aviso(texto) { if (toastActual) toastActual.close(); toastActual = app.toast.create({ text: texto, position: 'top', closeTimeout: 2200 }); toastActual.open(); }
@@ -520,7 +547,7 @@
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest(SEL); if (!t) return;
     const ds = t.dataset; if (t.tagName === 'A') ev.preventDefault();
-    if (ds.elegir) { diaElegido = ds.elegir; refrescar(); }
+    if (ds.elegir) { diaElegido = ds.elegir; refrescar(); const pc = document.querySelector('#view-hoy .page-current .page-content'); if (pc) pc.scrollTo({ top: 0, behavior: 'smooth' }); }
     else if (ds.musculo) seleccionarMusculo(musculoSel === ds.musculo ? null : ds.musculo);
     else if (ds.modoCuerpo) { modoCuerpo = ds.modoCuerpo; musculoSel = null; refrescar(); }
     else if (ds.periodo) { periodoCalor = Number(ds.periodo); refrescar(); }
