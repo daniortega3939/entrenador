@@ -21,16 +21,14 @@
   <div class="views tabs safe-areas">
     <div class="toolbar tabbar tabbar-icons toolbar-bottom">
       <div class="toolbar-inner">
-        <a href="#view-resumen" class="tab-link tab-link-active"><i class="icon f7-icons">circle_grid_hex</i><span class="tabbar-label">Resumen</span></a>
-        <a href="#view-calendario" class="tab-link"><i class="icon f7-icons">calendar</i><span class="tabbar-label">Calendario</span></a>
-        <a href="#view-progreso" class="tab-link"><i class="icon f7-icons">chart_bar_alt_fill</i><span class="tabbar-label">Progreso</span></a>
-        <a href="#view-ajustes" class="tab-link"><i class="icon f7-icons">gear_alt</i><span class="tabbar-label">Ajustes</span></a>
+        <a href="#view-hoy" class="tab-link tab-link-active"><i class="icon f7-icons">flame_fill</i><span class="tabbar-label">Hoy</span></a>
+        <a href="#view-historial" class="tab-link"><i class="icon f7-icons">calendar</i><span class="tabbar-label">Historial</span></a>
+        <a href="#view-cuerpo" class="tab-link"><i class="icon f7-icons">person_fill</i><span class="tabbar-label">Cuerpo</span></a>
       </div>
     </div>
-    <div id="view-resumen" class="view view-main tab tab-active"></div>
-    <div id="view-calendario" class="view tab"></div>
-    <div id="view-progreso" class="view tab"></div>
-    <div id="view-ajustes" class="view tab"></div>
+    <div id="view-hoy" class="view view-main tab tab-active"></div>
+    <div id="view-historial" class="view tab"></div>
+    <div id="view-cuerpo" class="view tab"></div>
   </div>
 
   <!-- descanso a pantalla completa -->
@@ -46,6 +44,8 @@
     <button class="desc-saltar" data-t="x">Saltar descanso</button>
   </div>
 </div>
+<script type="importmap">{"imports": {"three": "./three/three.module.min.js"}}</script>
+<script type="module" src="visor3d.js"></script>
 <script src="f7/framework7-bundle.min.js"></script>
 <script src="datos.js"></script>
 <script src="app.js"></script>

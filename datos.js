@@ -4603,6 +4603,177 @@ window.DATOS = {
    ]
   }
  ],
+ "cuerpo": {
+  "ancho": 200,
+  "alto": 369,
+  "escala": 2,
+  "vistas": {
+   "front": {
+    "base": "img/musc/base_front.webp",
+    "musculos": [
+     {
+      "clave": "deltoide_anterior",
+      "mask": "img/musc/deltoide_anterior_front.webp",
+      "lado": "izq",
+      "x": 58.9,
+      "y": 79.3
+     },
+     {
+      "clave": "pecho",
+      "mask": "img/musc/pecho_front.webp",
+      "lado": "izq",
+      "x": 80.5,
+      "y": 85.8
+     },
+     {
+      "clave": "biceps",
+      "mask": "img/musc/biceps_front.webp",
+      "lado": "izq",
+      "x": 53.9,
+      "y": 111.7
+     },
+     {
+      "clave": "braquial",
+      "mask": "img/musc/braquial_front.webp",
+      "lado": "izq",
+      "x": 51.2,
+      "y": 117.6
+     },
+     {
+      "clave": "antebrazo",
+      "mask": "img/musc/antebrazo_front.webp",
+      "lado": "izq",
+      "x": 37,
+      "y": 152
+     },
+     {
+      "clave": "cuadriceps",
+      "mask": "img/musc/cuadriceps_front.webp",
+      "lado": "izq",
+      "x": 77.1,
+      "y": 220.8
+     },
+     {
+      "clave": "aductores",
+      "mask": "img/musc/aductores_front.webp",
+      "lado": "izq",
+      "x": 90,
+      "y": 207
+     },
+     {
+      "clave": "deltoide_lateral",
+      "mask": "img/musc/deltoide_lateral_front.webp",
+      "lado": "der",
+      "x": 151,
+      "y": 86
+     },
+     {
+      "clave": "serrato",
+      "mask": "img/musc/serrato_front.webp",
+      "lado": "der",
+      "x": 127.2,
+      "y": 111.3
+     },
+     {
+      "clave": "recto_abdominal",
+      "mask": "img/musc/recto_abdominal_front.webp",
+      "lado": "der",
+      "x": 107.2,
+      "y": 147.0
+     },
+     {
+      "clave": "oblicuos",
+      "mask": "img/musc/oblicuos_front.webp",
+      "lado": "der",
+      "x": 120.4,
+      "y": 141.4
+     }
+    ]
+   },
+   "back": {
+    "base": "img/musc/base_back.webp",
+    "musculos": [
+     {
+      "clave": "trapecio",
+      "mask": "img/musc/trapecio_back.webp",
+      "lado": "izq",
+      "x": 87.0,
+      "y": 75.4
+     },
+     {
+      "clave": "deltoide_posterior",
+      "mask": "img/musc/deltoide_posterior_back.webp",
+      "lado": "izq",
+      "x": 55,
+      "y": 80
+     },
+     {
+      "clave": "triceps",
+      "mask": "img/musc/triceps_back.webp",
+      "lado": "izq",
+      "x": 53.3,
+      "y": 112.2
+     },
+     {
+      "clave": "dorsal",
+      "mask": "img/musc/dorsal_back.webp",
+      "lado": "izq",
+      "x": 77.2,
+      "y": 119.7
+     },
+     {
+      "clave": "gluteo_medio",
+      "mask": "img/musc/gluteo_medio_back.webp",
+      "lado": "izq",
+      "x": 71,
+      "y": 166
+     },
+     {
+      "clave": "gluteo_mayor",
+      "mask": "img/musc/gluteo_mayor_back.webp",
+      "lado": "izq",
+      "x": 77.9,
+      "y": 187.9
+     },
+     {
+      "clave": "isquios",
+      "mask": "img/musc/isquios_back.webp",
+      "lado": "izq",
+      "x": 77.8,
+      "y": 239.3
+     },
+     {
+      "clave": "gemelo",
+      "mask": "img/musc/gemelo_back.webp",
+      "lado": "izq",
+      "x": 84.8,
+      "y": 298.5
+     },
+     {
+      "clave": "deltoide_lateral",
+      "mask": "img/musc/deltoide_lateral_back.webp",
+      "lado": "der",
+      "x": 155,
+      "y": 86
+     },
+     {
+      "clave": "lumbar",
+      "mask": "img/musc/lumbar_back.webp",
+      "lado": "der",
+      "x": 107,
+      "y": 148
+     },
+     {
+      "clave": "soleo",
+      "mask": "img/musc/soleo_back.webp",
+      "lado": "der",
+      "x": 118.4,
+      "y": 332.9
+     }
+    ]
+   }
+  }
+ },
  "objetivos": {
   "Pecho": [
    8,

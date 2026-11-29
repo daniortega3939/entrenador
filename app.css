@@ -203,3 +203,94 @@ ul.claves li { margin-bottom: 6px; }
 .marcar-ej .f7-icons { font-size: 18px; font-weight: 700; }
 .marcar-ej.parcial { border-color: var(--dia); color: var(--dia); opacity: .8; }
 .marcar-ej.on { background: var(--verde-ok); border-color: var(--verde-ok); color: #000; }
+
+/* ---------- cuerpo que gira con etiquetas y mapa de calor ---------- */
+.cuerpo { margin-top: 12px; }
+.giro { perspective: 1100px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.giro-in { position: relative; aspect-ratio: 400 / 369; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cara.espalda { transform: rotateY(180deg); }
+.lienzo { position: relative; width: 100%; height: 100%; }
+.lienzo canvas { position: absolute; left: 25%; top: 0; width: 50%; height: 100%; }
+.etiquetas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.etiquetas .et polyline { fill: none; stroke-width: 1; opacity: .8; }
+.etiquetas .et text { fill: #fff; font-size: 11.5px; font-weight: 600; font-family: -apple-system, system-ui, sans-serif; cursor: pointer; }
+.etiquetas .et.sel text { fill: var(--dia); font-weight: 800; }
+.etiquetas .et.sel polyline { stroke-width: 2; opacity: 1; }
+.giro-ctrl { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+.giro-ctrl button { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 19px; border: 0; background: var(--tarjeta-2);
+  color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.giro-ctrl button .f7-icons { font-size: 17px; }
+.leyenda-calor { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 13px; color: var(--gris); margin-top: 8px; }
+.leyenda-calor i { width: 140px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #ffd60a, #ff9f0a, #ff2d2d); }
+.ficha-m .fm-cab { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ficha-m h3 { margin: 0; font-family: var(--redonda); font-size: 22px; }
+.ficha-m p { margin: 8px 0 0; }
+.anim.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.anim.foco { height: 190px; border-radius: 18px; }
+
+/* ---------- visor 3D ---------- */
+.visor3d { position: relative; height: 430px; margin-top: 12px; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #2a2a30 0%, #141416 70%); touch-action: none; }
+.visor-lienzo { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.visor-lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.visor-etiquetas { position: absolute; inset: 0; pointer-events: none; }
+.visor-etiquetas .ve { position: absolute; max-width: 92px; font-size: 11px; font-weight: 600; line-height: 1.1; color: #fff; pointer-events: auto;
+  cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.8); padding: 3px 2px; }
+.visor-etiquetas .ve.der { text-align: right; }
+.visor-etiquetas .ve.sel { color: var(--dia); font-weight: 800; }
+.visor-etiquetas .ve b { color: #ffd60a; }
+.visor-carga { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--gris); font-size: 14px; }
+.visor-carga .f7-icons { font-size: 34px; animation: latido 1.4s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .35; } }
+.visor3d.listo .visor-carga { display: none; }
+
+/* ---------- etiquetas 3D estables ---------- */
+.visor-etiquetas .ve { top: 0; transition: opacity .2s; will-change: transform; max-width: 94px; }
+.visor-etiquetas .ve.izq { left: 4px; }
+.visor-etiquetas .ve.der { right: 4px; text-align: right; }
+.visor-lineas polyline, .visor-lineas circle { transition: opacity .2s; }
+
+/* ---------- interfaz simplificada ---------- */
+.linea-semana { display: flex; align-items: center; gap: 8px; margin: 2px 16px 0; color: var(--gris); font-size: 15px; }
+.linea-semana b { color: #fff; font-family: var(--redonda); }
+.puntos { display: inline-flex; gap: 5px; margin-left: auto; }
+.puntos i { width: 12px; height: 12px; border-radius: 50%; background: var(--tarjeta-2); }
+.puntos i.on { background: var(--dia); }
+.tarjeta-hoy { margin-top: 14px; padding: 22px 20px 18px; }
+.tarjeta-hoy h3 { font-size: 40px; margin: 6px 0 4px; }
+.tarjeta-hoy p { margin: 0 0 20px; font-size: 16px; }
+.tarjeta-hoy .boton-play { width: 100%; height: 60px; border-radius: 30px; font-size: 20px; }
+.ver-ej { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 14px; color: inherit; opacity: .85; font-size: 15px; font-weight: 600; }
+.ver-ej .f7-icons { font-size: 14px; }
+.otro { margin: 26px 20px 10px; color: var(--gris); font-size: 15px; font-weight: 600; }
+.chips-dias { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px; }
+.chips-dias button { border: 0; height: 40px; padding: 0 16px; border-radius: 20px; font: inherit; font-size: 15px; font-weight: 600;
+  background: var(--tarjeta); color: #fff; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent); cursor: pointer; }
+.chips-dias button.on { background: var(--c); color: var(--tc); box-shadow: none; }
+.ficha-ej { padding: 8px 16px 0; }
+.ficha-ej .anim.grande { aspect-ratio: auto; height: 300px; }
+.receta-linea { margin: 12px 2px 10px; font-size: 16px; color: var(--gris); }
+.receta-linea b { color: #fff; font-family: var(--redonda); }
+.objetivo-reps { float: right; color: var(--gris); font-weight: 600; font-size: 15px; }
+.foco-media { display: block; position: relative; margin-bottom: 12px; }
+.foco-media .anim.foco { width: 100%; height: 210px; }
+.foco-media .ayuda { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 14px;
+  background: rgba(0,0,0,.65); color: #fff; font-size: 13px; font-weight: 600; }
+.foco-media .ayuda .f7-icons { font-size: 15px; }
+.subir { display: flex; align-items: center; gap: 8px; color: var(--lima); font-weight: 700; font-size: 16px; margin: 0 2px 12px; }
+.subir .f7-icons { font-size: 22px; }
+.bajo-hecho { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; color: var(--gris); font-size: 14px; }
+.bajo-hecho button { border: 0; background: none; color: var(--gris); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.enlace-peligro { border: 0; background: none; color: #ff453a; font: inherit; font-size: 15px; cursor: pointer; padding: 10px; }
+.sem-cab { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; color: var(--gris); font-weight: 600; }
+.sem-cab b { color: #fff; font-family: var(--redonda); font-size: 22px; }
+.visor3d { margin: 8px 16px 0; height: 470px; }
+.pie-visor { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px 20px 0; }
+.pie-visor .leyenda-calor { margin: 0; }
+.periodo { display: flex; background: var(--tarjeta); border-radius: 16px; padding: 3px; }
+.periodo button { border: 0; background: none; color: var(--gris); font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 13px; cursor: pointer; }
+.periodo button.on { background: var(--tarjeta-2); color: #fff; }
+.navbar .right .link .f7-icons { font-size: 24px; }
+.chips-dias button { width: auto; flex: 0 0 auto; }
+.serie-n .objetivo-reps { color: var(--gris); }

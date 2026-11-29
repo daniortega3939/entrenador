@@ -1,0 +1,29 @@
+{
+ "triangulos": 126147,
+ "fuente": "BodyParts3D 4.0 (CC BY 4.0) vía human-atlas",
+ "grupos": [
+  "aductores",
+  "antebrazo",
+  "biceps",
+  "braquial",
+  "cuadriceps",
+  "deltoide_anterior",
+  "deltoide_lateral",
+  "deltoide_posterior",
+  "dorsal",
+  "gemelo",
+  "gluteo_mayor",
+  "gluteo_medio",
+  "isquios",
+  "lumbar",
+  "oblicuos",
+  "otros",
+  "pecho",
+  "piel",
+  "recto_abdominal",
+  "serrato",
+  "soleo",
+  "trapecio",
+  "triceps"
+ ]
+}
