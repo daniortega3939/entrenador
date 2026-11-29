@@ -2,33 +2,58 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Entrenador">
-<meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="f7/framework7-bundle.min.css">
 <link rel="stylesheet" href="app.css">
 <title>Entrenador</title>
 </head>
 <body>
-<header id="cabecera"></header>
-<main id="vista"></main>
-<div id="temporizador" hidden></div>
-<div id="aviso" hidden></div>
-<div id="hoja" hidden></div>
-<nav id="pestanas">
-  <a href="#/" data-tab="entrenar"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span>Entrenar</span></a>
-  <a href="#/calendario" data-tab="calendario"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendario</span></a>
-  <a href="#/historial" data-tab="historial"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16V10M12 16V5M17 16v-4"/></svg><span>Progreso</span></a>
-  <a href="#/musculos" data-tab="musculos"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M7 9.5l5 1.5 5-1.5M9 21l3-7 3 7"/></svg><span>Músculos</span></a>
-  <a href="#/ajustes" data-tab="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ajustes</span></a>
-</nav>
+<div id="app">
+  <div class="views tabs safe-areas">
+    <div class="toolbar tabbar tabbar-icons toolbar-bottom">
+      <div class="toolbar-inner">
+        <a href="#view-entrenar" class="tab-link tab-link-active"><i class="icon f7-icons">flame</i><span class="tabbar-label">Entrenar</span></a>
+        <a href="#view-calendario" class="tab-link"><i class="icon f7-icons">calendar</i><span class="tabbar-label">Calendario</span></a>
+        <a href="#view-progreso" class="tab-link"><i class="icon f7-icons">chart_bar</i><span class="tabbar-label">Progreso</span></a>
+        <a href="#view-musculos" class="tab-link"><i class="icon f7-icons">person</i><span class="tabbar-label">Músculos</span></a>
+        <a href="#view-ajustes" class="tab-link"><i class="icon f7-icons">gear_alt</i><span class="tabbar-label">Ajustes</span></a>
+      </div>
+    </div>
+    <div id="view-entrenar" class="view view-main tab tab-active"></div>
+    <div id="view-calendario" class="view tab"></div>
+    <div id="view-progreso" class="view tab"></div>
+    <div id="view-musculos" class="view tab"></div>
+    <div id="view-ajustes" class="view tab"></div>
+  </div>
+
+  <div class="sheet-modal sheet-descanso">
+    <div class="sheet-modal-inner">
+      <div class="swipe-handler"></div>
+      <div class="crono">
+        <div class="gauge gauge-descanso"></div>
+        <div class="descanso-lado">
+          <div class="descanso-que">Descanso</div>
+          <div class="descanso-ej"></div>
+          <div class="descanso-botones">
+            <button class="button button-tonal" data-t="-15">-15 s</button>
+            <button class="button button-tonal" data-t="15">+15 s</button>
+            <button class="button button-fill" data-t="x">Saltar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="f7/framework7-bundle.min.js"></script>
 <script src="datos.js"></script>
 <script src="app.js"></script>
 <script>
