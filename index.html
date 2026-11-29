@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Entrenador">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -21,36 +21,29 @@
   <div class="views tabs safe-areas">
     <div class="toolbar tabbar tabbar-icons toolbar-bottom">
       <div class="toolbar-inner">
-        <a href="#view-entrenar" class="tab-link tab-link-active"><i class="icon f7-icons">flame</i><span class="tabbar-label">Entrenar</span></a>
-        <a href="#view-calendario" class="tab-link"><i class="icon f7-icons">calendar</i><span class="tabbar-label">Calendario</span></a>
-        <a href="#view-progreso" class="tab-link"><i class="icon f7-icons">chart_bar</i><span class="tabbar-label">Progreso</span></a>
-        <a href="#view-musculos" class="tab-link"><i class="icon f7-icons">person</i><span class="tabbar-label">Músculos</span></a>
+        <a href="#view-resumen" class="tab-link tab-link-active"><i class="icon f7-icons">circle_grid_hex</i><span class="tabbar-label">Resumen</span></a>
+        <a href="#view-plan" class="tab-link"><i class="icon f7-icons">calendar</i><span class="tabbar-label">Plan</span></a>
+        <a href="#view-progreso" class="tab-link"><i class="icon f7-icons">chart_bar_alt_fill</i><span class="tabbar-label">Progreso</span></a>
         <a href="#view-ajustes" class="tab-link"><i class="icon f7-icons">gear_alt</i><span class="tabbar-label">Ajustes</span></a>
       </div>
     </div>
-    <div id="view-entrenar" class="view view-main tab tab-active"></div>
-    <div id="view-calendario" class="view tab"></div>
+    <div id="view-resumen" class="view view-main tab tab-active"></div>
+    <div id="view-plan" class="view tab"></div>
     <div id="view-progreso" class="view tab"></div>
-    <div id="view-musculos" class="view tab"></div>
     <div id="view-ajustes" class="view tab"></div>
   </div>
 
-  <div class="sheet-modal sheet-descanso">
-    <div class="sheet-modal-inner">
-      <div class="swipe-handler"></div>
-      <div class="crono">
-        <div class="gauge gauge-descanso"></div>
-        <div class="descanso-lado">
-          <div class="descanso-que">Descanso</div>
-          <div class="descanso-ej"></div>
-          <div class="descanso-botones">
-            <button class="button button-tonal" data-t="-15">-15 s</button>
-            <button class="button button-tonal" data-t="15">+15 s</button>
-            <button class="button button-fill" data-t="x">Saltar</button>
-          </div>
-        </div>
-      </div>
+  <!-- descanso a pantalla completa -->
+  <div id="descanso" hidden>
+    <div class="desc-que">Descanso</div>
+    <div class="desc-ej"></div>
+    <div class="desc-aro"></div>
+    <div class="desc-sig"></div>
+    <div class="desc-botones">
+      <button data-t="-15">-15 s</button>
+      <button data-t="15">+15 s</button>
     </div>
+    <button class="desc-saltar" data-t="x">Saltar descanso</button>
   </div>
 </div>
 <script src="f7/framework7-bundle.min.js"></script>
