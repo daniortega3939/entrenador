@@ -297,3 +297,20 @@ ul.claves li { margin-bottom: 6px; }
 .periodo button.on { background: var(--tarjeta-2); color: #fff; }
 .navbar .right .link .f7-icons { font-size: 24px; }
 .serie-n .objetivo-reps { color: var(--gris); }
+
+/* ---------- día: ejercicios para ir marcando ---------- */
+.lista-check .item-content { padding-left: 12px; }
+.lista-check .item-media { align-self: center; padding: 0; margin-right: 10px; }
+.lista-check .ir-ej { display: flex; align-items: center; gap: 12px; color: inherit; padding-right: 12px; }
+.lista-check .ir-ej-txt { flex: 1; min-width: 0; }
+.lista-check .item-title { white-space: normal; font-weight: 600; line-height: 1.25; }
+.lista-check .item-subtitle { white-space: normal; font-size: 14px; margin-top: 3px; line-height: 1.25; }
+.lista-check .item-text { color: var(--gris); font-size: 13px; margin-top: 2px; -webkit-line-clamp: 1; }
+.m-p { color: #ff5c86; font-weight: 600; }
+.m-s { color: #ffb340; }
+.lista-check li.ej-on .item-title { color: var(--gris); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.35); }
+.lista-check li.ej-on .anim { opacity: .5; }
+.lista-check .marcar-ej { width: 38px; height: 38px; }
+.boton-grande[disabled] { opacity: .35; pointer-events: none; }
+.musc-dia { color: var(--gris); font-size: 13px; }
+.lista-semana .item-title { white-space: normal; line-height: 1.25; }

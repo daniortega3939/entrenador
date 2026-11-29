@@ -127,59 +127,70 @@
   const puntosSemana = (n, total) => `<span class="puntos">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 
   // ---------------------------------------------------------------- HOY
-  let diaElegido = null; // día que el usuario ha cambiado con los chips
+  let diaElegido = null; // ya no se usa en Hoy; lo limpian los ajustes
+  const DIAS_LARGOS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const nombresMusculos = (lista, max = 4) => lista.slice(0, max).map((m) => (D.musculos[m] ? D.musculos[m].nombre : m)).join(', ');
+  const ejHecho = (x) => x.series.length > 0 && x.series.every((z) => z.hecho);
+  // eliges el día en la lista; dentro marcas los ejercicios que haces y le das a Terminar
   function pHoy() {
-    const r = rutina(); const sem = semana();
+    const r = rutina(); const sem = semana(); const sig = siguienteDia(r); const ya = hechosSemana(r);
+    usarColor(colorDia(E.activa ? E.activa.diaId : sig.id));
     let html = `<div class="linea-semana"><span>Esta semana</span><b>${sem.hechos} de ${E.dias}</b>${puntosSemana(sem.hechos, E.dias)}</div>`;
-    if (E.activa) {
-      const a = buscarDia(E.activa.diaId); usarColor(colorDia(E.activa.diaId));
-      const hechas = E.activa.ejercicios.reduce((s, x) => s + x.series.filter((z) => z.hecho).length, 0);
-      const total = E.activa.ejercicios.reduce((s, x) => s + x.series.length, 0);
-      html += `<div class="tarjeta-hoy"><div class="eti">Entrenando</div><h3>${esc(a ? nombreCorto(a.d) : '')}</h3>
-        <p>${hechas} de ${total} series</p><a href="/sesion/" class="boton-play">${ic('play_fill')}Seguir</a></div>`;
-      html += listaSemana(r, null, null, E.activa.diaId);
-      return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html };
-    }
-    const sig = siguienteDia(r);
-    const d = (diaElegido && r.dias.find((x) => x.id === diaElegido)) || sig;
-    usarColor(colorDia(d.id));
     const hechoHoy = sesionesDel(hoy()).pop();
     if (hechoHoy) { const b = buscarDia(hechoHoy.diaId);
       html += `<a href="/resumen/${hechoHoy.id}/" class="hecho-hoy">${ic('checkmark_circle_fill')}<span>Hoy ya has hecho <b>${esc(b ? nombreCorto(b.d) : 'un entreno')}</b></span></a>`; }
-    html += `<div class="tarjeta-hoy"><div class="eti">${d.id === sig.id ? 'Te toca' : 'Has elegido'}</div><h3>${esc(nombreCorto(d))}</h3>
-      <p>${d.ejercicios.length} ejercicios, unos ${minutosDia(d)} minutos</p>
-      <button class="boton-play" data-empezar="${d.id}">${ic('play_fill')}Empezar</button>
-      <a href="/dia/${d.id}/" class="ver-ej">Ver ejercicios ${ic('chevron_right')}</a></div>`;
-    html += listaSemana(r, d.id, sig.id, null);
-    return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html };
-  }
-  // todos los días de la rutina: los hechos esta semana llevan una marca; se puede elegir cualquiera
-  const DIAS_LARGOS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  function listaSemana(r, elegido, toca, enCurso) {
-    const ya = hechosSemana(r);
     const filas = r.dias.map((x) => {
-      const s = ya.get(x.id);
-      const sub = x.id === enCurso ? 'Lo estás haciendo' : s ? `Hecho el ${DIAS_LARGOS[deIso(isoDeInstante(s.fin)).getDay()]}`
-        : `${x.ejercicios.length} ejercicios, unos ${minutosDia(x)} min`;
-      const comun = { media: disco(x.id, 34, s ? ic('checkmark') : undefined), titulo: esc(nombreCorto(x)), sub,
-        after: x.id === toca ? 'Te toca' : '' };
-      const clase = [s ? 'dia-hecho' : '', x.id === elegido || x.id === enCurso ? 'dia-sel' : ''].join(' ');
-      return enCurso ? item({ ...comun, href: `/dia/${x.id}/`, liClase: clase })
-        : item({ ...comun, attrs: `data-elegir="${x.id}"`, liClase: clase });
+      const s = ya.get(x.id); const a = E.activa && E.activa.diaId === x.id ? E.activa : null;
+      const marcados = a ? a.ejercicios.filter(ejHecho).length : 0;
+      const sub = a && marcados ? `A medias: ${marcados} de ${x.ejercicios.length} ejercicios`
+        : s ? `Hecho el ${DIAS_LARGOS[deIso(isoDeInstante(s.fin)).getDay()]}` : `${x.ejercicios.length} ejercicios, unos ${minutosDia(x)} min`;
+      const clase = [s ? 'dia-hecho' : '', a && marcados ? 'dia-sel' : (!E.activa && x.id === sig.id ? 'dia-sel' : '')].join(' ');
+      return item({ href: `/dia/${x.id}/`, media: disco(x.id, 36, s ? ic('checkmark') : undefined), titulo: esc(nombreCorto(x)), sub,
+        texto: `<span class="musc-dia">${esc(nombresMusculos(Object.entries(x.principales || {}).sort((p, q) => q[1] - p[1]).map((p) => p[0])))}</span>`, after: x.id === sig.id && !s ? 'Te toca' : '', liClase: clase });
     });
-    return seccion('Tu semana') + lista(filas, 'media-list lista-semana');
+    html += seccion('Elige el día') + lista(filas, 'media-list lista-semana');
+    return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html };
   }
   const ajustesBtn = `<a href="/ajustes/" class="link icon-only" aria-label="Ajustes">${ic('gear_alt')}</a>`;
 
-  // ---------------------------------------------------------------- DÍA (ver ejercicios)
+  // ---------------------------------------------------------------- DÍA: lista de ejercicios para ir marcando
   function pDia({ id }) {
     const b = buscarDia(id); if (!b) return { titulo: 'Día', atras: true, html: '' };
     const { d } = b; usarColor(colorDia(id));
-    const html = `${lista(d.ejercicios.map((e, i) => { const ej = D.ejercicios[e.ej];
-        return item({ href: `/ej/${e.ej}/${id}/${i}/`, media: animacion(ej, 'mini'), titulo: esc(ej.nombre), texto: `${e.series} series de ${esc(e.reps)}` }); }), 'media-list')}
-      <div class="block">${E.activa ? '<a href="/sesion/" class="boton-grande secundario">Volver al entreno</a>'
-        : `<button class="boton-grande" data-empezar="${id}">${ic('play_fill')}Empezar</button>`}</div>`;
+    const a = E.activa && E.activa.diaId === id ? E.activa : null;
+    const marcados = a ? a.ejercicios.filter(ejHecho).length : 0;
+    const ya = hechosSemana(b.r).get(id);
+    let html = ya ? `<div class="hecho-hoy">${ic('checkmark_circle_fill')}<span>Ya lo hiciste el ${DIAS_LARGOS[deIso(isoDeInstante(ya.fin)).getDay()]}</span></div>` : '';
+    html += lista(d.ejercicios.map((e, i) => { const ej = D.ejercicios[e.ej]; const on = a && ejHecho(a.ejercicios[i]);
+      const musc = `<span class="m-p">${esc(nombresMusculos(ej.principal, 3))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, 3))}</span>` : ''}`;
+      return `<li class="${on ? 'ej-on' : ''}"><div class="item-content">
+        <div class="item-media"><button class="marcar-ej ${on ? 'on' : ''}" data-check="${id}:${i}" aria-label="Marcar ${esc(ej.nombre)}">${ic('checkmark_alt')}</button></div>
+        <a href="/ej/${e.ej}/${id}/${i}/" class="item-inner ir-ej">${animacion(ej, 'mini')}<div class="ir-ej-txt">
+          <div class="item-title">${esc(ej.nombre)}</div><div class="item-subtitle">${musc}</div>
+          <div class="item-text">${a ? a.ejercicios[i].series.length : e.series} series de ${esc(e.reps)}</div></div></a></div></li>`; }), 'media-list lista-ej lista-check');
+    html += `<div class="block">
+        <button class="boton-grande" data-terminar ${marcados ? '' : 'disabled'}>${ic('checkmark_alt')}Terminar${marcados ? ` (${marcados} de ${d.ejercicios.length})` : ''}</button>
+        ${marcados ? '<div style="text-align:center;margin-top:10px"><button class="enlace-peligro" data-desmarcar>Desmarcar todo</button></div>'
+          : '<div class="block-footer" style="text-align:center;margin-top:12px">Marca cada ejercicio cuando lo acabes. Al terminar se guarda en este día.</div>'}</div>`;
     return { titulo: nombreCorto(d), atras: true, html };
+  }
+  function nuevoEntreno(diaId) {
+    const b = buscarDia(diaId); if (!E.inicioBloque) E.inicioBloque = ahoraISO(); const sem = semanaBloque();
+    E.activa = { id: 's' + Date.now(), diaId, inicio: ahoraISO(), semana: sem,
+      ejercicios: b.d.ejercicios.map((e) => ({ ej: e.ej,
+        series: Array.from({ length: sem === 5 ? Math.max(1, Math.ceil(e.series / 2)) : e.series }, () => ({ peso: '', reps: '', hecho: false })) })) };
+  }
+  function marcarEjercicio(diaId, i) {
+    const hacer = () => {
+      if (!E.activa || E.activa.diaId !== diaId) nuevoEntreno(diaId);
+      const x = E.activa.ejercicios[i]; const on = !ejHecho(x); x.series.forEach((z) => { z.hecho = on; });
+      guardar(); refrescar();
+    };
+    if (E.activa && E.activa.diaId !== diaId && E.activa.ejercicios.some(ejHecho)) {
+      const b = buscarDia(E.activa.diaId);
+      app.dialog.confirm(`Tienes ${esc(b ? nombreCorto(b.d) : 'otro día')} a medias sin terminar. Si marcas aquí, se descarta.`, 'Cambiar de día', hacer); return;
+    }
+    hacer();
   }
 
   // ---------------------------------------------------------------- EJERCICIO (cómo se hace)
@@ -297,9 +308,8 @@
   const arriba = () => { const pg = paginaActual(); if (pg) pg.querySelector('.page-content').scrollTop = 0; };
   function terminar() {
     const a = E.activa; if (!a) return;
-    const n = a.ejercicios.reduce((s, x) => s + x.series.filter((z) => z.hecho).length, 0);
-    const total = a.ejercicios.reduce((s, x) => s + x.series.length, 0);
-    if (!n) { app.dialog.confirm('No has marcado ninguna serie. ¿Salir sin guardar?', 'Terminar', () => descartar()); return; }
+    const n = a.ejercicios.filter(ejHecho).length; const total = a.ejercicios.length;
+    if (!a.ejercicios.some((x) => x.series.some((z) => z.hecho))) { aviso('Marca primero los ejercicios que has hecho'); return; }
     const guardarYa = () => {
       a.fin = ahoraISO();
       a.ejercicios = a.ejercicios.map((x) => ({ ej: x.ej, series: x.series.filter((s) => s.hecho).map(({ peso, reps }) => ({ peso, reps })) })).filter((x) => x.series.length);
@@ -312,7 +322,7 @@
       delete a.foco; E.historial.push(a); E.activa = null; guardar(); pararDescanso(); soltarPantalla();
       navegar(`/resumen/${a.id}/`, { reloadCurrent: true }); refrescar();
     };
-    if (n < total) app.dialog.confirm(`Has hecho ${n} de ${total} series. Se guarda lo que has marcado.`, 'Terminar entreno', guardarYa); else guardarYa();
+    if (n < total) app.dialog.confirm(`Has hecho ${n} de ${total} ejercicios. Se guarda lo que has marcado.`, 'Terminar', guardarYa); else guardarYa();
   }
   function descartar() { E.activa = null; guardar(); pararDescanso(); soltarPantalla(); app.views.current.router.back(); refrescar(); }
 
@@ -321,10 +331,10 @@
     const b = buscarDia(s.diaId); usarColor(colorDia(s.diaId));
     const min = Math.round((new Date(s.fin) - new Date(s.inicio)) / 60000);
     let html = `<div class="fecha-hoy">${esc(mayus(nombreFecha(isoDeInstante(s.fin))))}</div>
-      <div class="block block-strong inset"><div class="cifras"><div><b>${seriesHechas(s)}<small class="suave">/${b ? series(b.d) : seriesHechas(s)}</small></b>series</div><div><b>${min}</b>minutos</div></div></div>`;
+      <div class="block block-strong inset"><div class="cifras"><div><b>${seriesHechas(s)}<small class="suave">/${b ? series(b.d) : seriesHechas(s)}</small></b>series</div>${min >= 1 ? `<div><b>${min}</b>minutos</div>` : ''}</div></div>`;
     if (s.records && s.records.length) html += `<div class="hecho-hoy">${ic('star_fill')}<span>Récord en ${s.records.map(esc).join(', ')}</span></div>`;
     const filas = s.ejercicios.map((x) => item({ media: `<i class="f7-icons marca-ok">checkmark_circle_fill</i>`, titulo: esc(D.ejercicios[x.ej] ? D.ejercicios[x.ej].nombre : x.ej),
-      texto: `<span class="marcas">${x.series.map(marca).join('   ')}</span>` }));
+      texto: x.series.some((z) => z.reps) ? `<span class="marcas">${x.series.map(marca).join('   ')}</span>` : `${x.series.length} series` }));
     if (b) for (const e of b.d.ejercicios) if (!s.ejercicios.some((x) => x.ej === e.ej)) filas.push(item({ media: `<i class="f7-icons suave">circle</i>`, titulo: `<span class="suave">${esc(D.ejercicios[e.ej].nombre)}</span>`, texto: 'No hecho' }));
     html += seccion('Lo que hiciste') + lista(filas, 'media-list lista-ej');
     html += `<div class="block" style="text-align:center"><button class="enlace-peligro" data-borrar-sesion="${s.id}">Borrar este entreno</button></div>`;
@@ -543,11 +553,13 @@
   app.views.create('#view-cuerpo', { url: '/cuerpo/' });
 
   // ---------------------------------------------------------------- eventos
-  const SEL = '[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
+  const SEL = '[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest(SEL); if (!t) return;
     const ds = t.dataset; if (t.tagName === 'A') ev.preventDefault();
-    if (ds.elegir) { diaElegido = ds.elegir; refrescar(); const pc = document.querySelector('#view-hoy .page-current .page-content'); if (pc) pc.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (ds.check) { const [dia, i] = ds.check.split(':'); marcarEjercicio(dia, Number(i)); }
+    else if ('desmarcar' in ds) { E.activa = null; guardar(); refrescar(); }
+    else if (ds.elegir) { diaElegido = ds.elegir; refrescar(); const pc = document.querySelector('#view-hoy .page-current .page-content'); if (pc) pc.scrollTo({ top: 0, behavior: 'smooth' }); }
     else if (ds.musculo) seleccionarMusculo(musculoSel === ds.musculo ? null : ds.musculo);
     else if (ds.modoCuerpo) { modoCuerpo = ds.modoCuerpo; musculoSel = null; refrescar(); }
     else if (ds.periodo) { periodoCalor = Number(ds.periodo); refrescar(); }
