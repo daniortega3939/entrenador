@@ -314,3 +314,4 @@ ul.claves li { margin-bottom: 6px; }
 .boton-grande[disabled] { opacity: .35; pointer-events: none; }
 .musc-dia { color: var(--gris); font-size: 13px; }
 .lista-semana .item-title { white-space: normal; line-height: 1.25; }
+.visor-carga .reintentar { margin-top: 6px; border: 0; border-radius: 18px; height: 36px; padding: 0 18px; background: var(--tarjeta-2); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }

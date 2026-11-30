@@ -439,7 +439,8 @@
   function montarVisores(pageEl) {
     pageEl.querySelectorAll('.visor3d').forEach((cont) => {
       if (cont.dataset.montado) return; cont.dataset.montado = '1';
-      const fallo = () => { cont.innerHTML = '<div class="visor-carga">Este móvil no puede mostrar el modelo 3D.</div>'; };
+      // si falla la carga (sin conexión, un archivo que no llegó...) se puede reintentar recargando la app
+      const fallo = () => { cont.innerHTML = '<div class="visor-carga">No se ha podido cargar el modelo 3D.<button class="reintentar" onclick="location.reload()">Reintentar</button></div>'; };
       const arrancar = () => { try { visores.set('cuerpo', window.Visor3D.montar(cont, { ...opcionesVisor(), alFallar: fallo })); } catch (_) { fallo(); } };
       if (window.Visor3D) arrancar(); else { window.addEventListener('visor3d-listo', arrancar, { once: true }); setTimeout(() => { if (!window.Visor3D && cont.isConnected) fallo(); }, 8000); }
     });
