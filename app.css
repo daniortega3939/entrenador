@@ -316,3 +316,73 @@ ul.claves li { margin-bottom: 6px; }
 .lista-semana .item-title { white-space: normal; line-height: 1.25; }
 .visor-carga .reintentar { margin-top: 6px; border: 0; border-radius: 18px; height: 36px; padding: 0 18px; background: var(--tarjeta-2); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .quien { text-align: center; } .quien p { margin: 8px 0 18px; font-size: 17px; } .quien .boton-grande + .boton-grande { margin-top: 12px; } .quien .peq { margin-top: 18px; }
+
+
+/* ---------- más vivo: anillos, entradas escalonadas y rebotes (curvas tipo iOS) ---------- */
+:root { --muelle: cubic-bezier(.34, 1.56, .64, 1); --suave: cubic-bezier(.2, .8, .2, 1); }
+.redonda { font-family: var(--redonda); }
+.resumen-semana, .cabecera-dia { display: flex; align-items: center; gap: 16px; margin: 8px 16px 0; padding: 16px 18px; border-radius: 22px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--dia) 30%, var(--tarjeta)) 0%, var(--tarjeta) 75%); }
+.resumen-semana b, .cabecera-dia b { display: block; font-size: 30px; font-weight: 800; color: #fff; line-height: 1.05; letter-spacing: -.3px; }
+.resumen-semana span, .cabecera-dia span { display: block; color: rgba(255,255,255,.72); font-size: 15px; margin-top: 3px; }
+.cabecera-dia small { display: block; color: color-mix(in srgb, var(--dia) 75%, #fff); font-size: 13px; margin-top: 5px; font-weight: 600; }
+.anillo { flex-shrink: 0; overflow: visible; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--dia) 50%, transparent)); }
+.anillo-fondo { fill: none; stroke: color-mix(in srgb, var(--dia) 22%, #000); }
+.anillo-valor { fill: none; stroke: var(--dia); stroke-linecap: round; transition: stroke-dashoffset .9s var(--suave); }
+.entra .anillo-valor { animation: llenar 1.2s var(--suave) .15s both; }
+@keyframes llenar { from { stroke-dashoffset: var(--c); } }
+
+.entra .list li, .entra .resumen-semana, .entra .cabecera-dia, .entra .titulo-seccion, .entra .hecho-hoy, .entra .opcion-rutina,
+.entra .quien p, .entra .sello h2, .entra .block-strong { animation: subir .6s var(--suave) both; }
+.entra .list li:nth-child(2) { animation-delay: .05s; } .entra .list li:nth-child(3) { animation-delay: .1s; }
+.entra .list li:nth-child(4) { animation-delay: .15s; } .entra .list li:nth-child(5) { animation-delay: .2s; }
+.entra .list li:nth-child(6) { animation-delay: .25s; } .entra .list li:nth-child(n+7) { animation-delay: .3s; }
+.entra .opcion-rutina:nth-of-type(2) { animation-delay: .08s; }
+@keyframes subir { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+
+/* toques: se hunden un poco y vuelven con rebote */
+.list li > a.item-link, .boton-grande, .opcion-rutina, .dias-num button, .hecho-hoy, .marcar-ej { transition: transform .4s var(--muelle), background-color .25s, box-shadow .3s; }
+.list li > a.item-link:active, .boton-grande:active, .opcion-rutina:active, .dias-num button:active, .hecho-hoy:active { transform: scale(.97); transition-duration: .12s; }
+.marcar-ej:active { transform: scale(.82); transition-duration: .1s; }
+.marcar-ej.on { box-shadow: 0 0 16px color-mix(in srgb, var(--verde-ok) 55%, transparent); }
+.pop .marcar-ej { animation: pop .55s var(--muelle); }
+.pop .marcar-ej .f7-icons { animation: aparecer .4s var(--suave) .05s both; }
+.pop .item-title { animation: apagar .5s var(--suave); }
+@keyframes pop { 0% { transform: scale(.55); } 55% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes aparecer { from { opacity: 0; transform: scale(.2) rotate(-30deg); } }
+@keyframes apagar { from { color: #fff; } }
+
+/* colores con más luz */
+.disco { background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 55%, #fff) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 72%, #000) 100%);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--c) 42%, transparent); }
+.lista-semana li.dia-sel > a { background: linear-gradient(90deg, color-mix(in srgb, var(--dia) 30%, transparent), color-mix(in srgb, var(--dia) 6%, transparent)); }
+.lista-semana .item-after { background: var(--dia); color: var(--dia-texto, #fff); padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; align-self: center; }
+.boton-grande { background: linear-gradient(135deg, color-mix(in srgb, var(--dia) 80%, #fff) -20%, var(--dia) 45%, color-mix(in srgb, var(--dia) 75%, #000) 120%); }
+.boton-grande:not([disabled]) { box-shadow: 0 10px 28px -6px color-mix(in srgb, var(--dia) 60%, transparent); }
+
+/* elegir rutina */
+.quien { text-align: left; }
+.quien > p:first-child { font-family: var(--redonda); font-size: 24px; font-weight: 800; color: #fff; margin: 4px 0 16px; }
+.opcion-rutina { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; border: 0; text-align: left; margin-bottom: 12px;
+  padding: 20px 46px 20px 20px; border-radius: 22px; color: #fff; font: inherit; cursor: pointer;
+  background: linear-gradient(135deg, #ff3b6b 0%, #fa114f 40%, #7a0626 100%); box-shadow: 0 12px 30px -10px rgba(250,17,79,.6); }
+.opcion-rutina:nth-of-type(2) { background: linear-gradient(135deg, #d07cff 0%, #bf5af2 40%, #4f1873 100%); box-shadow: 0 12px 30px -10px rgba(191,90,242,.6); }
+.opcion-rutina b { font-family: var(--redonda); font-size: 24px; font-weight: 800; }
+.opcion-rutina span { opacity: .88; font-size: 15px; margin-top: 4px; }
+.opcion-rutina .f7-icons { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 20px; opacity: .8; }
+
+/* sello al guardar */
+.sello { text-align: center; margin: 6px 0 2px; }
+.sello svg { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--verde-ok) 45%, transparent)); }
+.sello h2 { font-family: var(--redonda); font-size: 26px; margin: 10px 0 2px; }
+.sello-aro { fill: none; stroke: var(--verde-ok); stroke-width: 8; stroke-linecap: round; }
+.sello-check { fill: none; stroke: var(--verde-ok); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.entra .sello-aro { stroke-dasharray: 327; animation: trazo .8s var(--suave) both; transform: rotate(-90deg); transform-origin: 60px 60px; }
+.entra .sello-check { stroke-dasharray: 70; animation: trazo-check .45s var(--suave) .65s both; }
+.entra .sello svg { animation: pop .6s var(--muelle) .95s both; }
+@keyframes trazo { from { stroke-dashoffset: 327; } }
+@keyframes trazo-check { from { stroke-dashoffset: 70; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .entra *, .pop *, .anillo-valor { animation: none !important; transition: none !important; }
+}

@@ -4,6 +4,7 @@
 (() => {
   'use strict';
   const D = window.DATOS;
+  const DIAS_POSIBLES = [2, 3, 4, 5, 6]; // días por semana que se pueden elegir
   const CLAVE = 'entrenador.v1';
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
@@ -33,21 +34,26 @@
     if (!e || !e.historial) e = { historial: [], activa: null, inicioBloque: null, sonido: true };
     return migrar(e);
   }
-  // cada persona (familia) tiene sus rutinas; si la guardada ya no existe, la app pregunta quién eres
+  // cada tipo de rutina (familia) tiene versiones para algunos días por semana; si la guardada ya no existe, la app pregunta
   function personas() { return [...new Set(D.rutinas.map((r) => r.familia))]; }
-  function nombrePersona(f) { const r = D.rutinas.find((x) => x.familia === f); const m = r && r.titulo.match(/Rutina de ([^:]+)/); return m ? m[1] : f; }
+  function nombrePersona(f) { const r = D.rutinas.find((x) => x.familia === f); return r ? r.corto.split(',')[0] : f; }
   function diasDe(f) { return D.rutinas.filter((r) => r.familia === f).map((r) => r.dias_por_semana).sort((a, b) => a - b); }
   function migrar(e) {
+    const antes = { dani: 'equilibrada', cristina: 'gluteo' };
+    if (antes[e.familia]) e.familia = antes[e.familia];
+    const ids = (id) => String(id || '').replace(/^dani_/, 'equilibrada_').replace(/^cristina_/, 'gluteo_');
+    for (const x of e.historial) x.diaId = ids(x.diaId);
+    if (e.activa) e.activa.diaId = ids(e.activa.diaId);
     if (!personas().includes(e.familia)) e.familia = null;
-    if (e.familia && !diasDe(e.familia).includes(e.dias)) e.dias = diasDe(e.familia)[0];
-    if (!e.dias) e.dias = 4;
+    if (!DIAS_POSIBLES.includes(e.dias)) e.dias = 4;
     delete e.cal; delete e.rutinaId; delete e.semanaManual;
     if (e.activa && !D.rutinas.some((r) => r.dias.some((d) => d.id === e.activa.diaId))) e.activa = null;
     return e;
   }
   const guardar = () => localStorage.setItem(CLAVE, JSON.stringify(E));
 
-  const rutina = () => D.rutinas.find((r) => r.familia === E.familia && r.dias_por_semana === E.dias) || D.rutinas[0];
+  const rutina = () => { const rs = D.rutinas.filter((r) => r.familia === E.familia); if (!rs.length) return D.rutinas[0];
+    return rs.find((r) => r.dias_por_semana === E.dias) || [...rs].sort((a, b) => Math.abs(a.dias_por_semana - E.dias) - Math.abs(b.dias_por_semana - E.dias) || b.dias_por_semana - a.dias_por_semana)[0]; };
   const buscarDia = (diaId) => { for (const r of D.rutinas) for (const d of r.dias) if (d.id === diaId) return { r, d }; return null; };
   const colorDia = (diaId) => { const b = buscarDia(diaId); return b ? COLORES[b.r.dias.indexOf(b.d) % COLORES.length] : 'rosa'; };
   const usarColor = (c) => { const st = document.documentElement.style; st.setProperty('--dia', HEX[c]); st.setProperty('--dia-texto', OSCURO.has(c) ? '#000' : '#fff'); };
@@ -131,6 +137,13 @@
       ${sub ? `<div class="item-subtitle">${sub}</div>` : ''}${texto ? `<div class="item-text">${texto}</div>` : ''}</div>${href ? '</a>' : '</div>'}</li>`;
   const lista = (items, clase = '') => `<div class="list list-strong inset list-dividers ${clase}"><ul>${items.join('')}</ul></div>`;
   const seccion = (t, extra = '') => `<div class="titulo-seccion"><h2>${t}</h2>${extra}</div>`;
+  function anillo(frac, t = 64, g = 9) {
+    const r = (t - g) / 2; const c = 2 * Math.PI * r; const f = Math.max(0, Math.min(1, frac || 0));
+    return `<svg class="anillo" width="${t}" height="${t}" viewBox="0 0 ${t} ${t}" style="--c:${c.toFixed(1)}">
+      <circle cx="${t / 2}" cy="${t / 2}" r="${r}" class="anillo-fondo" stroke-width="${g}"/>
+      <circle cx="${t / 2}" cy="${t / 2}" r="${r}" class="anillo-valor" stroke-width="${g}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - f)).toFixed(1)}"
+        transform="rotate(-90 ${t / 2} ${t / 2})"/></svg>`;
+  }
   const puntosSemana = (n, total) => `<span class="puntos">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 
   // ---------------------------------------------------------------- HOY
@@ -142,13 +155,16 @@
   function pHoy() {
     if (!E.familia) {
       usarColor('rosa');
-      return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html: `<div class="block quien"><p>¿De quién es este móvil? Así te pongo tu rutina.</p>
-        ${personas().map((f) => `<button class="boton-grande" data-familia="${f}">Soy ${esc(nombrePersona(f))}</button>`).join('')}
-        <p class="peq suave">Lo puedes cambiar cuando quieras en Ajustes.</p></div>` };
+      return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html: `<div class="block quien"><p>Elige tu rutina</p>
+        ${personas().map((f) => { const r = D.rutinas.find((x) => x.familia === f);
+          return `<button class="opcion-rutina" data-familia="${f}"><b>${esc(nombrePersona(f))}</b><span>${esc(r.subtitulo)}</span>${ic('chevron_right')}</button>`; }).join('')}
+        <p class="peq suave">Las dos tienen los mismos días y ejercicios, para poder entrenar juntos. Lo puedes cambiar en Ajustes.</p></div>` };
     }
     const r = rutina(); const sem = semana(); const sig = siguienteDia(r); const ya = hechosSemana(r);
     usarColor(colorDia(E.activa ? E.activa.diaId : sig.id));
-    let html = `<div class="linea-semana"><span>Esta semana</span><b>${sem.hechos} de ${E.dias}</b>${puntosSemana(sem.hechos, E.dias)}</div>`;
+    const quedan = Math.max(0, E.dias - sem.hechos);
+    let html = `<div class="resumen-semana">${anillo(sem.hechos / E.dias, 64, 9)}<div><b class="redonda">${sem.hechos} de ${E.dias}</b>
+        <span>${quedan ? `entrenos esta semana. ${quedan === 1 ? 'Te queda 1' : `Te quedan ${quedan}`}.` : 'entrenos. ¡Semana completa!'}</span></div></div>`;
     const hechoHoy = sesionesDel(hoy()).pop();
     if (hechoHoy) { const b = buscarDia(hechoHoy.diaId);
       html += `<a href="/resumen/${hechoHoy.id}/" class="hecho-hoy">${ic('checkmark_circle_fill')}<span>Hoy ya has hecho <b>${esc(b ? nombreCorto(b.d) : 'un entreno')}</b></span></a>`; }
@@ -173,10 +189,13 @@
     const a = E.activa && E.activa.diaId === id ? E.activa : null;
     const marcados = a ? a.ejercicios.filter(ejHecho).length : 0;
     const ya = hechosSemana(b.r).get(id);
-    let html = ya ? `<div class="hecho-hoy">${ic('checkmark_circle_fill')}<span>Ya lo hiciste el ${DIAS_LARGOS[deIso(isoDeInstante(ya.fin)).getDay()]}</span></div>` : '';
+    const musDia = nombresMusculos(Object.entries(d.principales || {}).sort((p, q) => q[1] - p[1]).map((p) => p[0]));
+    let html = `<div class="cabecera-dia">${anillo(marcados / d.ejercicios.length, 58, 8)}<div><b class="redonda">${marcados} de ${d.ejercicios.length}</b>
+        <span>${marcados === d.ejercicios.length ? '¡Todo hecho! Dale a Terminar.' : 'ejercicios hechos'}</span><small>${esc(musDia)}</small></div></div>`;
+    if (ya) html += `<div class="hecho-hoy">${ic('checkmark_circle_fill')}<span>Ya lo hiciste el ${DIAS_LARGOS[deIso(isoDeInstante(ya.fin)).getDay()]}</span></div>`;
     html += lista(d.ejercicios.map((e, i) => { const ej = D.ejercicios[e.ej]; const on = a && ejHecho(a.ejercicios[i]);
       const musc = `<span class="m-p">${esc(nombresMusculos(ej.principal, 3))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, 3))}</span>` : ''}`;
-      return `<li class="${on ? 'ej-on' : ''}"><div class="item-content">
+      return `<li class="${on ? 'ej-on' : ''} ${ultimoMarcado === `${id}:${i}` ? 'pop' : ''}"><div class="item-content">
         <div class="item-media"><button class="marcar-ej ${on ? 'on' : ''}" data-check="${id}:${i}" aria-label="Marcar ${esc(ej.nombre)}">${ic('checkmark_alt')}</button></div>
         <a href="/ej/${e.ej}/${id}/${i}/" class="item-inner ir-ej">${animacion(ej, 'mini')}<div class="ir-ej-txt">
           <div class="item-title">${esc(ej.nombre)}</div><div class="item-subtitle">${musc}</div>
@@ -193,11 +212,13 @@
       ejercicios: b.d.ejercicios.map((e) => ({ ej: e.ej,
         series: Array.from({ length: sem === 5 ? Math.max(1, Math.ceil(e.series / 2)) : e.series }, () => ({ peso: '', reps: '', hecho: false })) })) };
   }
+  let ultimoMarcado = null; // el ejercicio recién marcado rebota una vez
   function marcarEjercicio(diaId, i) {
     const hacer = () => {
       if (!E.activa || E.activa.diaId !== diaId) { nuevoEntreno(diaId); pedirPantallaEncendida(); } // pantalla encendida mientras entrenas
       const x = E.activa.ejercicios[i]; const on = !ejHecho(x); x.series.forEach((z) => { z.hecho = on; });
-      guardar(); refrescar();
+      ultimoMarcado = on ? `${diaId}:${i}` : null; guardar(); refrescar(); ultimoMarcado = null;
+      if (on && navigator.vibrate) navigator.vibrate(12);
     };
     if (E.activa && E.activa.diaId !== diaId && E.activa.ejercicios.some(ejHecho)) {
       const b = buscarDia(E.activa.diaId);
@@ -343,7 +364,9 @@
     const s = E.historial.find((x) => x.id === id); if (!s) return { titulo: 'Resumen', atras: true, html: '' };
     const b = buscarDia(s.diaId); usarColor(colorDia(s.diaId));
     const min = Math.round((new Date(s.fin) - new Date(s.inicio)) / 60000);
-    let html = `<div class="fecha-hoy">${esc(mayus(nombreFecha(isoDeInstante(s.fin))))}</div>
+    let html = `<div class="sello"><svg viewBox="0 0 120 120" width="112" height="112"><circle cx="60" cy="60" r="52" class="sello-aro"/>
+        <path d="M38 62 l15 15 l30 -32" class="sello-check"/></svg><h2>Entreno guardado</h2></div>
+      <div class="fecha-hoy" style="text-align:center">${esc(mayus(nombreFecha(isoDeInstante(s.fin))))}</div>
       <div class="block block-strong inset"><div class="cifras"><div><b>${seriesHechas(s)}<small class="suave">/${b ? series(b.d) : seriesHechas(s)}</small></b>series</div>${min >= 1 ? `<div><b>${min}</b>minutos</div>` : ''}</div></div>`;
     if (s.records && s.records.length) html += `<div class="hecho-hoy">${ic('star_fill')}<span>Récord en ${s.records.map(esc).join(', ')}</span></div>`;
     const filas = s.ejercicios.map((x) => item({ media: `<i class="f7-icons marca-ok">checkmark_circle_fill</i>`, titulo: esc(D.ejercicios[x.ej] ? D.ejercicios[x.ej].nombre : x.ej),
@@ -469,14 +492,23 @@
   }
 
   // ---------------------------------------------------------------- AJUSTES
+  // explica cómo encaja la rutina con los días elegidos
+  function notaDias(r, dias) {
+    const lista = r.dias.map((d) => esc(nombreCorto(d))).join(', ');
+    if (r.dias_por_semana === E.dias) return `Pensada para ${E.dias} días: ${lista}.`;
+    const pensada = `Esta rutina está pensada para ${dias.join(' o ')} días.`;
+    return E.dias < r.dias_por_semana
+      ? `${pensada} Con ${E.dias} a la semana vas rotando sus ${r.dias_por_semana} días (${lista}): cada semana sigues donde lo dejaste.`
+      : `${pensada} Con ${E.dias} a la semana repites los primeros días de ${lista}.`;
+  }
   function pAjustes() {
     const r = rutina(); const dias = E.familia ? diasDe(E.familia) : [];
     const html = seccion('Tu rutina') + `<div class="block block-strong inset" style="margin-top:0"><div class="segmented segmented-strong">
         ${personas().map((f) => `<button class="button ${E.familia === f ? 'button-active' : ''}" data-familia="${f}">${esc(nombrePersona(f))}</button>`).join('')}</div>
         ${E.familia ? `<p class="peq suave" style="margin:10px 0 0">${esc(r.subtitulo)}.</p>` : ''}</div>
-      ${dias.length > 1 ? `${seccion('Días por semana')}<div class="block block-strong inset" style="margin-top:0"><div class="dias-num">${dias.map((n) =>
+      ${E.familia ? `${seccion('Días por semana')}<div class="block block-strong inset" style="margin-top:0"><div class="dias-num">${DIAS_POSIBLES.map((n) =>
         `<button data-dias="${n}" class="${E.dias === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-        <p class="peq suave" style="margin:10px 0 0">${esc(r.corto)}: ${r.dias.map((d) => esc(nombreCorto(d))).join(', ')}.</p></div>` : ''}
+        <p class="peq suave" style="margin:10px 0 0">${notaDias(r, dias)}</p></div>` : ''}
       <div class="list list-strong inset list-dividers"><ul>
         <li><a href="#" class="item-link list-button" data-exportar>Hacer copia de seguridad</a></li>
         <li><label class="item-link list-button">Recuperar copia<input type="file" accept="application/json,.json" id="importar" hidden></label></li>
@@ -530,15 +562,25 @@
   function construir(nombre, params) {
     const c = PANTALLAS[nombre](params || {});
     return `<div class="page ${nombre === 'sesion' ? 'no-toolbar' : ''}" data-name="${nombre}" data-ruta="${nombre}" data-params="${esc(JSON.stringify(params || {}))}">${navbar(c)}
-      <div class="page-content">${c.html}<div style="height:30px"></div></div></div>`;
+      <div class="page-content entra">${c.html}<div style="height:30px"></div></div></div>`;
   }
   function repintar(pageEl) {
     if (!pageEl || !pageEl.dataset.ruta) return;
     const c = PANTALLAS[pageEl.dataset.ruta](JSON.parse(pageEl.dataset.params || '{}'));
     const pc = pageEl.querySelector('.page-content'); const y = pc.scrollTop;
-    pc.innerHTML = c.html + '<div style="height:30px"></div>'; pc.scrollTop = y; tras(pageEl);
+    const antes = [...pc.querySelectorAll('.anillo-valor')].map((a) => a.getAttribute('stroke-dashoffset'));
+    pc.innerHTML = c.html + '<div style="height:30px"></div>'; pc.scrollTop = y;
+    // los anillos que cambian de valor se mueven desde el valor anterior
+    pc.querySelectorAll('.anillo-valor').forEach((a, k) => { const nuevo = a.getAttribute('stroke-dashoffset');
+      if (antes[k] == null || antes[k] === nuevo) return;
+      a.style.transition = 'none'; a.style.strokeDashoffset = antes[k] + 'px'; a.getBoundingClientRect();
+      a.style.transition = ''; a.style.strokeDashoffset = nuevo + 'px'; });
+    tras(pageEl);
   }
-  function tras(pageEl) { if (pageEl.dataset.ruta === 'historial') montarCalendario(pageEl); montarVisores(pageEl); }
+  function tras(pageEl) {
+    if (pageEl.dataset.ruta === 'historial') montarCalendario(pageEl); montarVisores(pageEl);
+    const pc = pageEl.querySelector('.page-content.entra'); if (pc) setTimeout(() => pc.classList.remove('entra'), 1400); // la entrada solo una vez
+  }
   const vistas = () => [...document.querySelectorAll('.view')].map((v) => v.f7View).filter(Boolean);
   const paginaActual = () => app.views.current && app.views.current.router.currentPageEl;
   // la página que se ve se repinta la última para que su color sea el que quede
@@ -576,7 +618,7 @@
     else if (ds.periodo) { periodoCalor = Number(ds.periodo); refrescar(); }
     else if (ds.empezar) empezar(ds.empezar);
     else if (ds.dias) { E.dias = Number(ds.dias); diaElegido = null; guardar(); refrescar(); }
-    else if (ds.familia) { E.familia = ds.familia; if (!diasDe(E.familia).includes(E.dias)) E.dias = diasDe(E.familia)[0]; diaElegido = null; guardar(); refrescar(); }
+    else if (ds.familia) { const nueva = !E.familia; E.familia = ds.familia; if (nueva) E.dias = diasDe(E.familia)[0]; diaElegido = null; guardar(); refrescar(); }
     else if (ds.hecho) { const [i, j] = ds.hecho.split(':').map(Number); serieHecha(i, j); }
     else if (ds.paso) {
       const [k, sgn] = ds.paso.split(':'); const caja = t.closest('.caja'); const inp = caja.querySelector('input'); const v = num(inp.value) || 0;
