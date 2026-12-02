@@ -315,3 +315,4 @@ ul.claves li { margin-bottom: 6px; }
 .musc-dia { color: var(--gris); font-size: 13px; }
 .lista-semana .item-title { white-space: normal; line-height: 1.25; }
 .visor-carga .reintentar { margin-top: 6px; border: 0; border-radius: 18px; height: 36px; padding: 0 18px; background: var(--tarjeta-2); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.quien { text-align: center; } .quien p { margin: 8px 0 18px; font-size: 17px; } .quien .boton-grande + .boton-grande { margin-top: 12px; } .quien .peq { margin-top: 18px; }
