@@ -164,7 +164,7 @@ window.DATOS = {
     },
     {
      "nombre": "Día 3: Torso B",
-     "enfoque": "Espalda, pecho con polea, hombro posterior y brazos",
+     "enfoque": "Espalda, pecho con mancuernas, hombro posterior y brazos",
      "duracion": "55-65 min",
      "ejercicios": [
       {
@@ -176,17 +176,18 @@ window.DATOS = {
        "tempo": "2-1-2"
       },
       {
-       "ej": "cruce_poleas",
+       "ej": "aperturas_manc",
        "series": 4,
-       "reps": "12-15",
+       "reps": "10-15",
        "rir": "1",
        "descanso": "60-90 s",
-       "tempo": "2-1-2"
+       "tempo": "3-1-1",
+       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
       },
       {
-       "ej": "pajaro_polea",
+       "ej": "pajaro",
        "series": 4,
-       "reps": "15-20",
+       "reps": "12-15",
        "rir": "1",
        "descanso": "60-90 s",
        "tempo": "2-0-1"
@@ -471,7 +472,7 @@ window.DATOS = {
     },
     {
      "nombre": "Día 3: Torso B",
-     "enfoque": "Espalda, pecho con polea, hombro posterior y brazos",
+     "enfoque": "Espalda, pecho con mancuernas, hombro posterior y brazos",
      "duracion": "55-65 min",
      "ejercicios": [
       {
@@ -483,17 +484,18 @@ window.DATOS = {
        "tempo": "2-1-2"
       },
       {
-       "ej": "cruce_poleas",
+       "ej": "aperturas_manc",
        "series": 4,
-       "reps": "12-15",
+       "reps": "10-15",
        "rir": "1",
        "descanso": "60-90 s",
-       "tempo": "2-1-2"
+       "tempo": "3-1-1",
+       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
       },
       {
-       "ej": "pajaro_polea",
+       "ej": "pajaro",
        "series": 4,
-       "reps": "15-20",
+       "reps": "12-15",
        "rir": "1",
        "descanso": "60-90 s",
        "tempo": "2-0-1"
@@ -845,7 +847,7 @@ window.DATOS = {
     },
     {
      "nombre": "Día 3: Torso B",
-     "enfoque": "Espalda, pecho con polea, hombro posterior y brazos",
+     "enfoque": "Espalda, pecho con mancuernas, hombro posterior y brazos",
      "duracion": "55-65 min",
      "ejercicios": [
       {
@@ -857,17 +859,18 @@ window.DATOS = {
        "tempo": "2-1-2"
       },
       {
-       "ej": "cruce_poleas",
+       "ej": "aperturas_manc",
        "series": 4,
-       "reps": "12-15",
+       "reps": "10-15",
        "rir": "1",
        "descanso": "60-90 s",
-       "tempo": "2-1-2"
+       "tempo": "3-1-1",
+       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
       },
       {
-       "ej": "pajaro_polea",
+       "ej": "pajaro",
        "series": 4,
-       "reps": "15-20",
+       "reps": "12-15",
        "rir": "1",
        "descanso": "60-90 s",
        "tempo": "2-0-1"
