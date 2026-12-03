@@ -4,7 +4,7 @@ window.DATOS = {
    "id": "equilibrada_4d",
    "corto": "Rutina 1, 4 días",
    "titulo": "Rutina 1: 4 días",
-   "subtitulo": "Torso y pierna, todo el cuerpo por igual",
+   "subtitulo": "Tirón, empuje y dos días de pierna",
    "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Mismos días y ejercicios que la Rutina 2, para poder entrenar juntos.",
    "familia": "equilibrada",
    "dias_por_semana": 4,
@@ -12,18 +12,19 @@ window.DATOS = {
     1,
     2,
     4,
-    5
+    6
    ],
    "nivel": "Intermedio",
    "semana": [
-    "Lunes: Torso A",
-    "Martes: Pierna A",
-    "Jueves: Torso B",
-    "Viernes: Pierna B",
+    "Lunes: Tirón",
+    "Martes: Empuje",
+    "Jueves: Pierna A",
+    "Sábado: Pierna B",
     "Resto de días: descanso o cardio suave"
    ],
    "criterios": [
-    "Torso y pierna alternos: cada músculo se entrena 2 veces por semana con al menos 48 horas de descanso entre medias.",
+    "Un día de tirón (espalda y bíceps), uno de empuje (pecho, hombro y tríceps) y dos de pierna: cada día trabaja un tipo de movimiento.",
+    "La pierna se entrena 2 veces por semana; el tren superior, una vez con 20 series por día (la versión de 5 días le añade un segundo estímulo).",
     "5 ejercicios por día y 4 series en cada uno (20 series): sesiones de una hora, fáciles de seguir.",
     "Primero los básicos pesados (6-10 repeticiones, RIR 2) y al final los aislamientos (12-20 repeticiones, RIR 1).",
     "Se priorizan ejercicios que trabajan el músculo estirado (curl inclinado, extensión sobre la cabeza, curl femoral sentado, peso muerto rumano) y poleas y máquinas, que cansan menos para el mismo estímulo.",
@@ -31,18 +32,10 @@ window.DATOS = {
    ],
    "dias": [
     {
-     "nombre": "Día 1: Torso A",
-     "enfoque": "Pecho y espalda pesados, más hombro lateral",
+     "nombre": "Día 1: Tirón",
+     "enfoque": "Espalda, hombro posterior y bíceps",
      "duracion": "55-65 min",
      "ejercicios": [
-      {
-       "ej": "press_banca",
-       "series": 4,
-       "reps": "6-8",
-       "rir": "2",
-       "descanso": "2-3 min",
-       "tempo": "3-0-1"
-      },
       {
        "ej": "dominadas",
        "series": 4,
@@ -53,12 +46,13 @@ window.DATOS = {
        "nota": "Con máquina asistida o goma si no llegas a 6."
       },
       {
-       "ej": "press_inclinado_manc",
+       "ej": "remo_t",
        "series": 4,
        "reps": "8-10",
-       "rir": "1-2",
+       "rir": "2",
        "descanso": "2 min",
-       "tempo": "3-0-1"
+       "tempo": "2-1-2",
+       "nota": "Pecho apoyado si tu gimnasio tiene la versión con soporte: descarga la zona lumbar."
       },
       {
        "ej": "remo_polea",
@@ -70,12 +64,20 @@ window.DATOS = {
        "nota": "Lleva el triángulo al ombligo y deja que la espalda se estire al volver."
       },
       {
-       "ej": "elev_laterales",
+       "ej": "pajaro",
        "series": 4,
        "reps": "12-15",
        "rir": "1",
        "descanso": "60-90 s",
        "tempo": "2-0-1"
+      },
+      {
+       "ej": "curl_inclinado",
+       "series": 4,
+       "reps": "10-12",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-0-1"
       }
      ],
      "id": "equilibrada_4d_d1",
@@ -84,20 +86,80 @@ window.DATOS = {
       "back": "img/mapa/equilibrada_4d_d1_back.webp"
      },
      "principales": {
-      "pecho": 8,
-      "dorsal": 8,
-      "trapecio": 4,
-      "deltoide_lateral": 4
+      "dorsal": 12,
+      "trapecio": 8,
+      "deltoide_posterior": 4,
+      "biceps": 4
      },
      "secundarios": {
-      "deltoide_anterior": 8,
-      "triceps": 8,
-      "biceps": 8,
-      "deltoide_posterior": 8
+      "lumbar": 4,
+      "antebrazo": 4
      }
     },
     {
-     "nombre": "Día 2: Pierna A",
+     "nombre": "Día 2: Empuje",
+     "enfoque": "Pecho, hombro y tríceps",
+     "duracion": "55-65 min",
+     "ejercicios": [
+      {
+       "ej": "press_banca",
+       "series": 4,
+       "reps": "6-8",
+       "rir": "2",
+       "descanso": "2-3 min",
+       "tempo": "3-0-1"
+      },
+      {
+       "ej": "press_inclinado_manc",
+       "series": 4,
+       "reps": "8-10",
+       "rir": "1-2",
+       "descanso": "2 min",
+       "tempo": "3-0-1"
+      },
+      {
+       "ej": "aperturas_manc",
+       "series": 4,
+       "reps": "10-15",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-1-1",
+       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
+      },
+      {
+       "ej": "elev_laterales",
+       "series": 4,
+       "reps": "12-15",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "2-0-1"
+      },
+      {
+       "ej": "triceps_overhead",
+       "series": 4,
+       "reps": "10-12",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-0-1"
+      }
+     ],
+     "id": "equilibrada_4d_d2",
+     "mapas": {
+      "front": "img/mapa/equilibrada_4d_d2_front.webp",
+      "back": "img/mapa/equilibrada_4d_d2_back.webp"
+     },
+     "principales": {
+      "pecho": 12,
+      "deltoide_lateral": 4,
+      "triceps": 4
+     },
+     "secundarios": {
+      "deltoide_anterior": 12,
+      "trapecio": 4
+     }
+    },
+    {
+     "nombre": "Día 3: Pierna A",
      "enfoque": "Cuádriceps e isquios: sentadilla y peso muerto rumano",
      "duracion": "55-65 min",
      "ejercicios": [
@@ -144,10 +206,10 @@ window.DATOS = {
        "nota": "Pausa de 2 segundos abajo, con el gemelo estirado."
       }
      ],
-     "id": "equilibrada_4d_d2",
+     "id": "equilibrada_4d_d3",
      "mapas": {
-      "front": "img/mapa/equilibrada_4d_d2_front.webp",
-      "back": "img/mapa/equilibrada_4d_d2_back.webp"
+      "front": "img/mapa/equilibrada_4d_d3_front.webp",
+      "back": "img/mapa/equilibrada_4d_d3_back.webp"
      },
      "principales": {
       "cuadriceps": 8,
@@ -160,71 +222,6 @@ window.DATOS = {
       "lumbar": 8,
       "antebrazo": 4,
       "soleo": 4
-     }
-    },
-    {
-     "nombre": "Día 3: Torso B",
-     "enfoque": "Espalda, pecho con mancuernas, hombro posterior y brazos",
-     "duracion": "55-65 min",
-     "ejercicios": [
-      {
-       "ej": "jalon_supino",
-       "series": 4,
-       "reps": "8-10",
-       "rir": "2",
-       "descanso": "2 min",
-       "tempo": "2-1-2"
-      },
-      {
-       "ej": "aperturas_manc",
-       "series": 4,
-       "reps": "10-15",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-1-1",
-       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
-      },
-      {
-       "ej": "pajaro",
-       "series": 4,
-       "reps": "12-15",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "2-0-1"
-      },
-      {
-       "ej": "curl_inclinado",
-       "series": 4,
-       "reps": "10-12",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-0-1"
-      },
-      {
-       "ej": "triceps_overhead",
-       "series": 4,
-       "reps": "10-12",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-0-1"
-      }
-     ],
-     "id": "equilibrada_4d_d3",
-     "mapas": {
-      "front": "img/mapa/equilibrada_4d_d3_front.webp",
-      "back": "img/mapa/equilibrada_4d_d3_back.webp"
-     },
-     "principales": {
-      "dorsal": 4,
-      "pecho": 4,
-      "deltoide_posterior": 4,
-      "biceps": 4,
-      "triceps": 4
-     },
-     "secundarios": {
-      "deltoide_anterior": 4,
-      "trapecio": 4,
-      "antebrazo": 4
      }
     },
     {
@@ -296,7 +293,7 @@ window.DATOS = {
    "volumen": {
     "Pecho": 12.0,
     "Espalda": 12.0,
-    "Hombro lateral y posterior": 12.0,
+    "Hombro lateral y posterior": 14.0,
     "Bíceps": 10.0,
     "Tríceps": 8.0,
     "Cuádriceps": 16.0,
@@ -309,48 +306,41 @@ window.DATOS = {
    "id": "equilibrada_5d",
    "corto": "Rutina 1, 5 días",
    "titulo": "Rutina 1: 5 días",
-   "subtitulo": "Torso y pierna más un tercer día de torso",
+   "subtitulo": "Tirón, empuje, dos días de pierna y un día de torso",
    "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Los 4 días de la Rutina 1 más uno.",
    "familia": "equilibrada",
    "dias_por_semana": 5,
    "dias_semana": [
     1,
     2,
-    4,
+    3,
     5,
     6
    ],
    "nivel": "Intermedio",
    "semana": [
-    "Lunes: Torso A",
-    "Martes: Pierna A",
-    "Jueves: Torso B",
+    "Lunes: Tirón",
+    "Martes: Empuje",
+    "Miércoles: Pierna A",
     "Viernes: Pierna B",
-    "Sábado: Torso C",
-    "Miércoles y domingo: descanso"
+    "Sábado: Torso",
+    "Jueves y domingo: descanso"
    ],
    "criterios": [
-    "Torso y pierna alternos: cada músculo se entrena 2 veces por semana con al menos 48 horas de descanso entre medias.",
+    "Un día de tirón (espalda y bíceps), uno de empuje (pecho, hombro y tríceps) y dos de pierna: cada día trabaja un tipo de movimiento.",
+    "La pierna se entrena 2 veces por semana; el tren superior, una vez con 20 series por día (la versión de 5 días le añade un segundo estímulo).",
     "5 ejercicios por día y 4 series en cada uno (20 series): sesiones de una hora, fáciles de seguir.",
     "Primero los básicos pesados (6-10 repeticiones, RIR 2) y al final los aislamientos (12-20 repeticiones, RIR 1).",
     "Se priorizan ejercicios que trabajan el músculo estirado (curl inclinado, extensión sobre la cabeza, curl femoral sentado, peso muerto rumano) y poleas y máquinas, que cansan menos para el mismo estímulo.",
     "Cada 5 semanas, una de descarga con la mitad de series.",
-    "Los días 1 a 4 son los de la rutina de 4 días; el quinto sube espalda, pecho, hombro y bíceps."
+    "Los días 1 a 4 son los de la rutina de 4 días; el quinto entrena otra vez espalda, pecho, hombro y brazos para que tengan 2 estímulos por semana."
    ],
    "dias": [
     {
-     "nombre": "Día 1: Torso A",
-     "enfoque": "Pecho y espalda pesados, más hombro lateral",
+     "nombre": "Día 1: Tirón",
+     "enfoque": "Espalda, hombro posterior y bíceps",
      "duracion": "55-65 min",
      "ejercicios": [
-      {
-       "ej": "press_banca",
-       "series": 4,
-       "reps": "6-8",
-       "rir": "2",
-       "descanso": "2-3 min",
-       "tempo": "3-0-1"
-      },
       {
        "ej": "dominadas",
        "series": 4,
@@ -361,12 +351,13 @@ window.DATOS = {
        "nota": "Con máquina asistida o goma si no llegas a 6."
       },
       {
-       "ej": "press_inclinado_manc",
+       "ej": "remo_t",
        "series": 4,
        "reps": "8-10",
-       "rir": "1-2",
+       "rir": "2",
        "descanso": "2 min",
-       "tempo": "3-0-1"
+       "tempo": "2-1-2",
+       "nota": "Pecho apoyado si tu gimnasio tiene la versión con soporte: descarga la zona lumbar."
       },
       {
        "ej": "remo_polea",
@@ -378,12 +369,20 @@ window.DATOS = {
        "nota": "Lleva el triángulo al ombligo y deja que la espalda se estire al volver."
       },
       {
-       "ej": "elev_laterales",
+       "ej": "pajaro",
        "series": 4,
        "reps": "12-15",
        "rir": "1",
        "descanso": "60-90 s",
        "tempo": "2-0-1"
+      },
+      {
+       "ej": "curl_inclinado",
+       "series": 4,
+       "reps": "10-12",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-0-1"
       }
      ],
      "id": "equilibrada_5d_d1",
@@ -392,20 +391,80 @@ window.DATOS = {
       "back": "img/mapa/equilibrada_5d_d1_back.webp"
      },
      "principales": {
-      "pecho": 8,
-      "dorsal": 8,
-      "trapecio": 4,
-      "deltoide_lateral": 4
+      "dorsal": 12,
+      "trapecio": 8,
+      "deltoide_posterior": 4,
+      "biceps": 4
      },
      "secundarios": {
-      "deltoide_anterior": 8,
-      "triceps": 8,
-      "biceps": 8,
-      "deltoide_posterior": 8
+      "lumbar": 4,
+      "antebrazo": 4
      }
     },
     {
-     "nombre": "Día 2: Pierna A",
+     "nombre": "Día 2: Empuje",
+     "enfoque": "Pecho, hombro y tríceps",
+     "duracion": "55-65 min",
+     "ejercicios": [
+      {
+       "ej": "press_banca",
+       "series": 4,
+       "reps": "6-8",
+       "rir": "2",
+       "descanso": "2-3 min",
+       "tempo": "3-0-1"
+      },
+      {
+       "ej": "press_inclinado_manc",
+       "series": 4,
+       "reps": "8-10",
+       "rir": "1-2",
+       "descanso": "2 min",
+       "tempo": "3-0-1"
+      },
+      {
+       "ej": "aperturas_manc",
+       "series": 4,
+       "reps": "10-15",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-1-1",
+       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
+      },
+      {
+       "ej": "elev_laterales",
+       "series": 4,
+       "reps": "12-15",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "2-0-1"
+      },
+      {
+       "ej": "triceps_overhead",
+       "series": 4,
+       "reps": "10-12",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-0-1"
+      }
+     ],
+     "id": "equilibrada_5d_d2",
+     "mapas": {
+      "front": "img/mapa/equilibrada_5d_d2_front.webp",
+      "back": "img/mapa/equilibrada_5d_d2_back.webp"
+     },
+     "principales": {
+      "pecho": 12,
+      "deltoide_lateral": 4,
+      "triceps": 4
+     },
+     "secundarios": {
+      "deltoide_anterior": 12,
+      "trapecio": 4
+     }
+    },
+    {
+     "nombre": "Día 3: Pierna A",
      "enfoque": "Cuádriceps e isquios: sentadilla y peso muerto rumano",
      "duracion": "55-65 min",
      "ejercicios": [
@@ -452,10 +511,10 @@ window.DATOS = {
        "nota": "Pausa de 2 segundos abajo, con el gemelo estirado."
       }
      ],
-     "id": "equilibrada_5d_d2",
+     "id": "equilibrada_5d_d3",
      "mapas": {
-      "front": "img/mapa/equilibrada_5d_d2_front.webp",
-      "back": "img/mapa/equilibrada_5d_d2_back.webp"
+      "front": "img/mapa/equilibrada_5d_d3_front.webp",
+      "back": "img/mapa/equilibrada_5d_d3_back.webp"
      },
      "principales": {
       "cuadriceps": 8,
@@ -468,71 +527,6 @@ window.DATOS = {
       "lumbar": 8,
       "antebrazo": 4,
       "soleo": 4
-     }
-    },
-    {
-     "nombre": "Día 3: Torso B",
-     "enfoque": "Espalda, pecho con mancuernas, hombro posterior y brazos",
-     "duracion": "55-65 min",
-     "ejercicios": [
-      {
-       "ej": "jalon_supino",
-       "series": 4,
-       "reps": "8-10",
-       "rir": "2",
-       "descanso": "2 min",
-       "tempo": "2-1-2"
-      },
-      {
-       "ej": "aperturas_manc",
-       "series": 4,
-       "reps": "10-15",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-1-1",
-       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
-      },
-      {
-       "ej": "pajaro",
-       "series": 4,
-       "reps": "12-15",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "2-0-1"
-      },
-      {
-       "ej": "curl_inclinado",
-       "series": 4,
-       "reps": "10-12",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-0-1"
-      },
-      {
-       "ej": "triceps_overhead",
-       "series": 4,
-       "reps": "10-12",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-0-1"
-      }
-     ],
-     "id": "equilibrada_5d_d3",
-     "mapas": {
-      "front": "img/mapa/equilibrada_5d_d3_front.webp",
-      "back": "img/mapa/equilibrada_5d_d3_back.webp"
-     },
-     "principales": {
-      "dorsal": 4,
-      "pecho": 4,
-      "deltoide_posterior": 4,
-      "biceps": 4,
-      "triceps": 4
-     },
-     "secundarios": {
-      "deltoide_anterior": 4,
-      "trapecio": 4,
-      "antebrazo": 4
      }
     },
     {
@@ -601,18 +595,17 @@ window.DATOS = {
      }
     },
     {
-     "nombre": "Día 5: Torso C",
-     "enfoque": "Más volumen de espalda, pecho, hombro y bíceps",
+     "nombre": "Día 5: Torso",
+     "enfoque": "Segundo estímulo de espalda, pecho, hombro y brazos",
      "duracion": "55-65 min",
      "ejercicios": [
       {
-       "ej": "remo_t",
+       "ej": "jalon_supino",
        "series": 4,
        "reps": "8-10",
        "rir": "2",
        "descanso": "2 min",
-       "tempo": "2-1-2",
-       "nota": "Pecho apoyado si tu gimnasio tiene la versión con soporte: descarga la zona lumbar."
+       "tempo": "2-1-2"
       },
       {
        "ej": "press_incl_smith",
@@ -632,20 +625,20 @@ window.DATOS = {
        "nota": "En la última serie puedes hacer una serie descendente (bajar un 25 % el peso y seguir)."
       },
       {
-       "ej": "pajaro",
-       "series": 4,
-       "reps": "12-15",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "2-0-1"
-      },
-      {
        "ej": "curl_ez",
        "series": 4,
        "reps": "8-12",
        "rir": "1",
        "descanso": "60-90 s",
        "tempo": "3-0-1"
+      },
+      {
+       "ej": "triceps_cuerda",
+       "series": 4,
+       "reps": "12-15",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "2-0-1"
       }
      ],
      "id": "equilibrada_5d_d5",
@@ -655,16 +648,14 @@ window.DATOS = {
      },
      "principales": {
       "dorsal": 4,
-      "trapecio": 4,
       "pecho": 4,
       "deltoide_lateral": 4,
-      "deltoide_posterior": 4,
-      "biceps": 4
+      "biceps": 4,
+      "triceps": 4
      },
      "secundarios": {
-      "lumbar": 4,
       "deltoide_anterior": 4,
-      "triceps": 4,
+      "trapecio": 4,
       "braquial": 4,
       "antebrazo": 4
      }
@@ -673,9 +664,9 @@ window.DATOS = {
    "volumen": {
     "Pecho": 16.0,
     "Espalda": 16.0,
-    "Hombro lateral y posterior": 22.0,
+    "Hombro lateral y posterior": 18.0,
     "Bíceps": 16.0,
-    "Tríceps": 10.0,
+    "Tríceps": 14.0,
     "Cuádriceps": 16.0,
     "Isquiotibiales": 14.0,
     "Glúteo": 14.0,
@@ -686,7 +677,7 @@ window.DATOS = {
    "id": "gluteo_4d",
    "corto": "Rutina 2, 4 días",
    "titulo": "Rutina 2: 4 días",
-   "subtitulo": "Torso y pierna con prioridad de glúteo",
+   "subtitulo": "Tirón, empuje y dos días de pierna, con más glúteo",
    "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Prioridad en glúteo. Mismos días y ejercicios que la Rutina 1, para poder entrenar juntos.",
    "familia": "gluteo",
    "dias_por_semana": 4,
@@ -694,18 +685,19 @@ window.DATOS = {
     1,
     2,
     4,
-    5
+    6
    ],
    "nivel": "Intermedio",
    "semana": [
-    "Lunes: Torso A",
-    "Martes: Pierna A",
-    "Jueves: Torso B",
-    "Viernes: Pierna B",
+    "Lunes: Tirón",
+    "Martes: Empuje",
+    "Jueves: Pierna A",
+    "Sábado: Pierna B",
     "Resto de días: descanso o cardio suave"
    ],
    "criterios": [
-    "Torso y pierna alternos: cada músculo se entrena 2 veces por semana con al menos 48 horas de descanso entre medias.",
+    "Un día de tirón (espalda y bíceps), uno de empuje (pecho, hombro y tríceps) y dos de pierna: cada día trabaja un tipo de movimiento.",
+    "La pierna se entrena 2 veces por semana; el tren superior, una vez con 20 series por día (la versión de 5 días le añade un segundo estímulo).",
     "5 ejercicios por día y 4 series en cada uno (20 series): sesiones de una hora, fáciles de seguir.",
     "Primero los básicos pesados (6-10 repeticiones, RIR 2) y al final los aislamientos (12-20 repeticiones, RIR 1).",
     "Se priorizan ejercicios que trabajan el músculo estirado (curl inclinado, extensión sobre la cabeza, curl femoral sentado, peso muerto rumano) y poleas y máquinas, que cansan menos para el mismo estímulo.",
@@ -714,18 +706,10 @@ window.DATOS = {
    ],
    "dias": [
     {
-     "nombre": "Día 1: Torso A",
-     "enfoque": "Pecho y espalda pesados, más hombro lateral",
+     "nombre": "Día 1: Tirón",
+     "enfoque": "Espalda, hombro posterior y bíceps",
      "duracion": "55-65 min",
      "ejercicios": [
-      {
-       "ej": "press_banca",
-       "series": 4,
-       "reps": "6-8",
-       "rir": "2",
-       "descanso": "2-3 min",
-       "tempo": "3-0-1"
-      },
       {
        "ej": "dominadas",
        "series": 4,
@@ -736,12 +720,13 @@ window.DATOS = {
        "nota": "Con máquina asistida o goma si no llegas a 6."
       },
       {
-       "ej": "press_inclinado_manc",
+       "ej": "remo_t",
        "series": 4,
        "reps": "8-10",
-       "rir": "1-2",
+       "rir": "2",
        "descanso": "2 min",
-       "tempo": "3-0-1"
+       "tempo": "2-1-2",
+       "nota": "Pecho apoyado si tu gimnasio tiene la versión con soporte: descarga la zona lumbar."
       },
       {
        "ej": "remo_polea",
@@ -753,12 +738,20 @@ window.DATOS = {
        "nota": "Lleva el triángulo al ombligo y deja que la espalda se estire al volver."
       },
       {
-       "ej": "elev_laterales",
+       "ej": "pajaro",
        "series": 4,
        "reps": "12-15",
        "rir": "1",
        "descanso": "60-90 s",
        "tempo": "2-0-1"
+      },
+      {
+       "ej": "curl_inclinado",
+       "series": 4,
+       "reps": "10-12",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-0-1"
       }
      ],
      "id": "gluteo_4d_d1",
@@ -767,20 +760,80 @@ window.DATOS = {
       "back": "img/mapa/gluteo_4d_d1_back.webp"
      },
      "principales": {
-      "pecho": 8,
-      "dorsal": 8,
-      "trapecio": 4,
-      "deltoide_lateral": 4
+      "dorsal": 12,
+      "trapecio": 8,
+      "deltoide_posterior": 4,
+      "biceps": 4
      },
      "secundarios": {
-      "deltoide_anterior": 8,
-      "triceps": 8,
-      "biceps": 8,
-      "deltoide_posterior": 8
+      "lumbar": 4,
+      "antebrazo": 4
      }
     },
     {
-     "nombre": "Día 2: Pierna A",
+     "nombre": "Día 2: Empuje",
+     "enfoque": "Pecho, hombro y tríceps",
+     "duracion": "55-65 min",
+     "ejercicios": [
+      {
+       "ej": "press_banca",
+       "series": 4,
+       "reps": "6-8",
+       "rir": "2",
+       "descanso": "2-3 min",
+       "tempo": "3-0-1"
+      },
+      {
+       "ej": "press_inclinado_manc",
+       "series": 4,
+       "reps": "8-10",
+       "rir": "1-2",
+       "descanso": "2 min",
+       "tempo": "3-0-1"
+      },
+      {
+       "ej": "aperturas_manc",
+       "series": 4,
+       "reps": "10-15",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-1-1",
+       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
+      },
+      {
+       "ej": "elev_laterales",
+       "series": 4,
+       "reps": "12-15",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "2-0-1"
+      },
+      {
+       "ej": "triceps_overhead",
+       "series": 4,
+       "reps": "10-12",
+       "rir": "1",
+       "descanso": "60-90 s",
+       "tempo": "3-0-1"
+      }
+     ],
+     "id": "gluteo_4d_d2",
+     "mapas": {
+      "front": "img/mapa/gluteo_4d_d2_front.webp",
+      "back": "img/mapa/gluteo_4d_d2_back.webp"
+     },
+     "principales": {
+      "pecho": 12,
+      "deltoide_lateral": 4,
+      "triceps": 4
+     },
+     "secundarios": {
+      "deltoide_anterior": 12,
+      "trapecio": 4
+     }
+    },
+    {
+     "nombre": "Día 3: Pierna A",
      "enfoque": "Cuádriceps e isquios: sentadilla y peso muerto rumano",
      "duracion": "55-65 min",
      "ejercicios": [
@@ -827,10 +880,10 @@ window.DATOS = {
        "tempo": "2-1-1"
       }
      ],
-     "id": "gluteo_4d_d2",
+     "id": "gluteo_4d_d3",
      "mapas": {
-      "front": "img/mapa/gluteo_4d_d2_front.webp",
-      "back": "img/mapa/gluteo_4d_d2_back.webp"
+      "front": "img/mapa/gluteo_4d_d3_front.webp",
+      "back": "img/mapa/gluteo_4d_d3_back.webp"
      },
      "principales": {
       "cuadriceps": 8,
@@ -843,71 +896,6 @@ window.DATOS = {
       "lumbar": 8,
       "antebrazo": 4,
       "gemelo": 4
-     }
-    },
-    {
-     "nombre": "Día 3: Torso B",
-     "enfoque": "Espalda, pecho con mancuernas, hombro posterior y brazos",
-     "duracion": "55-65 min",
-     "ejercicios": [
-      {
-       "ej": "jalon_supino",
-       "series": 4,
-       "reps": "8-10",
-       "rir": "2",
-       "descanso": "2 min",
-       "tempo": "2-1-2"
-      },
-      {
-       "ej": "aperturas_manc",
-       "series": 4,
-       "reps": "10-15",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-1-1",
-       "nota": "Baja hasta notar el pecho estirado, con los codos algo flexionados."
-      },
-      {
-       "ej": "pajaro",
-       "series": 4,
-       "reps": "12-15",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "2-0-1"
-      },
-      {
-       "ej": "curl_inclinado",
-       "series": 4,
-       "reps": "10-12",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-0-1"
-      },
-      {
-       "ej": "triceps_overhead",
-       "series": 4,
-       "reps": "10-12",
-       "rir": "1",
-       "descanso": "60-90 s",
-       "tempo": "3-0-1"
-      }
-     ],
-     "id": "gluteo_4d_d3",
-     "mapas": {
-      "front": "img/mapa/gluteo_4d_d3_front.webp",
-      "back": "img/mapa/gluteo_4d_d3_back.webp"
-     },
-     "principales": {
-      "dorsal": 4,
-      "pecho": 4,
-      "deltoide_posterior": 4,
-      "biceps": 4,
-      "triceps": 4
-     },
-     "secundarios": {
-      "deltoide_anterior": 4,
-      "trapecio": 4,
-      "antebrazo": 4
      }
     },
     {
@@ -979,7 +967,7 @@ window.DATOS = {
    "volumen": {
     "Pecho": 12.0,
     "Espalda": 12.0,
-    "Hombro lateral y posterior": 12.0,
+    "Hombro lateral y posterior": 14.0,
     "Bíceps": 10.0,
     "Tríceps": 8.0,
     "Cuádriceps": 16.0,
