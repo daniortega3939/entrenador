@@ -342,8 +342,9 @@ ul.claves li { margin-bottom: 6px; }
 
 /* toques: se hunden un poco y vuelven con rebote */
 .list li > a.item-link, .boton-grande, .opcion-rutina, .dias-num button, .hecho-hoy, .marcar-ej { transition: transform .4s var(--muelle), background-color .25s, box-shadow .3s; }
-.list li > a.item-link:active, .boton-grande:active, .opcion-rutina:active, .dias-num button:active, .hecho-hoy:active { transform: scale(.97); transition-duration: .12s; }
-.marcar-ej:active { transform: scale(.82); transition-duration: .1s; }
+/* solo con un toque de verdad (Framework7 pone active-state con retardo y lo quita si arrastras para hacer scroll) */
+.list li > a.item-link.active-state, .boton-grande.active-state, .opcion-rutina.active-state, .dias-num button.active-state, .hecho-hoy.active-state { transform: scale(.97); transition-duration: .12s; }
+.marcar-ej.active-state { transform: scale(.82); transition-duration: .1s; }
 .marcar-ej.on { box-shadow: 0 0 16px color-mix(in srgb, var(--verde-ok) 55%, transparent); }
 .pop .marcar-ej { animation: pop .55s var(--muelle); }
 .pop .marcar-ej .f7-icons { animation: aparecer .4s var(--suave) .05s both; }
@@ -386,3 +387,11 @@ ul.claves li { margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) {
   .entra *, .pop *, .anillo-valor { animation: none !important; transition: none !important; }
 }
+
+/* botón de Ajustes: círculo de cristal con el color del día y un borde de luz */
+.navbar .right .link.boton-ajustes { width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 50%; justify-content: center; color: #fff;
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--dia) 55%, #fff) 0%, var(--dia) 45%, color-mix(in srgb, var(--dia) 55%, #000) 100%);
+  box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--dia) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .4s var(--muelle, ease), box-shadow .3s; }
+.navbar .right .link.boton-ajustes .f7-icons { font-size: 20px; color: var(--dia-texto, #fff); }
+.navbar .right .link.boton-ajustes.active-state { transform: scale(.88) rotate(-20deg); transition-duration: .12s; }

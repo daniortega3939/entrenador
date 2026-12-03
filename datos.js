@@ -2,10 +2,10 @@ window.DATOS = {
  "rutinas": [
   {
    "id": "equilibrada_4d",
-   "corto": "Equilibrada, 4 días",
-   "titulo": "Rutina equilibrada: 4 días",
+   "corto": "Rutina 1, 4 días",
+   "titulo": "Rutina 1: 4 días",
    "subtitulo": "Torso y pierna, todo el cuerpo por igual",
-   "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Mismos días y ejercicios que la rutina con más glúteo, para poder entrenar juntos.",
+   "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Mismos días y ejercicios que la Rutina 2, para poder entrenar juntos.",
    "familia": "equilibrada",
    "dias_por_semana": 4,
    "dias_semana": [
@@ -307,10 +307,10 @@ window.DATOS = {
   },
   {
    "id": "equilibrada_5d",
-   "corto": "Equilibrada, 5 días",
-   "titulo": "Rutina equilibrada: 5 días",
+   "corto": "Rutina 1, 5 días",
+   "titulo": "Rutina 1: 5 días",
    "subtitulo": "Torso y pierna más un tercer día de torso",
-   "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Los 4 días de la equilibrada más uno.",
+   "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Los 4 días de la Rutina 1 más uno.",
    "familia": "equilibrada",
    "dias_por_semana": 5,
    "dias_semana": [
@@ -684,10 +684,10 @@ window.DATOS = {
   },
   {
    "id": "gluteo_4d",
-   "corto": "Más glúteo, 4 días",
-   "titulo": "Rutina con más glúteo: 4 días",
+   "corto": "Rutina 2, 4 días",
+   "titulo": "Rutina 2: 4 días",
    "subtitulo": "Torso y pierna con prioridad de glúteo",
-   "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Prioridad en glúteo. Mismos días y ejercicios que la equilibrada, para poder entrenar juntos.",
+   "perfil": "Intermedio, gimnasio completo, objetivo ganar músculo. Prioridad en glúteo. Mismos días y ejercicios que la Rutina 1, para poder entrenar juntos.",
    "familia": "gluteo",
    "dias_por_semana": 4,
    "dias_semana": [
@@ -710,7 +710,7 @@ window.DATOS = {
     "Primero los básicos pesados (6-10 repeticiones, RIR 2) y al final los aislamientos (12-20 repeticiones, RIR 1).",
     "Se priorizan ejercicios que trabajan el músculo estirado (curl inclinado, extensión sobre la cabeza, curl femoral sentado, peso muerto rumano) y poleas y máquinas, que cansan menos para el mismo estímulo.",
     "Cada 5 semanas, una de descarga con la mitad de series.",
-    "Igual que la equilibrada salvo la pierna A: prensa con los pies altos y abductora en lugar de gemelos, para dar más trabajo al glúteo."
+    "Igual que la Rutina 1 salvo la pierna A: prensa con los pies altos y abductora en lugar de gemelos, para dar más trabajo al glúteo."
    ],
    "dias": [
     {

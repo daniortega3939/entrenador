@@ -76,8 +76,11 @@
     const off = resta(destino, J[aj]);
     for (const k of Object.keys(J)) if (k !== 'td' && k !== 'perp') J[k] = suma(J[k], off);
     for (const f of abs) f();
+    // giro: la figura entera se gira (por ejemplo, tumbada en un banco vista desde arriba)
+    if (def.giro) { for (const k of Object.keys(J)) J[k] = girar(J[k], def.giro); J.giro = def.giro; }
     return J;
   }
+  const girar = (v, g) => { const r = (g * Math.PI) / 180; return [v[0] * Math.cos(r) - v[1] * Math.sin(r), v[0] * Math.sin(r) + v[1] * Math.cos(r)]; };
 
   // ---------------------------------------------------------------- interpolación
   const suave = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
@@ -169,7 +172,7 @@
 
   // ---------------------------------------------------------------- dibujo
   function punto(J, spec) {
-    if (Array.isArray(spec)) return spec;
+    if (Array.isArray(spec)) return J.giro ? girar(spec, J.giro) : spec;
     if (typeof spec === 'string') return J[spec];
     let p = J[spec.j];
     if (spec.s) {

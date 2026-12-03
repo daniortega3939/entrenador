@@ -18,6 +18,7 @@
   const disco = (p = 'mano', r) => ({ t: 'disco', p, r });
   const manc = (lado = '') => ({ t: 'manc', p: 'mano' + lado, capa: lado ? 'lejos' : 'frente' });
   const mancP = (lado = '') => ({ t: 'mancP', lado, capa: lado ? 'lejos' : 'frente' });
+  const bancoArriba = { t: 'linea', a: [0, 40], b: [0, 172], w: 34 }; // banco visto desde arriba (la figura se gira)
   const sentado = { ancla: ['cadera', 0, 50] };
   const piesSentado = { pie: [38, -46.5] };
 
@@ -37,9 +38,9 @@
     fondos_pecho: { ancla: ['mano', 0, 105], base: { t: 22, m: 10, p: -62, f: -10 },
       poses: [{ b: -3, a: 3 }, { b: -62, a: 14, t: 34 }],
       equipo: [{ t: 'linea', a: [-34, 105], b: [40, 105], w: 4, c: '#8e8e93' }, { t: 'linea', a: [-28, 105], b: [-28, 0], w: 4 }, { t: 'linea', a: [34, 105], b: [34, 0], w: 4 }] },
-    aperturas_manc: { vista: 'frente', suelo: false, ancla: ['cadera', 8, 60], base: { m: 3, p: 0, f: 90 },
-      poses: [{ b: -38, a: -48, kb: 0.42 }, { b: 86, a: 100, kb: 1 }],
-      equipo: [{ t: 'caja', r: [-15, 12, 15, 128] }, manc(), manc('2')] },
+    // tumbado boca arriba en el banco, visto desde arriba: los brazos se abren hacia los lados
+    aperturas_manc: { vista: 'frente', giro: 90, suelo: false, base: { m: 3, p: 0, f: 90 },
+      poses: [{ b: -30, a: -40, kb: 0.4 }, { b: 84, a: 96, kb: 1 }], equipo: [bancoArriba, manc(), manc('2')] },
     cruce_poleas: { vista: 'frente', base: { m: 6, p: -4, f: 90 },
       poses: [{ b: 116, a: 126 }, { b: -16, a: -30, kb: 0.8 }],
       equipo: [columna(86, 196), columna(-86, 196), cable('mano', [82, 186]), cable('mano2', [-82, 186]), polea([82, 186]), polea([-82, 186])] },
@@ -73,8 +74,11 @@
       poses: [{ mano: [17, 2], kb: 0.85 }, { mano: [5, 60] }], equipo: [respaldo(14), asiento(-18, 14, 39.5), disco('mano', 8)] },
     elev_laterales: { vista: 'frente', base: { m: 4, p: -3, f: 90 },
       poses: [{ b: 8, a: 12 }, { b: 86, a: 92 }], equipo: [manc(), manc('2')] },
-    pajaro: { vista: 'frente', base: { kt: 0.6, hc: 15, m: 6, p: -3, f: 90 },
-      poses: [{ b: 4, a: 6 }, { b: 80, a: 86 }], equipo: [{ t: 'linea', a: [0, 2], b: [0, 108], w: 16 }, manc(), manc('2')] },
+    // boca abajo en un banco inclinado, de lado (así no se confunde con las aperturas): los brazos cuelgan y suben hacia los lados
+    pajaro: { flex: { mano: -1 }, base: { t: 45, m: 4, p: -2 }, poses: [{ b: 2, a: 4 }, { b: 30, a: 34, kb: 0.45 }],
+      equipo: [{ t: 'linea', a: { j: 'cadera', s: 'tronco', f: 14, a: -2 }, b: { j: 'nuca', s: 'tronco', f: 14, a: 0 }, w: 9 },
+        { t: 'linea', a: { j: 'cadera', s: 'tronco', f: 16, a: 8 }, b: { j: 'cadera', dx: 34, dy: -88 }, w: 5 },
+        { t: 'linea', a: { j: 'cadera', dx: 6, dy: -40 }, b: { j: 'cadera', dx: 6, dy: -88 }, w: 5 }, manc('2'), manc()] },
     pajaro_polea: { vista: 'frente', base: { m: 6, p: -4, f: 90 },
       poses: [{ b: -26, a: -34 }, { b: 86, a: 90 }],
       equipo: [columna(86, 176), columna(-86, 176), cable('mano', [-82, 142]), cable('mano2', [82, 142]), polea([82, 142]), polea([-82, 142])] },

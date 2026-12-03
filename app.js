@@ -180,7 +180,7 @@
     html += seccion('Elige el día') + lista(filas, 'media-list lista-semana');
     return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html };
   }
-  const ajustesBtn = `<a href="/ajustes/" class="link icon-only" aria-label="Ajustes">${ic('gear_alt')}</a>`;
+  const ajustesBtn = `<a href="/ajustes/" class="link icon-only boton-ajustes" aria-label="Ajustes">${ic('slider_horizontal_3')}</a>`;
 
   // ---------------------------------------------------------------- DÍA: lista de ejercicios para ir marcando
   function pDia({ id }) {
