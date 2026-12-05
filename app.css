@@ -395,3 +395,44 @@ ul.claves li { margin-bottom: 6px; }
   transition: transform .4s var(--muelle, ease), box-shadow .3s; }
 .navbar .right .link.boton-ajustes .f7-icons { font-size: 20px; color: var(--dia-texto, #fff); }
 .navbar .right .link.boton-ajustes.active-state { transform: scale(.88) rotate(-20deg); transition-duration: .12s; }
+
+
+/* ---------- Tu plan (inspirado en las tarjetas de rutina de Hevy y el resumen de Apple Fitness) ---------- */
+.pastilla-plan { display: inline-flex; align-items: center; gap: 8px; margin: -2px 16px 10px; padding: 8px 14px 8px 10px; border-radius: 99px;
+  background: var(--tarjeta); color: #fff; font-size: 15px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); transition: transform .4s var(--muelle); }
+.pastilla-plan.active-state { transform: scale(.96); transition-duration: .12s; }
+.pastilla-plan .pp-punto { width: 10px; height: 10px; border-radius: 50%; background: var(--dia); box-shadow: 0 0 10px var(--dia); }
+.pastilla-plan b { font-weight: 700; }
+.pastilla-plan span:not(.pp-punto) { color: var(--gris); }
+.pastilla-plan .f7-icons { font-size: 13px; color: var(--gris); margin-left: 2px; }
+
+.tarjetas-rutina { display: grid; gap: 12px; margin: 0 16px; }
+.tarjeta-rutina { position: relative; display: block; width: 100%; text-align: left; border: 0; font: inherit; color: #fff; cursor: pointer; border-radius: 22px; padding: 18px;
+  background: var(--tarjeta); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.06); transition: transform .4s var(--muelle), box-shadow .3s, background .3s; }
+.tarjeta-rutina.active-state { transform: scale(.97); transition-duration: .12s; }
+.tarjeta-rutina.t1.on { background: linear-gradient(135deg, #ff3b6b 0%, #c40c3e 55%, #5e0420 100%); box-shadow: 0 14px 34px -12px rgba(250,17,79,.7); }
+.tarjeta-rutina.t2.on { background: linear-gradient(135deg, #d07cff 0%, #9b3fd1 55%, #3e1260 100%); box-shadow: 0 14px 34px -12px rgba(191,90,242,.7); }
+.tr-cab { display: flex; align-items: center; justify-content: space-between; }
+.tr-cab b { font-family: var(--redonda); font-size: 24px; font-weight: 800; letter-spacing: -.2px; }
+.tr-check { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
+.tr-check .f7-icons { font-size: 15px; font-weight: 800; opacity: 0; transform: scale(.4); transition: all .35s var(--muelle); }
+.tarjeta-rutina.on .tr-check { background: #fff; box-shadow: none; }
+.tarjeta-rutina.on .tr-check .f7-icons { opacity: 1; transform: none; color: #000; }
+.tarjeta-rutina p { margin: 4px 0 14px; font-size: 15px; color: rgba(255,255,255,.75); }
+.tr-dias { display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-dias span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; background: rgba(0,0,0,.28); }
+.tr-dias span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.tarjeta-rutina:not(.on) .tr-dias span { background: var(--tarjeta-2); }
+
+.bloque-dias { margin: 0 16px; padding: 16px; border-radius: 22px; background: var(--tarjeta); }
+.bloque-dias .dias-num button { height: 50px; border-radius: 16px; background: var(--tarjeta-2); color: #fff; transition: transform .4s var(--muelle), background .25s; }
+.bloque-dias .dias-num button.on { background: linear-gradient(135deg, color-mix(in srgb, var(--dia) 75%, #fff) -20%, var(--dia) 50%, color-mix(in srgb, var(--dia) 70%, #000) 120%);
+  color: var(--dia-texto, #fff); box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--dia) 70%, transparent); }
+.semana-tira { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 16px; }
+.semana-tira span { height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+  color: var(--gris); background: rgba(255,255,255,.04); transition: all .35s var(--suave); }
+.semana-tira span.on { color: var(--dia-texto, #fff); background: var(--dia); box-shadow: 0 0 12px color-mix(in srgb, var(--dia) 45%, transparent); }
+.nota-dias { margin: 12px 2px 0; font-size: 14px; line-height: 1.4; color: var(--gris); }
+.entra .tarjeta-rutina, .entra .bloque-dias { animation: subir .6s var(--suave) both; }
+.entra .tarjeta-rutina.t2 { animation-delay: .06s; } .entra .bloque-dias { animation-delay: .12s; }
+.item-title.color-red, .list a[data-borrar-todo] .f7-icons { color: #ff453a; }

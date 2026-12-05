@@ -52,8 +52,9 @@
   }
   const guardar = () => localStorage.setItem(CLAVE, JSON.stringify(E));
 
-  const rutina = () => { const rs = D.rutinas.filter((r) => r.familia === E.familia); if (!rs.length) return D.rutinas[0];
-    return rs.find((r) => r.dias_por_semana === E.dias) || [...rs].sort((a, b) => Math.abs(a.dias_por_semana - E.dias) - Math.abs(b.dias_por_semana - E.dias) || b.dias_por_semana - a.dias_por_semana)[0]; };
+  const rutina = () => rutinaDe(E.familia);
+  function rutinaDe(f) { const rs = D.rutinas.filter((r) => r.familia === f); if (!rs.length) return D.rutinas[0];
+    return rs.find((r) => r.dias_por_semana === E.dias) || [...rs].sort((a, b) => Math.abs(a.dias_por_semana - E.dias) - Math.abs(b.dias_por_semana - E.dias) || b.dias_por_semana - a.dias_por_semana)[0]; }
   const buscarDia = (diaId) => { for (const r of D.rutinas) for (const d of r.dias) if (d.id === diaId) return { r, d }; return null; };
   const colorDia = (diaId) => { const b = buscarDia(diaId); return b ? COLORES[b.r.dias.indexOf(b.d) % COLORES.length] : 'rosa'; };
   const usarColor = (c) => { const st = document.documentElement.style; st.setProperty('--dia', HEX[c]); st.setProperty('--dia-texto', OSCURO.has(c) ? '#000' : '#fff'); };
@@ -155,15 +156,16 @@
   function pHoy() {
     if (!E.familia) {
       usarColor('rosa');
-      return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html: `<div class="block quien"><p>Elige tu rutina</p>
+      return { titulo: 'Hoy', grande: true, html: `<div class="block quien"><p>Elige tu rutina</p>
         ${personas().map((f) => { const r = D.rutinas.find((x) => x.familia === f);
           return `<button class="opcion-rutina" data-familia="${f}"><b>${esc(nombrePersona(f))}</b><span>${esc(r.subtitulo)}</span>${ic('chevron_right')}</button>`; }).join('')}
-        <p class="peq suave">Las dos tienen los mismos días y ejercicios, para poder entrenar juntos. Lo puedes cambiar en Ajustes.</p></div>` };
+        <p class="peq suave">Las dos tienen los mismos días y ejercicios, para poder entrenar juntos. Lo puedes cambiar cuando quieras.</p></div>` };
     }
     const r = rutina(); const sem = semana(); const sig = siguienteDia(r); const ya = hechosSemana(r);
     usarColor(colorDia(E.activa ? E.activa.diaId : sig.id));
     const quedan = Math.max(0, E.dias - sem.hechos);
-    let html = `<div class="resumen-semana">${anillo(sem.hechos / E.dias, 64, 9)}<div><b class="redonda">${sem.hechos} de ${E.dias}</b>
+    let html = `<a href="/ajustes/" class="pastilla-plan"><span class="pp-punto"></span><b>${esc(nombrePersona(E.familia))}</b><span>${E.dias} días por semana</span>${ic('chevron_down')}</a>
+      <div class="resumen-semana">${anillo(sem.hechos / E.dias, 64, 9)}<div><b class="redonda">${sem.hechos} de ${E.dias}</b>
         <span>${quedan ? `entrenos esta semana. ${quedan === 1 ? 'Te queda 1' : `Te quedan ${quedan}`}.` : 'entrenos. ¡Semana completa!'}</span></div></div>`;
     const hechoHoy = sesionesDel(hoy()).pop();
     if (hechoHoy) { const b = buscarDia(hechoHoy.diaId);
@@ -178,7 +180,7 @@
         texto: `<span class="musc-dia">${esc(nombresMusculos(Object.entries(x.principales || {}).sort((p, q) => q[1] - p[1]).map((p) => p[0])))}</span>`, after: x.id === sig.id && !s ? 'Te toca' : '', liClase: clase });
     });
     html += seccion('Elige el día') + lista(filas, 'media-list lista-semana');
-    return { titulo: 'Hoy', grande: true, derecha: ajustesBtn, html };
+    return { titulo: 'Hoy', grande: true, html };
   }
   const ajustesBtn = `<a href="/ajustes/" class="link icon-only boton-ajustes" aria-label="Ajustes">${ic('slider_horizontal_3')}</a>`;
 
@@ -501,21 +503,29 @@
       ? `${pensada} Con ${E.dias} a la semana vas rotando sus ${r.dias_por_semana} días (${lista}): cada semana sigues donde lo dejaste.`
       : `${pensada} Con ${E.dias} a la semana repites los primeros días de ${lista}.`;
   }
+  const SEMANA_TIPO = { 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 6], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6] };
+  const LETRAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const NOMBRES_DIA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
   function pAjustes() {
     const r = rutina(); const dias = E.familia ? diasDe(E.familia) : [];
-    const html = seccion('Tu rutina') + `<div class="block block-strong inset" style="margin-top:0"><div class="segmented segmented-strong">
-        ${personas().map((f) => `<button class="button ${E.familia === f ? 'button-active' : ''}" data-familia="${f}">${esc(nombrePersona(f))}</button>`).join('')}</div>
-        ${E.familia ? `<p class="peq suave" style="margin:10px 0 0">${esc(r.subtitulo)}.</p>` : ''}</div>
-      ${E.familia ? `${seccion('Días por semana')}<div class="block block-strong inset" style="margin-top:0"><div class="dias-num">${DIAS_POSIBLES.map((n) =>
-        `<button data-dias="${n}" class="${E.dias === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-        <p class="peq suave" style="margin:10px 0 0">${notaDias(r, dias)}</p></div>` : ''}
-      <div class="list list-strong inset list-dividers"><ul>
-        <li><a href="#" class="item-link list-button" data-exportar>Hacer copia de seguridad</a></li>
-        <li><label class="item-link list-button">Recuperar copia<input type="file" accept="application/json,.json" id="importar" hidden></label></li>
-        <li><a href="#" class="item-link list-button color-red" data-borrar-todo>Borrar todos los datos</a></li></ul></div>
+    const tarjetas = personas().map((f, k) => { const rf = rutinaDe(f); const on = E.familia === f;
+      return `<button class="tarjeta-rutina t${k + 1} ${on ? 'on' : ''}" data-familia="${f}">
+        <div class="tr-cab"><b>${esc(nombrePersona(f))}</b><span class="tr-check">${ic('checkmark_alt')}</span></div>
+        <p>${esc(rf.subtitulo)}</p>
+        <div class="tr-dias">${rf.dias.map((d) => `<span style="--c:${HEX[colorDia(d.id)]}">${esc(nombreCorto(d))}</span>`).join('')}</div></button>`; }).join('');
+    const semana = r.dias_por_semana === E.dias && r.dias_semana && r.dias_semana.length === E.dias ? r.dias_semana : SEMANA_TIPO[E.dias];
+    const html = `${seccion('Rutina')}<div class="tarjetas-rutina">${tarjetas}</div>
+      ${E.familia ? `${seccion('Días por semana')}<div class="bloque-dias">
+        <div class="dias-num">${DIAS_POSIBLES.map((n) => `<button data-dias="${n}" class="${E.dias === n ? 'on' : ''}">${n}</button>`).join('')}</div>
+        <div class="semana-tira">${LETRAS.map((l, i) => `<span class="${semana.includes(i + 1) ? 'on' : ''}">${l}</span>`).join('')}</div>
+        <p class="nota-dias">Por ejemplo: ${semana.map((i) => NOMBRES_DIA[i - 1]).join(', ').replace(/, ([^,]*)$/, ' y $1')}. ${notaDias(r, dias)}</p></div>` : ''}
+      ${seccion('Tus datos')}<div class="list list-strong inset list-dividers"><ul>
+        <li><a href="#" class="item-link item-content" data-exportar><div class="item-media">${ic('arrow_down_doc')}</div><div class="item-inner"><div class="item-title">Hacer copia de seguridad</div></div></a></li>
+        <li><label class="item-link item-content"><div class="item-media">${ic('arrow_up_doc')}</div><div class="item-inner"><div class="item-title">Recuperar copia</div></div><input type="file" accept="application/json,.json" id="importar" hidden></label></li>
+        <li><a href="#" class="item-link item-content" data-borrar-todo><div class="item-media">${ic('trash')}</div><div class="item-inner"><div class="item-title color-red">Borrar todos los datos</div></div></a></li></ul></div>
       <div class="block creditos">Tus datos solo se guardan en este iPhone. Interfaz: Framework7 (MIT). Modelo 3D: BodyParts3D, © The Database Center for Life Science (CC BY 4.0).
         Figuras animadas propias; dibujos de los PDF: Everkinetic (CC BY-SA 4.0). Orientativo: no sustituye a un profesional si tienes lesiones.</div>`;
-    return { titulo: 'Ajustes', atras: true, html };
+    return { titulo: 'Tu plan', atras: true, html };
   }
 
   // ---------------------------------------------------------------- descanso a pantalla completa
