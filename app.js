@@ -559,6 +559,7 @@
     rutina().dias.forEach((d) => d.ejercicios.forEach((e) => sumarEj(e.ej, e.series)));
     return { valores: v, real: false };
   }
+  const modeloCuerpo = () => (E.cuerpo === 'mujer' ? 'modelo/musculos_mujer.glb' : 'modelo/musculos.glb');
   function opcionesVisor() {
     const modo = modoCuerpo; const valores = modo === 'calor' ? calorMusculos(periodoCalor).valores : {};
     const colorDe = (c) => (modo === 'calor'
@@ -610,7 +611,7 @@
       if (cont.dataset.montado) return; cont.dataset.montado = '1';
       // si falla la carga (sin conexión, un archivo que no llegó...) se puede reintentar recargando la app
       const fallo = () => { cont.innerHTML = '<div class="visor-carga">No se ha podido cargar el modelo 3D.<button class="reintentar" onclick="location.reload()">Reintentar</button></div>'; };
-      const arrancar = () => { try { visores.set('cuerpo', window.Visor3D.montar(cont, { ...opcionesVisor(), alFallar: fallo })); } catch (_) { fallo(); } };
+      const arrancar = () => { try { visores.set('cuerpo', window.Visor3D.montar(cont, { ...opcionesVisor(), modelo: modeloCuerpo(), alFallar: fallo })); } catch (_) { fallo(); } };
       if (window.Visor3D) arrancar(); else { window.addEventListener('visor3d-listo', arrancar, { once: true }); setTimeout(() => { if (!window.Visor3D && cont.isConnected) fallo(); }, 8000); }
     });
   }
@@ -652,11 +653,15 @@
         <div class="ciclo">${Array.from({ length: E.dias }, (_, i) => { const d = r.dias[i % r.dias.length];
           return `<span style="--c:${HEX[colorDia(d.id)]}"><i>${i + 1}</i>${esc(nombreCorto(d))}</span>`; }).join('')}</div>
         <p class="nota-dias">Tú eliges qué días de la semana entrenas: la app solo cuenta cuántos llevas y te propone el siguiente en orden. ${notaDias(r, dias)}${r.dias.filter((d) => /Pierna/.test(d.nombre)).length > 1 ? ' Si puedes, deja un día de descanso entre los dos de pierna.' : ''}</p></div>` : ''}
+      ${seccion('Cuerpo 3D')}<div class="bloque-dias"><div class="pd-chips cuerpo-chips">
+        <button class="${E.cuerpo !== 'mujer' ? 'on' : ''}" data-cuerpo="hombre">${ic('person_fill')}Hombre</button>
+        <button class="${E.cuerpo === 'mujer' ? 'on' : ''}" data-cuerpo="mujer">${ic('person_fill')}Mujer</button></div>
+        <p class="nota-dias">El cuerpo que ves en la pestaña Cuerpo. Los músculos son los mismos; cambian las proporciones.</p></div>
       ${seccion('Tus datos')}<div class="list list-strong inset list-dividers"><ul>
         <li><a href="#" class="item-link item-content" data-exportar><div class="item-media">${ic('arrow_down_doc')}</div><div class="item-inner"><div class="item-title">Hacer copia de seguridad</div></div></a></li>
         <li><label class="item-link item-content"><div class="item-media">${ic('arrow_up_doc')}</div><div class="item-inner"><div class="item-title">Recuperar copia</div></div><input type="file" accept="application/json,.json" id="importar" hidden></label></li>
         <li><a href="#" class="item-link item-content" data-borrar-todo><div class="item-media">${ic('trash')}</div><div class="item-inner"><div class="item-title color-red">Borrar todos los datos</div></div></a></li></ul></div>
-      <div class="block creditos">Tus datos solo se guardan en este iPhone. Interfaz: Framework7 (MIT). Modelo 3D: BodyParts3D, © The Database Center for Life Science (CC BY 4.0).
+      <div class="block creditos">Tus datos solo se guardan en este iPhone. Interfaz: Framework7 (MIT). Modelo 3D: BodyParts3D, © The Database Center for Life Science (CC BY 4.0); la versión de mujer es una adaptación de sus proporciones.
         Figuras animadas propias; dibujos de los PDF: Everkinetic (CC BY-SA 4.0). Orientativo: no sustituye a un profesional si tienes lesiones.</div>`;
     return { titulo: 'Tu plan', atras: true, html };
   }
@@ -916,10 +921,13 @@
   app.views.create('#view-cuerpo', { url: '/cuerpo/' });
 
   // ---------------------------------------------------------------- eventos
-  const SEL = '[data-pd-compartir],[data-pd-importar],[data-similar-sel],[data-pd-enfoque],[data-pd-reenfoque],[data-pd-redias],[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
+  const SEL = '[data-cuerpo],[data-pd-compartir],[data-pd-importar],[data-similar-sel],[data-pd-enfoque],[data-pd-reenfoque],[data-pd-redias],[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest(SEL); if (!t) return;
     const ds = t.dataset; if (t.tagName === 'A') ev.preventDefault();
+    if (ds.cuerpo) { E.cuerpo = ds.cuerpo; guardar(); const v = visores.get('cuerpo'); if (v) { v.destruir(); visores.delete('cuerpo'); }
+      document.querySelectorAll('.visor3d').forEach((c) => { delete c.dataset.montado; c.innerHTML = '<div class="visor-carga">Cargando el cuerpo en 3D...</div>'; c.classList.remove('listo'); });
+      refrescar(); aviso(ds.cuerpo === 'mujer' ? 'Cuerpo 3D: mujer' : 'Cuerpo 3D: hombre'); return; }
     if (ds.similarSel) { const [dia, i, clave] = ds.similarSel.split(':');
       enEntreno(dia, () => { E.activa.ejercicios[Number(i)].ej = clave; guardar(); app.views.current.router.back(); refrescar(); aviso(`Hoy haces: ${D.ejercicios[clave].nombre}`); }); return; }
     if (Object.keys(ds).some((k) => k.startsWith('pd'))) { accionesPersonal(ds); return; }

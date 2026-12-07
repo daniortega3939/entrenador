@@ -5,8 +5,8 @@ import { GLTFLoader } from './three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from './three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from './three/addons/libs_meshopt_decoder.module.js';
 
-let modeloPromesa = null;
-const cargarModelo = () => modeloPromesa || (modeloPromesa = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('modelo/musculos.glb'));
+const modelos = {}; // uno por archivo: cuerpo de hombre o de mujer
+const cargarModelo = (url = 'modelo/musculos.glb') => modelos[url] || (modelos[url] = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url));
 const estadoCamara = {}; // orientación guardada por modo para que no salte al repintar
 
 function montar(cont, op) {
@@ -49,13 +49,16 @@ function montar(cont, op) {
     }
   }
 
-  cargarModelo().then((gltf) => {
+  cargarModelo(opciones.modelo).then((gltf) => {
     if (!vivo) return;
     raiz = gltf.scene.clone(true);
     raiz.updateMatrixWorld(true);
     raiz.traverse((o) => {
       if (!o.isMesh) return;
       const clave = o.name.split('__')[0];
+      if (clave === 'pelo') { // pelo recogido del cuerpo de mujer
+        o.material = new THREE.MeshStandardMaterial({ color: 0x2a1d17, roughness: 0.75, metalness: 0.02, side: THREE.DoubleSide }); bloqueos.push(o); return;
+      }
       if (clave === 'cabeza') { // cabeza y cuello macizos, no se colorean ni se pueden tocar
         o.material = new THREE.MeshStandardMaterial({ color: 0x3a3a3f, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }); bloqueos.push(o); return;
       }
