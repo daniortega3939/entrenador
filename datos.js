@@ -16,11 +16,11 @@ window.DATOS = {
    ],
    "nivel": "Intermedio",
    "semana": [
-    "Lunes: Tirón",
-    "Martes: Empuje",
-    "Jueves: Pierna A",
-    "Sábado: Pierna B",
-    "Resto de días: descanso o cardio suave"
+    "1: Tirón",
+    "2: Empuje",
+    "3: Pierna A",
+    "4: Pierna B",
+    "Los días de la semana los eliges tú; si puedes, deja un día de descanso entre los dos de pierna"
    ],
    "criterios": [
     "Un día de tirón (espalda y bíceps), uno de empuje (pecho, hombro y tríceps) y dos de pierna: cada día trabaja un tipo de movimiento.",
@@ -319,12 +319,12 @@ window.DATOS = {
    ],
    "nivel": "Intermedio",
    "semana": [
-    "Lunes: Tirón",
-    "Martes: Empuje",
-    "Miércoles: Pierna A",
-    "Viernes: Pierna B",
-    "Sábado: Torso",
-    "Jueves y domingo: descanso"
+    "1: Tirón",
+    "2: Empuje",
+    "3: Pierna A",
+    "4: Pierna B",
+    "5: Torso",
+    "Los días de la semana los eliges tú; si puedes, deja un día de descanso entre los dos de pierna"
    ],
    "criterios": [
     "Un día de tirón (espalda y bíceps), uno de empuje (pecho, hombro y tríceps) y dos de pierna: cada día trabaja un tipo de movimiento.",
@@ -689,11 +689,11 @@ window.DATOS = {
    ],
    "nivel": "Intermedio",
    "semana": [
-    "Lunes: Tirón",
-    "Martes: Empuje",
-    "Jueves: Pierna A",
-    "Sábado: Pierna B",
-    "Resto de días: descanso o cardio suave"
+    "1: Tirón",
+    "2: Empuje",
+    "3: Pierna A",
+    "4: Pierna B",
+    "Los días de la semana los eliges tú; si puedes, deja un día de descanso entre los dos de pierna"
    ],
    "criterios": [
     "Un día de tirón (espalda y bíceps), uno de empuje (pecho, hombro y tríceps) y dos de pierna: cada día trabaja un tipo de movimiento.",

@@ -218,7 +218,6 @@
     const a = E.activa && r.dias.some((d) => d.id === E.activa.diaId) ? E.activa : null;
     const foco = a ? r.dias.find((d) => d.id === a.diaId) : sig;
     usarColor(colorDia(foco.id));
-    const plan = r.dias_por_semana === E.dias && r.dias_semana && r.dias_semana.length === E.dias ? r.dias_semana : SEMANA_TIPO[E.dias];
     const quedan = Math.max(0, E.dias - sem.hechos);
     // cabecera: fecha y tu plan
     let html = `<div class="fecha-cab">${esc(mayus(nombreFecha(h)))}</div>
@@ -241,7 +240,7 @@
         <div class="sc-anillo">${anillo(sem.hechos / E.dias, 84, 11)}<div class="sc-num"><b>${sem.hechos}</b><span>de ${E.dias}</span></div></div>
         <div class="sc-der"><div class="sc-tit">${quedan ? (quedan === 1 ? 'Te queda 1 entreno' : `Te quedan ${quedan} entrenos`) : '¡Semana completa!'}</div>
           <div class="sc-dias">${sem.dias.map((iso, i) => { const ses = sesionesDel(iso); const c = ses.length ? HEX[colorDia(ses[ses.length - 1].diaId)] : '';
-            const cls = [ses.length ? 'hecho' : '', iso === h ? 'hoy' : '', !ses.length && iso >= h && plan.includes(i + 1) ? 'plan' : ''].join(' ');
+            const cls = [ses.length ? 'hecho' : '', iso === h ? 'hoy' : ''].join(' ');
             return `<div class="sc-dia ${cls}" style="${c ? `--c:${c}` : ''}"><span>${LETRAS[i]}</span><i>${ses.length ? ic('checkmark') : ''}</i></div>`; }).join('')}</div></div></div>`;
     // todos los días de la rutina
     const filas = r.dias.map((x) => {
@@ -585,11 +584,11 @@
   // explica cómo encaja la rutina con los días elegidos
   function notaDias(r, dias) {
     const lista = r.dias.map((d) => esc(nombreCorto(d))).join(', ');
-    if (r.dias_por_semana === E.dias) return `Pensada para ${E.dias} días: ${lista}.`;
+    if (r.dias_por_semana === E.dias) return `Pensada para ${E.dias} entrenos por semana.`;
     const pensada = `Esta rutina está pensada para ${dias.join(' o ')} días.`;
     return E.dias < r.dias_por_semana
-      ? `${pensada} Con ${E.dias} a la semana vas rotando sus ${r.dias_por_semana} días (${lista}): cada semana sigues donde lo dejaste.`
-      : `${pensada} Con ${E.dias} a la semana repites los primeros días de ${lista}.`;
+      ? `${pensada} Con ${E.dias} a la semana vas rotando sus ${r.dias_por_semana} entrenos (${lista}): cada semana sigues donde lo dejaste.`
+      : `${pensada} Con ${E.dias} a la semana repites los primeros.`;
   }
   const SEMANA_TIPO = { 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 6], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6] };
   const LETRAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -601,14 +600,14 @@
         <div class="tr-cab"><b>${esc(nombrePersona(f))}</b><span class="tr-check">${ic('checkmark_alt')}</span></div>
         <p>${esc(rf.subtitulo)}</p>
         <div class="tr-dias">${rf.dias.map((d) => `<span style="--c:${HEX[colorDia(d.id)]}">${esc(nombreCorto(d))}</span>`).join('')}</div></button>`; }).join('');
-    const semana = r.dias_por_semana === E.dias && r.dias_semana && r.dias_semana.length === E.dias ? r.dias_semana : SEMANA_TIPO[E.dias];
     const html = `${seccion('Rutina')}<div class="tarjetas-rutina">${tarjetas}</div>
       <a href="/personal/" class="pd-acceso">${ic(E.personal ? 'slider_horizontal_3' : 'wand_stars')}<div><b>${E.personal ? 'Editar mi rutina' : 'Crear mi rutina'}</b>
         <span>${E.personal ? 'Cambia días y ejercicios cuando quieras' : 'Elige tus días y tus ejercicios, con lógica'}</span></div>${ic('chevron_right')}</a>
       ${E.familia ? `${seccion('Días por semana')}<div class="bloque-dias">
         <div class="dias-num">${DIAS_POSIBLES.map((n) => `<button data-dias="${n}" class="${E.dias === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-        <div class="semana-tira">${LETRAS.map((l, i) => `<span class="${semana.includes(i + 1) ? 'on' : ''}">${l}</span>`).join('')}</div>
-        <p class="nota-dias">Por ejemplo: ${semana.map((i) => NOMBRES_DIA[i - 1]).join(', ').replace(/, ([^,]*)$/, ' y $1')}. ${notaDias(r, dias)}</p></div>` : ''}
+        <div class="ciclo">${Array.from({ length: E.dias }, (_, i) => { const d = r.dias[i % r.dias.length];
+          return `<span style="--c:${HEX[colorDia(d.id)]}"><i>${i + 1}</i>${esc(nombreCorto(d))}</span>`; }).join('')}</div>
+        <p class="nota-dias">Tú eliges qué días de la semana entrenas: la app solo cuenta cuántos llevas y te propone el siguiente en orden. ${notaDias(r, dias)}${r.dias.filter((d) => /Pierna/.test(d.nombre)).length > 1 ? ' Si puedes, deja un día de descanso entre los dos de pierna.' : ''}</p></div>` : ''}
       ${seccion('Tus datos')}<div class="list list-strong inset list-dividers"><ul>
         <li><a href="#" class="item-link item-content" data-exportar><div class="item-media">${ic('arrow_down_doc')}</div><div class="item-inner"><div class="item-title">Hacer copia de seguridad</div></div></a></li>
         <li><label class="item-link item-content"><div class="item-media">${ic('arrow_up_doc')}</div><div class="item-inner"><div class="item-title">Recuperar copia</div></div><input type="file" accept="application/json,.json" id="importar" hidden></label></li>

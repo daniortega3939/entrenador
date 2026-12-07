@@ -634,3 +634,9 @@ button.ej-card { width: 100%; border: 0; font: inherit; text-align: left; color:
 
 .pd-nota { background: rgba(255,214,10,.14) !important; color: #ffd60a !important; }
 .ej-card.pd-opcion .marcar-ej:not(.on) .f7-icons { color: var(--gris); font-size: 18px; }
+
+/* orden de los entrenos de la semana (sin días fijos) */
+.ciclo { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.ciclo span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 99px; font-size: 13px; font-weight: 700; background: rgba(255,255,255,.05); }
+.ciclo i { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 900;
+  background: var(--c); color: #000; }
