@@ -158,5 +158,27 @@
     elev_piernas: { ancla: ['cadera', 0, 55], flex: { mano: -1 }, base: { t: -90, mano: [-22, -8] },
       poses: [{ m: 92, p: 92, f: 162 }, { m: 172, p: 170, f: 242 }], equipo: [...banco(-85, 14)] },
   };
+  // ---------------------------------------------------------------- importados de free-exercise-db (figuras propias)
+  Object.assign(P, {
+    // contractora: sentado y visto de frente, los brazos se cierran delante del pecho
+    contractora: { vista: 'frente', ancla: ['cadera', 8, 50], base: { km: 0.3, m: 12, p: -6, f: 90 },
+      poses: [{ b: 84, a: 92 }, { b: -22, a: -34, kb: 0.55 }], equipo: [{ t: 'caja', r: [-24, 40, 24, 150] }, asiento(-28, 28, 41)] },
+    press_pecho_maquina: { ...sentado, flex: { pie: 1, mano: -1 }, base: { t: -6, ...piesSentado },
+      poses: [{ mano: [14, -4], kb: 0.8 }, { mano: [58, 2] }], equipo: [respaldo(14), asiento(-18, 14, 39.5), { t: 'barra', p: 'mano', capa: 'frente' }] },
+    jalon_ancho: { ...P.jalon_supino },
+    remo_maquina: { ancla: ['cadera', 0, 50], flex: { pie: 1, mano: -1 }, base: { t: 14, pie: [40, -48.5] },
+      poses: [{ mano: [58, -8] }, { mano: [6, -20], kb: 0.85 }],
+      equipo: [asiento(-22, 14, 41), { t: 'linea', a: { j: 'hombro', s: 'tronco', f: 13, a: -22 }, b: { j: 'hombro', s: 'tronco', f: 13, a: 2 }, w: 8 }, { t: 'barra', p: 'mano', capa: 'frente' }] },
+    press_hombro_maquina: { ...P.press_militar, equipo: [respaldo(14), asiento(-18, 14, 39.5), { t: 'barra', p: 'mano', capa: 'frente' }] },
+    pajaro_maquina: { ...P.pajaro },
+    face_pull: { flex: { mano: -1 }, base: { t: -6 }, poses: [{ mano: [56, 12] }, { mano: [12, 24], kb: 0.8 }],
+      equipo: [columna(92, 190), cable('mano', [90, 150]), polea([90, 150])] },
+    curl_predicador_maquina: { ...sentado, flex: { pie: 1 }, base: { t: 8, ...piesSentado, b: 40 }, poses: [{ a: 44 }, { a: 168 }],
+      equipo: [asiento(-18, 14, 39.5), { t: 'linea', a: { j: 'hombro', dx: 6, dy: -4 }, b: { j: 'codo', dx: 4, dy: -6 }, w: 9 }, { t: 'barra', p: 'mano', capa: 'frente' }] },
+    sentadilla_multipower: { ...P.sentadilla, equipo: [disco({ j: 'hombro', s: 'tronco', a: -1, f: -10 }, 10.5), columna(-40, 200)] },
+    // aductores: como la abductora, pero las piernas se cierran
+    aductores_maquina: { ...P.abductora, poses: [{ m: 44, p: 8 }, { m: 10, p: -6 }] },
+    gemelos_prensa: { ...P.prensa, poses: [{ pie: [56, 56], f: 245 }, { pie: [56, 56], f: 200 }] },
+  });
   window.POSES = P;
 })();

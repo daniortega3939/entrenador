@@ -27,6 +27,57 @@
   const OSCURO = new Set(['lima', 'cian', 'amarillo']);
 
   // ---------------------------------------------------------------- estado
+  // ---------------------------------------------------------------- MI RUTINA: datos y lógica
+  // Cada día es de un tipo y tiene huecos (press de pecho, remo, curl femoral...). En cada hueco solo caben los
+  // ejercicios de ese hueco, así que la rutina se personaliza sin perder la lógica.
+  const TIPOS_DIA = {
+    tiron: { nombre: 'Tirón', huecos: ['espalda_vertical', 'espalda_horizontal', 'espalda_horizontal', 'hombro_posterior', 'biceps'], extra: ['biceps', 'espalda_vertical', 'trapecio', 'abdomen'] },
+    empuje: { nombre: 'Empuje', huecos: ['pecho_press', 'pecho_press', 'pecho_aisl', 'hombro_lateral', 'triceps'], extra: ['hombro_press', 'triceps', 'hombro_lateral', 'abdomen'] },
+    pierna_cuad: { nombre: 'Pierna (cuádriceps)', huecos: ['cuad_press', 'bisagra', 'cuad_press', 'isquios_curl', 'gemelos'], extra: ['cuad_aisl', 'unilateral', 'aductores', 'abdomen'] },
+    pierna_gluteo: { nombre: 'Pierna (glúteo)', huecos: ['gluteo', 'unilateral', 'cuad_aisl', 'isquios_curl', 'gluteo_medio'], extra: ['gemelos', 'bisagra', 'gluteo', 'aductores', 'abdomen'] },
+    torso: { nombre: 'Torso', huecos: ['espalda_vertical', 'pecho_press', 'espalda_horizontal', 'hombro_lateral', 'biceps'], extra: ['triceps', 'pecho_aisl', 'hombro_posterior', 'abdomen'] },
+    brazos: { nombre: 'Hombro y brazos', huecos: ['hombro_press', 'hombro_lateral', 'hombro_posterior', 'biceps', 'triceps'], extra: ['biceps', 'triceps', 'trapecio', 'abdomen'] },
+    completo: { nombre: 'Cuerpo completo', huecos: ['cuad_press', 'pecho_press', 'espalda_horizontal', 'bisagra', 'hombro_lateral'], extra: ['espalda_vertical', 'biceps', 'triceps', 'gemelos', 'abdomen'] },
+  };
+  const HUECO_NOMBRE = { pecho_press: 'Press de pecho', pecho_aisl: 'Aperturas de pecho', espalda_vertical: 'Jalón o dominada', espalda_horizontal: 'Remo',
+    hombro_press: 'Press de hombro', hombro_lateral: 'Hombro lateral', hombro_posterior: 'Hombro posterior', trapecio: 'Trapecio', biceps: 'Bíceps', triceps: 'Tríceps',
+    cuad_press: 'Sentadilla o prensa', cuad_aisl: 'Extensión de cuádriceps', unilateral: 'A una pierna', bisagra: 'Peso muerto', isquios_curl: 'Curl femoral',
+    gluteo: 'Glúteo', gluteo_medio: 'Glúteo medio', aductores: 'Aductores', gemelos: 'Gemelos', abdomen: 'Abdomen' };
+  const PESADO = new Set(['pecho_press', 'espalda_vertical', 'espalda_horizontal', 'hombro_press', 'cuad_press', 'bisagra', 'unilateral', 'gluteo']);
+  const recetaHueco = (h) => (PESADO.has(h) ? { reps: '6-10', rir: '2', descanso: '2-3 min' } : { reps: '10-15', rir: '1', descanso: '60-90 s' });
+  // reparto recomendado según los días: tirón, empuje y pierna separados, como las rutinas de la app
+  const PLANTILLAS = { 2: ['completo', 'completo'], 3: ['tiron', 'empuje', 'pierna_cuad'], 4: ['tiron', 'empuje', 'pierna_cuad', 'pierna_gluteo'],
+    5: ['tiron', 'empuje', 'pierna_cuad', 'pierna_gluteo', 'torso'], 6: ['tiron', 'empuje', 'pierna_cuad', 'tiron', 'empuje', 'pierna_gluteo'] };
+  const SEMANA_PLAN = { 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 6], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6] };
+  const ejerciciosDe = (h) => Object.values(D.ejercicios).filter((e) => e.hueco === h).sort((a, b) => (a.hueco_orden ?? 99) - (b.hueco_orden ?? 99)); // los clásicos primero
+  function elegirEj(h, usados) { const l = ejerciciosDe(h); const e = l.find((x) => !usados.has(x.clave)) || l[0]; usados.add(e.clave); return e.clave; }
+  function diaPersonal(tipo, usados = new Set()) { return { tipo, ejercicios: TIPOS_DIA[tipo].huecos.map((h) => ({ hueco: h, ej: elegirEj(h, usados), series: 4 })) }; }
+  function plantillaPersonal(n) { const usados = new Set(); return { dias: PLANTILLAS[n].map((t) => diaPersonal(t, usados)) }; }
+  function rutinaPersonal(pp) {
+    const dias = pp.dias.map((d, i) => {
+      const ejs = d.ejercicios.filter((x) => D.ejercicios[x.ej]).map((x) => ({ ej: x.ej, series: x.series, ...recetaHueco(x.hueco), tempo: '3-0-1' }));
+      const prin = {}, sec = {};
+      for (const e of ejs) { const ej = D.ejercicios[e.ej]; ej.principal.forEach((m) => { prin[m] = (prin[m] || 0) + e.series; }); ej.secundario.forEach((m) => { sec[m] = (sec[m] || 0) + e.series; }); }
+      const total = ejs.reduce((t, e) => t + e.series, 0);
+      return { id: `personal_d${i + 1}`, nombre: `Día ${i + 1}: ${TIPOS_DIA[d.tipo].nombre}`, enfoque: '', duracion: `${Math.round(total * 2.9)} min`, ejercicios: ejs, principales: prin, secundarios: sec };
+    });
+    return { id: 'personal', familia: 'personal', dias_por_semana: dias.length, corto: `Mi rutina, ${dias.length} días`, titulo: 'Mi rutina',
+      subtitulo: dias.map((d) => d.nombre.replace(/^Día \d+:\s*/, '')).join(', '), dias_semana: SEMANA_PLAN[dias.length] || [], dias };
+  }
+  function instalarPersonal(estado) {
+    const i = D.rutinas.findIndex((r) => r.id === 'personal'); if (i >= 0) D.rutinas.splice(i, 1);
+    if (estado.personal && estado.personal.dias && estado.personal.dias.length) D.rutinas.push(rutinaPersonal(estado.personal));
+  }
+  // series por grupo muscular en la semana (1 si es principal y 0,5 si ayuda, como en los PDF) y en cuántos días se entrena
+  function volumenSemanal(r) {
+    const vol = {}; const dias = {};
+    r.dias.forEach((d, k) => { for (const e of d.ejercicios) { const ej = D.ejercicios[e.ej]; const g = {};
+      ej.principal.forEach((m) => { g[D.musculos[m].grupo] = 1; (dias[D.musculos[m].grupo] = dias[D.musculos[m].grupo] || new Set()).add(k); });
+      ej.secundario.forEach((m) => { const x = D.musculos[m].grupo; g[x] = Math.max(g[x] || 0, 0.5); });
+      for (const x in g) vol[x] = (vol[x] || 0) + g[x] * e.series; } });
+    return { vol, dias };
+  }
+
   let E = cargar();
   function cargar() {
     let e = null;
@@ -39,6 +90,7 @@
   function nombrePersona(f) { const r = D.rutinas.find((x) => x.familia === f); return r ? r.corto.split(',')[0] : f; }
   function diasDe(f) { return D.rutinas.filter((r) => r.familia === f).map((r) => r.dias_por_semana).sort((a, b) => a - b); }
   function migrar(e) {
+    instalarPersonal(e);
     const antes = { dani: 'equilibrada', cristina: 'gluteo' };
     if (antes[e.familia]) e.familia = antes[e.familia];
     const ids = (id) => String(id || '').replace(/^dani_/, 'equilibrada_').replace(/^cristina_/, 'gluteo_');
@@ -159,6 +211,7 @@
       return { titulo: 'Hoy', grande: true, html: `<div class="block quien"><p>Elige tu rutina</p>
         ${personas().map((f) => { const r = D.rutinas.find((x) => x.familia === f);
           return `<button class="opcion-rutina" data-familia="${f}"><b>${esc(nombrePersona(f))}</b><span>${esc(r.subtitulo)}</span>${ic('chevron_right')}</button>`; }).join('')}
+        <a href="/personal/" class="pd-acceso" style="margin:0 0 12px">${ic('wand_stars')}<div><b>Crear mi rutina</b><span>Elige tus días y tus ejercicios, con lógica</span></div>${ic('chevron_right')}</a>
         <p class="peq suave">Las dos tienen los mismos días y ejercicios, para poder entrenar juntos. Lo puedes cambiar cuando quieras.</p></div>` };
     }
     const r = rutina(); const sem = semana(); const sig = siguienteDia(r); const ya = hechosSemana(r); const h = hoy();
@@ -550,6 +603,8 @@
         <div class="tr-dias">${rf.dias.map((d) => `<span style="--c:${HEX[colorDia(d.id)]}">${esc(nombreCorto(d))}</span>`).join('')}</div></button>`; }).join('');
     const semana = r.dias_por_semana === E.dias && r.dias_semana && r.dias_semana.length === E.dias ? r.dias_semana : SEMANA_TIPO[E.dias];
     const html = `${seccion('Rutina')}<div class="tarjetas-rutina">${tarjetas}</div>
+      <a href="/personal/" class="pd-acceso">${ic(E.personal ? 'slider_horizontal_3' : 'wand_stars')}<div><b>${E.personal ? 'Editar mi rutina' : 'Crear mi rutina'}</b>
+        <span>${E.personal ? 'Cambia días y ejercicios cuando quieras' : 'Elige tus días y tus ejercicios, con lógica'}</span></div>${ic('chevron_right')}</a>
       ${E.familia ? `${seccion('Días por semana')}<div class="bloque-dias">
         <div class="dias-num">${DIAS_POSIBLES.map((n) => `<button data-dias="${n}" class="${E.dias === n ? 'on' : ''}">${n}</button>`).join('')}</div>
         <div class="semana-tira">${LETRAS.map((l, i) => `<span class="${semana.includes(i + 1) ? 'on' : ''}">${l}</span>`).join('')}</div>
@@ -561,6 +616,96 @@
       <div class="block creditos">Tus datos solo se guardan en este iPhone. Interfaz: Framework7 (MIT). Modelo 3D: BodyParts3D, © The Database Center for Life Science (CC BY 4.0).
         Figuras animadas propias; dibujos de los PDF: Everkinetic (CC BY-SA 4.0). Orientativo: no sustituye a un profesional si tienes lesiones.</div>`;
     return { titulo: 'Tu plan', atras: true, html };
+  }
+
+  // ---------------------------------------------------------------- MI RUTINA: editor
+  const GRUPOS_EQ = ['Pecho', 'Espalda', 'Hombro lateral y posterior', 'Bíceps', 'Tríceps', 'Cuádriceps', 'Isquiotibiales', 'Glúteo', 'Gemelos'];
+  const CORTO_GRUPO = { 'Hombro lateral y posterior': 'Hombro' };
+  function avisosPersonal(r) {
+    const { vol, dias } = volumenSemanal(r); const av = [];
+    for (const g of GRUPOS_EQ) { const [mev, lo, hi] = D.objetivos[g] || [0, 0, 99]; const v = vol[g] || 0; const nom = (CORTO_GRUPO[g] || g).toLowerCase();
+      if (v < mev) av.push({ t: 'mal', txt: `Poco ${nom}: ${fmt(v)} series a la semana (mínimo ${mev}).` });
+      else if (v > hi) av.push({ t: 'ojo', txt: `Mucho ${nom}: ${fmt(v)} series (más de ${hi} cuesta recuperar).` }); }
+    const pierna = new Set([...(dias['Cuádriceps'] || []), ...(dias['Isquiotibiales'] || []), ...(dias['Glúteo'] || [])]);
+    if (r.dias.length >= 3 && pierna.size < 2) av.push({ t: 'ojo', txt: 'La pierna solo se entrena un día: con dos días crece mejor.' });
+    r.dias.forEach((d, k) => { const n = d.ejercicios.reduce((t, e) => t + e.series, 0); if (n > 26) av.push({ t: 'ojo', txt: `El día ${k + 1} tiene ${n} series: será largo (más de 75 min).` }); });
+    return { vol, av };
+  }
+  function pPersonal() {
+    const pp = E.personal;
+    if (!pp) {
+      usarColor('lima');
+      return { titulo: 'Mi rutina', atras: true, html: `<div class="pd-intro"><div class="pd-icono">${ic('wand_stars')}</div><h2>Crea tu rutina</h2>
+        <p>Elige cuántos días quieres entrenar. Te preparo un reparto equilibrado y luego cambias los días y los ejercicios a tu gusto: en cada hueco solo te dejo elegir ejercicios que encajan.</p>
+        <div class="dias-num">${DIAS_POSIBLES.map((n) => `<button data-pd-crear="${n}">${n}</button>`).join('')}</div>
+        <div class="pd-tipos">${Object.values(TIPOS_DIA).map((t) => `<span>${esc(t.nombre)}</span>`).join('')}</div></div>` };
+    }
+    const r = rutinaPersonal(pp); usarColor(E.familia === 'personal' ? colorDia(rutina().dias[0].id) : 'lima');
+    const { vol, av } = avisosPersonal(r);
+    let html = `<div class="pd-balance"><div class="pd-bal-tit">Equilibrio de la semana${av.length ? '' : `<span class="pd-ok">${ic('checkmark_seal_fill')}Equilibrada</span>`}</div>
+      ${GRUPOS_EQ.map((g) => { const [mev, lo, hi] = D.objetivos[g] || [0, 0, 20]; const v = vol[g] || 0; const est = v < mev ? 'mal' : v < lo ? 'justo' : v <= hi ? 'bien' : 'ojo';
+        return `<div class="pd-barra ${est}"><span>${esc(CORTO_GRUPO[g] || g)}</span><div><i style="width:${Math.min(100, (v / (hi * 1.15)) * 100)}%"></i><em style="left:${(lo / (hi * 1.15)) * 100}%;width:${((hi - lo) / (hi * 1.15)) * 100}%"></em></div><b>${fmt(v)}</b></div>`; }).join('')}
+      ${av.length ? `<div class="pd-avisos">${av.map((a) => `<div class="${a.t}">${ic(a.t === 'mal' ? 'exclamationmark_circle_fill' : 'info_circle_fill')}<span>${esc(a.txt)}</span></div>`).join('')}</div>` : ''}</div>`;
+    pp.dias.forEach((d, k) => {
+      const c = HEX[COLORES[k % COLORES.length]];
+      html += `<div class="pd-dia" style="--c:${c}"><div class="pd-cab"><span class="disco" style="--c:${c};--t:34px;--tc:${OSCURO.has(COLORES[k % COLORES.length]) ? '#000' : '#fff'}">${k + 1}</span>
+          <button class="pd-tipo" data-pd-tipo="${k}">${esc(TIPOS_DIA[d.tipo].nombre)}${ic('chevron_down')}</button>
+          <span class="pd-series">${d.ejercicios.reduce((t, e) => t + e.series, 0)} series</span>
+          <button class="pd-mini" data-pd-mas="${k}" aria-label="Más opciones">${ic('ellipsis')}</button></div>
+        ${d.ejercicios.map((x, i) => { const ej = D.ejercicios[x.ej]; if (!ej) return '';
+          return `<div class="pd-ej"><a href="/elegir/${k}/${i}/" class="pd-ej-fig">${animacion(ej, 'mini')}</a>
+            <a href="/elegir/${k}/${i}/" class="pd-ej-txt"><small>${esc(HUECO_NOMBRE[x.hueco])}</small><b>${esc(ej.nombre)}</b><span>Cambiar ${ic('chevron_right')}</span></a>
+            <div class="pd-stepper"><button data-pd-series="${k}:${i}:-1" aria-label="Menos series">${ic('minus')}</button><b>${x.series}</b><button data-pd-series="${k}:${i}:1" aria-label="Más series">${ic('plus')}</button></div>
+            <button class="pd-quitar" data-pd-quitar="${k}:${i}" aria-label="Quitar">${ic('xmark')}</button></div>`; }).join('')}
+        <button class="pd-anadir" data-pd-anadir-ej="${k}">${ic('plus_circle_fill')}Añadir ejercicio</button></div>`;
+    });
+    if (pp.dias.length < 6) html += `<button class="pd-anadir-dia" data-pd-anadir-dia>${ic('plus')}Añadir día</button>`;
+    html += `<div class="block"><button class="boton-grande" data-pd-usar>${ic('checkmark_alt')}${E.familia === 'personal' ? 'Ya la estás usando' : 'Usar mi rutina'}</button>
+      <div style="text-align:center;margin-top:10px"><button class="enlace-peligro" data-pd-reset>Empezar de cero</button></div></div>`;
+    return { titulo: 'Mi rutina', atras: true, html };
+  }
+  function pElegir({ dia, idx }) {
+    const d = E.personal && E.personal.dias[Number(dia)]; const x = d && d.ejercicios[Number(idx)];
+    if (!x) return { titulo: 'Elegir', atras: true, html: '' };
+    const html = `<div class="pd-elegir-cab">Ejercicios que encajan en <b>${esc(HUECO_NOMBRE[x.hueco])}</b> (${esc(TIPOS_DIA[d.tipo].nombre)}).</div>
+      <div class="ej-lista">${ejerciciosDe(x.hueco).map((ej) => `<button class="ej-card pd-opcion ${ej.clave === x.ej ? 'on' : ''}" data-pd-escoger="${dia}:${idx}:${ej.clave}">
+        <span class="ec-fig">${animacion(ej, 'mini')}</span><span class="ec-info"><b>${esc(ej.nombre)}</b>
+        <span class="ec-musc"><span class="m-p">${esc(nombresMusculos(ej.principal, 2))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, 2))}</span>` : ''}</span>
+        <span class="ec-receta"><span>${esc(ej.equipo)}</span></span></span><span class="marcar-ej ${ej.clave === x.ej ? 'on' : ''}">${ic('checkmark_alt')}</span></button>`).join('')}</div>`;
+    return { titulo: HUECO_NOMBRE[x.hueco], atras: true, html };
+  }
+  function cambioPersonal() {
+    if (E.activa && /^personal_/.test(E.activa.diaId)) E.activa = null; // los ejercicios del día han cambiado
+    instalarPersonal(E); guardar(); refrescar();
+  }
+  function accionesPersonal(ds) {
+    const pp = E.personal;
+    if (ds.pdCrear) { E.personal = plantillaPersonal(Number(ds.pdCrear)); cambioPersonal(); return; }
+    if (ds.pdSeries) { const [k, i, d] = ds.pdSeries.split(':').map(Number); const x = pp.dias[k].ejercicios[i]; x.series = Math.max(1, Math.min(6, x.series + d)); cambioPersonal(); return; }
+    if (ds.pdQuitar) { const [k, i] = ds.pdQuitar.split(':').map(Number); if (pp.dias[k].ejercicios.length <= 2) { aviso('Deja al menos 2 ejercicios por día'); return; }
+      pp.dias[k].ejercicios.splice(i, 1); cambioPersonal(); return; }
+    if (ds.pdEscoger) { const [k, i, clave] = ds.pdEscoger.split(':'); pp.dias[Number(k)].ejercicios[Number(i)].ej = clave; cambioPersonal(); app.views.current.router.back(); return; }
+    if (ds.pdTipo) { const k = Number(ds.pdTipo);
+      app.actions.create({ buttons: [[{ text: 'Tipo de día', label: true }, ...Object.entries(TIPOS_DIA).map(([t, info]) => ({ text: info.nombre, bold: pp.dias[k].tipo === t,
+        onClick: () => { const usados = new Set(pp.dias.flatMap((d, j) => (j === k ? [] : d.ejercicios.map((x) => x.ej)))); pp.dias[k] = diaPersonal(t, usados); cambioPersonal(); } }))],
+      [{ text: 'Cancelar', color: 'red' }]] }).open(); return; }
+    if (ds.pdAnadirEj) { const k = Number(ds.pdAnadirEj); const d = pp.dias[k]; const opciones = [...new Set([...TIPOS_DIA[d.tipo].huecos, ...TIPOS_DIA[d.tipo].extra])];
+      app.actions.create({ buttons: [[{ text: `Ejercicios que encajan en ${TIPOS_DIA[d.tipo].nombre}`, label: true }, ...opciones.map((h) => ({ text: HUECO_NOMBRE[h],
+        onClick: () => { const usados = new Set(pp.dias.flatMap((dd) => dd.ejercicios.map((x) => x.ej))); d.ejercicios.push({ hueco: h, ej: elegirEj(h, usados), series: PESADO.has(h) ? 4 : 3 }); cambioPersonal(); } }))],
+      [{ text: 'Cancelar', color: 'red' }]] }).open(); return; }
+    if (ds.pdMas) { const k = Number(ds.pdMas);
+      app.actions.create({ buttons: [[
+        ...(k > 0 ? [{ text: 'Subir este día', onClick: () => { [pp.dias[k - 1], pp.dias[k]] = [pp.dias[k], pp.dias[k - 1]]; cambioPersonal(); } }] : []),
+        ...(k < pp.dias.length - 1 ? [{ text: 'Bajar este día', onClick: () => { [pp.dias[k + 1], pp.dias[k]] = [pp.dias[k], pp.dias[k + 1]]; cambioPersonal(); } }] : []),
+        ...(pp.dias.length > 2 ? [{ text: 'Quitar este día', color: 'red', onClick: () => { pp.dias.splice(k, 1); if (E.familia === 'personal') E.dias = pp.dias.length; cambioPersonal(); } }] : [])],
+      [{ text: 'Cancelar', color: 'red' }]] }).open(); return; }
+    if ('pdAnadirDia' in ds) { const n = pp.dias.length; const sugerido = (PLANTILLAS[n + 1] || [])[n];
+      app.actions.create({ buttons: [[{ text: 'Añadir un día de', label: true }, ...Object.entries(TIPOS_DIA).map(([t, info]) => ({ text: info.nombre + (t === sugerido ? ' (recomendado)' : ''), bold: t === sugerido,
+        onClick: () => { const usados = new Set(pp.dias.flatMap((d) => d.ejercicios.map((x) => x.ej))); pp.dias.push(diaPersonal(t, usados)); if (E.familia === 'personal') E.dias = pp.dias.length; cambioPersonal(); } }))],
+      [{ text: 'Cancelar', color: 'red' }]] }).open(); return; }
+    if ('pdUsar' in ds) { E.familia = 'personal'; E.dias = pp.dias.length; diaElegido = null; cambioPersonal(); aviso('Ahora entrenas con tu rutina'); return; }
+    if ('pdReset' in ds) app.dialog.confirm('Se borra tu rutina personalizada (no tu historial).', 'Empezar de cero', () => {
+      if (E.familia === 'personal') E.familia = personas().find((f) => f !== 'personal') || null; E.personal = null; cambioPersonal(); });
   }
 
   // ---------------------------------------------------------------- descanso a pantalla completa
@@ -596,7 +741,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pedirPantallaEncendida(); if (tIntervalo) pintarDescanso(); } });
 
   // ---------------------------------------------------------------- páginas y navegación
-  const PANTALLAS = { hoy: pHoy, dia: pDia, ej: pEjercicio, sesion: pSesion, resumen: pResumen, historial: pHistorial, cuerpo: pCuerpo, ajustes: pAjustes };
+  const PANTALLAS = { personal: pPersonal, elegir: pElegir, hoy: pHoy, dia: pDia, ej: pEjercicio, sesion: pSesion, resumen: pResumen, historial: pHistorial, cuerpo: pCuerpo, ajustes: pAjustes };
   function navbar(c) {
     return `<div class="navbar ${c.grande ? 'navbar-large' : ''}"><div class="navbar-bg"></div><div class="navbar-inner sliding">
       ${c.atras ? '<div class="left"><a href="#" class="link back"><i class="icon icon-back"></i><span class="if-not-md">Atrás</span></a></div>' : ''}
@@ -638,7 +783,7 @@
   const app = new Framework7({
     el: '#app', name: 'Entrenador', theme: 'ios', darkMode: true, colors: { primary: HEX.rosa },
     view: { browserHistory: false, iosSwipeBack: true },
-    routes: [ruta('/', 'hoy'), ruta('/historial/', 'historial'), ruta('/cuerpo/', 'cuerpo'), ruta('/ajustes/', 'ajustes'),
+    routes: [ruta('/', 'hoy'), ruta('/historial/', 'historial'), ruta('/cuerpo/', 'cuerpo'), ruta('/ajustes/', 'ajustes'), ruta('/personal/', 'personal'), ruta('/elegir/:dia/:idx/', 'elegir'),
       ruta('/dia/:id/', 'dia'), ruta('/ej/:clave/:dia/:idx/', 'ej'), ruta('/sesion/', 'sesion'), ruta('/resumen/:id/', 'resumen')],
     on: {
       pageInit(page) { tras(page.el); },
@@ -651,10 +796,11 @@
   app.views.create('#view-cuerpo', { url: '/cuerpo/' });
 
   // ---------------------------------------------------------------- eventos
-  const SEL = '[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
+  const SEL = '[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest(SEL); if (!t) return;
     const ds = t.dataset; if (t.tagName === 'A') ev.preventDefault();
+    if (Object.keys(ds).some((k) => k.startsWith('pd'))) { accionesPersonal(ds); return; }
     if (ds.check) { const [dia, i] = ds.check.split(':'); marcarEjercicio(dia, Number(i)); }
     else if ('desmarcar' in ds) { E.activa = null; guardar(); refrescar(); }
     else if (ds.elegir) { diaElegido = ds.elegir; refrescar(); const pc = document.querySelector('#view-hoy .page-current .page-content'); if (pc) pc.scrollTo({ top: 0, behavior: 'smooth' }); }

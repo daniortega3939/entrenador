@@ -995,7 +995,28 @@ window.DATOS = {
     "img/ej/0156-relaxation.svg",
     "img/ej/0156-tension.svg"
    ],
-   "mapa": "img/mapa/ej_abductora.webp"
+   "mapa": "img/mapa/ej_abductora.webp",
+   "hueco": "gluteo_medio",
+   "hueco_orden": 0
+  },
+  "aductores_maquina": {
+   "clave": "aductores_maquina",
+   "nombre": "Aducción de cadera en máquina",
+   "equipo": "Máquina de aductores",
+   "principal": [
+    "aductores"
+   ],
+   "secundario": [],
+   "claves": [
+    "Abre hasta notar estiramiento en la cara interna del muslo.",
+    "Cierra apretando y sin dar golpes con las almohadillas.",
+    "Espalda apoyada durante toda la serie."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_aductores_maquina.webp",
+   "hueco": "aductores",
+   "hueco_orden": 0
   },
   "aperturas_manc": {
    "clave": "aperturas_manc",
@@ -1017,7 +1038,9 @@ window.DATOS = {
     "img/ej/0056-relaxation.svg",
     "img/ej/0056-tension.svg"
    ],
-   "mapa": "img/mapa/ej_aperturas_manc.webp"
+   "mapa": "img/mapa/ej_aperturas_manc.webp",
+   "hueco": "pecho_aisl",
+   "hueco_orden": 0
   },
   "bulgara": {
    "clave": "bulgara",
@@ -1041,7 +1064,30 @@ window.DATOS = {
     "img/ej/0132-relaxation.svg",
     "img/ej/0132-tension.svg"
    ],
-   "mapa": "img/mapa/ej_bulgara.webp"
+   "mapa": "img/mapa/ej_bulgara.webp",
+   "hueco": "unilateral",
+   "hueco_orden": 0
+  },
+  "contractora": {
+   "clave": "contractora",
+   "nombre": "Contractora de pecho (pec deck)",
+   "equipo": "Máquina contractora",
+   "principal": [
+    "pecho"
+   ],
+   "secundario": [
+    "deltoide_anterior"
+   ],
+   "claves": [
+    "Ajusta el asiento para que las manos queden a la altura del pecho.",
+    "Abre hasta notar el pecho estirado sin que los hombros se vayan hacia delante.",
+    "Junta las manos apretando el pecho y vuelve despacio."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_contractora.webp",
+   "hueco": "pecho_aisl",
+   "hueco_orden": 2
   },
   "cruce_poleas": {
    "clave": "cruce_poleas",
@@ -1063,7 +1109,9 @@ window.DATOS = {
     "img/ej/0048-relaxation.svg",
     "img/ej/0048-tension.svg"
    ],
-   "mapa": "img/mapa/ej_cruce_poleas.webp"
+   "mapa": "img/mapa/ej_cruce_poleas.webp",
+   "hueco": "pecho_aisl",
+   "hueco_orden": 1
   },
   "crunch_polea": {
    "clave": "crunch_polea",
@@ -1084,7 +1132,9 @@ window.DATOS = {
     "img/ej/0288-relaxation.svg",
     "img/ej/0288-tension.svg"
    ],
-   "mapa": "img/mapa/ej_crunch_polea.webp"
+   "mapa": "img/mapa/ej_crunch_polea.webp",
+   "hueco": "abdomen",
+   "hueco_orden": 0
   },
   "curl_ez": {
    "clave": "curl_ez",
@@ -1106,7 +1156,9 @@ window.DATOS = {
     "img/ej/0226-relaxation.svg",
     "img/ej/0226-tension.svg"
    ],
-   "mapa": "img/mapa/ej_curl_ez.webp"
+   "mapa": "img/mapa/ej_curl_ez.webp",
+   "hueco": "biceps",
+   "hueco_orden": 2
   },
   "curl_fem_sentado": {
    "clave": "curl_fem_sentado",
@@ -1127,7 +1179,9 @@ window.DATOS = {
     "img/ej/0119-relaxation.svg",
     "img/ej/0119-tension.svg"
    ],
-   "mapa": "img/mapa/ej_curl_fem_sentado.webp"
+   "mapa": "img/mapa/ej_curl_fem_sentado.webp",
+   "hueco": "isquios_curl",
+   "hueco_orden": 0
   },
   "curl_fem_tumbado": {
    "clave": "curl_fem_tumbado",
@@ -1148,7 +1202,9 @@ window.DATOS = {
     "img/ej/0117-relaxation.svg",
     "img/ej/0117-tension.svg"
    ],
-   "mapa": "img/mapa/ej_curl_fem_tumbado.webp"
+   "mapa": "img/mapa/ej_curl_fem_tumbado.webp",
+   "hueco": "isquios_curl",
+   "hueco_orden": 1
   },
   "curl_inclinado": {
    "clave": "curl_inclinado",
@@ -1170,7 +1226,9 @@ window.DATOS = {
     "img/ej/0214-relaxation.svg",
     "img/ej/0214-tension.svg"
    ],
-   "mapa": "img/mapa/ej_curl_inclinado.webp"
+   "mapa": "img/mapa/ej_curl_inclinado.webp",
+   "hueco": "biceps",
+   "hueco_orden": 0
   },
   "curl_manc": {
    "clave": "curl_manc",
@@ -1192,7 +1250,9 @@ window.DATOS = {
     "img/ej/0224-relaxation.svg",
     "img/ej/0224-tension.svg"
    ],
-   "mapa": "img/mapa/ej_curl_manc.webp"
+   "mapa": "img/mapa/ej_curl_manc.webp",
+   "hueco": "biceps",
+   "hueco_orden": 3
   },
   "curl_martillo": {
    "clave": "curl_martillo",
@@ -1214,7 +1274,30 @@ window.DATOS = {
     "img/ej/0227-relaxation.svg",
     "img/ej/0227-tension.svg"
    ],
-   "mapa": "img/mapa/ej_curl_martillo.webp"
+   "mapa": "img/mapa/ej_curl_martillo.webp",
+   "hueco": "biceps",
+   "hueco_orden": 1
+  },
+  "curl_predicador_maquina": {
+   "clave": "curl_predicador_maquina",
+   "nombre": "Curl predicador en máquina",
+   "equipo": "Máquina de curl predicador",
+   "principal": [
+    "biceps"
+   ],
+   "secundario": [
+    "braquial"
+   ],
+   "claves": [
+    "Axilas pegadas al borde del apoyo.",
+    "Baja hasta estirar casi del todo el codo: es donde más trabaja el bíceps.",
+    "Sube sin despegar los brazos del apoyo."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_curl_predicador_maquina.webp",
+   "hueco": "biceps",
+   "hueco_orden": 4
   },
   "dominadas": {
    "clave": "dominadas",
@@ -1238,7 +1321,9 @@ window.DATOS = {
     "img/ej/0087-relaxation.svg",
     "img/ej/0087-tension.svg"
    ],
-   "mapa": "img/mapa/ej_dominadas.webp"
+   "mapa": "img/mapa/ej_dominadas.webp",
+   "hueco": "espalda_vertical",
+   "hueco_orden": 0
   },
   "elev_laterales": {
    "clave": "elev_laterales",
@@ -1260,7 +1345,9 @@ window.DATOS = {
     "img/ej/0018-relaxation.svg",
     "img/ej/0018-tension.svg"
    ],
-   "mapa": "img/mapa/ej_elev_laterales.webp"
+   "mapa": "img/mapa/ej_elev_laterales.webp",
+   "hueco": "hombro_lateral",
+   "hueco_orden": 0
   },
   "elev_piernas": {
    "clave": "elev_piernas",
@@ -1282,7 +1369,9 @@ window.DATOS = {
     "img/ej/0021-relaxation.svg",
     "img/ej/0021-tension.svg"
    ],
-   "mapa": "img/mapa/ej_elev_piernas.webp"
+   "mapa": "img/mapa/ej_elev_piernas.webp",
+   "hueco": "abdomen",
+   "hueco_orden": 2
   },
   "encogimientos": {
    "clave": "encogimientos",
@@ -1303,7 +1392,9 @@ window.DATOS = {
     "img/ej/0005-relaxation.svg",
     "img/ej/0005-tension.svg"
    ],
-   "mapa": "img/mapa/ej_encogimientos.webp"
+   "mapa": "img/mapa/ej_encogimientos.webp",
+   "hueco": "trapecio",
+   "hueco_orden": 0
   },
   "ext_cuadriceps": {
    "clave": "ext_cuadriceps",
@@ -1322,7 +1413,30 @@ window.DATOS = {
     "img/ej/0142-relaxation.svg",
     "img/ej/0142-tension.svg"
    ],
-   "mapa": "img/mapa/ej_ext_cuadriceps.webp"
+   "mapa": "img/mapa/ej_ext_cuadriceps.webp",
+   "hueco": "cuad_aisl",
+   "hueco_orden": 0
+  },
+  "face_pull": {
+   "clave": "face_pull",
+   "nombre": "Face pull en polea",
+   "equipo": "Polea alta con cuerda",
+   "principal": [
+    "deltoide_posterior"
+   ],
+   "secundario": [
+    "trapecio"
+   ],
+   "claves": [
+    "Polea a la altura de la cara y cuerda con las palmas mirándose.",
+    "Tira hacia la frente separando las manos al final.",
+    "Codos altos y vuelve despacio."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_face_pull.webp",
+   "hueco": "hombro_posterior",
+   "hueco_orden": 3
   },
   "fondos_pecho": {
    "clave": "fondos_pecho",
@@ -1345,7 +1459,9 @@ window.DATOS = {
     "img/ej/0054-relaxation.svg",
     "img/ej/0054-tension.svg"
    ],
-   "mapa": "img/mapa/ej_fondos_pecho.webp"
+   "mapa": "img/mapa/ej_fondos_pecho.webp",
+   "hueco": "pecho_press",
+   "hueco_orden": 4
   },
   "gemelos_pie": {
    "clave": "gemelos_pie",
@@ -1366,7 +1482,30 @@ window.DATOS = {
     "img/ej/0282-relaxation.svg",
     "img/ej/0282-tension.svg"
    ],
-   "mapa": "img/mapa/ej_gemelos_pie.webp"
+   "mapa": "img/mapa/ej_gemelos_pie.webp",
+   "hueco": "gemelos",
+   "hueco_orden": 0
+  },
+  "gemelos_prensa": {
+   "clave": "gemelos_prensa",
+   "nombre": "Gemelos en prensa",
+   "equipo": "Máquina de prensa",
+   "principal": [
+    "gemelo"
+   ],
+   "secundario": [
+    "soleo"
+   ],
+   "claves": [
+    "Solo la parte delantera del pie en el borde de la plataforma.",
+    "Rodillas casi estiradas y baja los talones hasta notar el gemelo estirado.",
+    "Pausa abajo y empuja con la punta del pie."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_gemelos_prensa.webp",
+   "hueco": "gemelos",
+   "hueco_orden": 2
   },
   "gemelos_sentado": {
    "clave": "gemelos_sentado",
@@ -1387,7 +1526,9 @@ window.DATOS = {
     "img/ej/0279-relaxation.svg",
     "img/ej/0279-tension.svg"
    ],
-   "mapa": "img/mapa/ej_gemelos_sentado.webp"
+   "mapa": "img/mapa/ej_gemelos_sentado.webp",
+   "hueco": "gemelos",
+   "hueco_orden": 1
   },
   "hack_squat": {
    "clave": "hack_squat",
@@ -1410,7 +1551,9 @@ window.DATOS = {
     "img/ej/0123-relaxation.svg",
     "img/ej/0123-tension.svg"
    ],
-   "mapa": "img/mapa/ej_hack_squat.webp"
+   "mapa": "img/mapa/ej_hack_squat.webp",
+   "hueco": "cuad_press",
+   "hueco_orden": 2
   },
   "hip_thrust": {
    "clave": "hip_thrust",
@@ -1433,7 +1576,31 @@ window.DATOS = {
     "img/ej/0109-relaxation.svg",
     "img/ej/0109-tension.svg"
    ],
-   "mapa": "img/mapa/ej_hip_thrust.webp"
+   "mapa": "img/mapa/ej_hip_thrust.webp",
+   "hueco": "gluteo",
+   "hueco_orden": 0
+  },
+  "jalon_ancho": {
+   "clave": "jalon_ancho",
+   "nombre": "Jalón al pecho con agarre ancho",
+   "equipo": "Polea alta con barra larga",
+   "principal": [
+    "dorsal"
+   ],
+   "secundario": [
+    "biceps",
+    "trapecio"
+   ],
+   "claves": [
+    "Agarre algo más ancho que los hombros y pecho hacia arriba.",
+    "Lleva la barra a la parte alta del pecho tirando con los codos.",
+    "Sube controlando hasta estirar bien la espalda."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_jalon_ancho.webp",
+   "hueco": "espalda_vertical",
+   "hueco_orden": 3
   },
   "jalon_neutro": {
    "clave": "jalon_neutro",
@@ -1456,7 +1623,9 @@ window.DATOS = {
     "img/ej/0096-relaxation.svg",
     "img/ej/0096-tension.svg"
    ],
-   "mapa": "img/mapa/ej_jalon_neutro.webp"
+   "mapa": "img/mapa/ej_jalon_neutro.webp",
+   "hueco": "espalda_vertical",
+   "hueco_orden": 1
   },
   "jalon_supino": {
    "clave": "jalon_supino",
@@ -1478,7 +1647,9 @@ window.DATOS = {
     "img/ej/0093-relaxation.svg",
     "img/ej/0093-tension.svg"
    ],
-   "mapa": "img/mapa/ej_jalon_supino.webp"
+   "mapa": "img/mapa/ej_jalon_supino.webp",
+   "hueco": "espalda_vertical",
+   "hueco_orden": 2
   },
   "pajaro": {
    "clave": "pajaro",
@@ -1500,7 +1671,30 @@ window.DATOS = {
     "img/ej/0023-relaxation.svg",
     "img/ej/0023-tension.svg"
    ],
-   "mapa": "img/mapa/ej_pajaro.webp"
+   "mapa": "img/mapa/ej_pajaro.webp",
+   "hueco": "hombro_posterior",
+   "hueco_orden": 0
+  },
+  "pajaro_maquina": {
+   "clave": "pajaro_maquina",
+   "nombre": "Pájaro en máquina (contractora inversa)",
+   "equipo": "Máquina contractora",
+   "principal": [
+    "deltoide_posterior"
+   ],
+   "secundario": [
+    "trapecio"
+   ],
+   "claves": [
+    "Siéntate mirando al respaldo, con el pecho apoyado.",
+    "Abre los brazos casi rectos, guiando con los codos.",
+    "Sin encoger los hombros: el trabajo es atrás del hombro, no en el cuello."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_pajaro_maquina.webp",
+   "hueco": "hombro_posterior",
+   "hueco_orden": 2
   },
   "pajaro_polea": {
    "clave": "pajaro_polea",
@@ -1521,7 +1715,9 @@ window.DATOS = {
     "img/ej/0035-relaxation.svg",
     "img/ej/0035-tension.svg"
    ],
-   "mapa": "img/mapa/ej_pajaro_polea.webp"
+   "mapa": "img/mapa/ej_pajaro_polea.webp",
+   "hueco": "hombro_posterior",
+   "hueco_orden": 1
   },
   "patada_polea": {
    "clave": "patada_polea",
@@ -1543,7 +1739,9 @@ window.DATOS = {
     "img/ej/0112-relaxation.svg",
     "img/ej/0112-tension.svg"
    ],
-   "mapa": "img/mapa/ej_patada_polea.webp"
+   "mapa": "img/mapa/ej_patada_polea.webp",
+   "hueco": "gluteo",
+   "hueco_orden": 1
   },
   "patada_triceps": {
    "clave": "patada_triceps",
@@ -1562,7 +1760,9 @@ window.DATOS = {
     "img/ej/0204-relaxation.svg",
     "img/ej/0204-tension.svg"
    ],
-   "mapa": "img/mapa/ej_patada_triceps.webp"
+   "mapa": "img/mapa/ej_patada_triceps.webp",
+   "hueco": "triceps",
+   "hueco_orden": 3
   },
   "peso_muerto": {
    "clave": "peso_muerto",
@@ -1588,7 +1788,9 @@ window.DATOS = {
     "img/ej/0099-relaxation.svg",
     "img/ej/0099-tension.svg"
    ],
-   "mapa": "img/mapa/ej_peso_muerto.webp"
+   "mapa": "img/mapa/ej_peso_muerto.webp",
+   "hueco": "bisagra",
+   "hueco_orden": 1
   },
   "plancha_lateral": {
    "clave": "plancha_lateral",
@@ -1610,7 +1812,9 @@ window.DATOS = {
     "img/ej/0113-relaxation.svg",
     "img/ej/0113-tension.svg"
    ],
-   "mapa": "img/mapa/ej_plancha_lateral.webp"
+   "mapa": "img/mapa/ej_plancha_lateral.webp",
+   "hueco": "abdomen",
+   "hueco_orden": 1
   },
   "prensa": {
    "clave": "prensa",
@@ -1633,7 +1837,9 @@ window.DATOS = {
     "img/ej/0127-relaxation.svg",
     "img/ej/0127-tension.svg"
    ],
-   "mapa": "img/mapa/ej_prensa.webp"
+   "mapa": "img/mapa/ej_prensa.webp",
+   "hueco": "cuad_press",
+   "hueco_orden": 1
   },
   "press_banca": {
    "clave": "press_banca",
@@ -1656,7 +1862,9 @@ window.DATOS = {
     "img/ej/0042-relaxation.svg",
     "img/ej/0042-tension.svg"
    ],
-   "mapa": "img/mapa/ej_press_banca.webp"
+   "mapa": "img/mapa/ej_press_banca.webp",
+   "hueco": "pecho_press",
+   "hueco_orden": 0
   },
   "press_banca_manc": {
    "clave": "press_banca_manc",
@@ -1679,7 +1887,9 @@ window.DATOS = {
     "img/ej/0055-relaxation.svg",
     "img/ej/0055-tension.svg"
    ],
-   "mapa": "img/mapa/ej_press_banca_manc.webp"
+   "mapa": "img/mapa/ej_press_banca_manc.webp",
+   "hueco": "pecho_press",
+   "hueco_orden": 2
   },
   "press_frances": {
    "clave": "press_frances",
@@ -1699,7 +1909,31 @@ window.DATOS = {
     "img/ej/0183-relaxation.svg",
     "img/ej/0183-tension.svg"
    ],
-   "mapa": "img/mapa/ej_press_frances.webp"
+   "mapa": "img/mapa/ej_press_frances.webp",
+   "hueco": "triceps",
+   "hueco_orden": 2
+  },
+  "press_hombro_maquina": {
+   "clave": "press_hombro_maquina",
+   "nombre": "Press de hombro en máquina",
+   "equipo": "Máquina de press de hombro",
+   "principal": [
+    "deltoide_anterior"
+   ],
+   "secundario": [
+    "deltoide_lateral",
+    "triceps"
+   ],
+   "claves": [
+    "Asiento a una altura en la que las asas queden a nivel de los hombros.",
+    "Espalda apoyada y abdomen firme.",
+    "Sube sin chocar las manos arriba y baja hasta la altura de las orejas."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_press_hombro_maquina.webp",
+   "hueco": "hombro_press",
+   "hueco_orden": 1
   },
   "press_incl_smith": {
    "clave": "press_incl_smith",
@@ -1721,7 +1955,9 @@ window.DATOS = {
     "img/ej/0081-relaxation.svg",
     "img/ej/0081-tension.svg"
    ],
-   "mapa": "img/mapa/ej_press_incl_smith.webp"
+   "mapa": "img/mapa/ej_press_incl_smith.webp",
+   "hueco": "pecho_press",
+   "hueco_orden": 3
   },
   "press_inclinado_manc": {
    "clave": "press_inclinado_manc",
@@ -1744,7 +1980,9 @@ window.DATOS = {
     "img/ej/0061-relaxation.svg",
     "img/ej/0061-tension.svg"
    ],
-   "mapa": "img/mapa/ej_press_inclinado_manc.webp"
+   "mapa": "img/mapa/ej_press_inclinado_manc.webp",
+   "hueco": "pecho_press",
+   "hueco_orden": 1
   },
   "press_militar": {
    "clave": "press_militar",
@@ -1768,7 +2006,31 @@ window.DATOS = {
     "img/ej/0004-relaxation.svg",
     "img/ej/0004-tension.svg"
    ],
-   "mapa": "img/mapa/ej_press_militar.webp"
+   "mapa": "img/mapa/ej_press_militar.webp",
+   "hueco": "hombro_press",
+   "hueco_orden": 0
+  },
+  "press_pecho_maquina": {
+   "clave": "press_pecho_maquina",
+   "nombre": "Press de pecho en máquina",
+   "equipo": "Máquina de press de pecho",
+   "principal": [
+    "pecho"
+   ],
+   "secundario": [
+    "deltoide_anterior",
+    "triceps"
+   ],
+   "claves": [
+    "Las asas a la altura de la mitad del pecho.",
+    "Escápulas juntas y pegadas al respaldo durante toda la serie.",
+    "Baja hasta notar el pecho estirado y empuja sin bloquear los codos de golpe."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_press_pecho_maquina.webp",
+   "hueco": "pecho_press",
+   "hueco_orden": 5
   },
   "pullover_manc": {
    "clave": "pullover_manc",
@@ -1792,7 +2054,9 @@ window.DATOS = {
     "img/ej/0079-relaxation.svg",
     "img/ej/0079-tension.svg"
    ],
-   "mapa": "img/mapa/ej_pullover_manc.webp"
+   "mapa": "img/mapa/ej_pullover_manc.webp",
+   "hueco": "espalda_vertical",
+   "hueco_orden": 4
   },
   "pullover_polea": {
    "clave": "pullover_polea",
@@ -1815,7 +2079,9 @@ window.DATOS = {
     "img/ej/0092-relaxation.svg",
     "img/ej/0092-tension.svg"
    ],
-   "mapa": "img/mapa/ej_pullover_polea.webp"
+   "mapa": "img/mapa/ej_pullover_polea.webp",
+   "hueco": "espalda_vertical",
+   "hueco_orden": 5
   },
   "rdl": {
    "clave": "rdl",
@@ -1839,7 +2105,9 @@ window.DATOS = {
     "img/ej/0118-relaxation.svg",
     "img/ej/0118-tension.svg"
    ],
-   "mapa": "img/mapa/ej_rdl.webp"
+   "mapa": "img/mapa/ej_rdl.webp",
+   "hueco": "bisagra",
+   "hueco_orden": 0
   },
   "remo_barra": {
    "clave": "remo_barra",
@@ -1864,7 +2132,32 @@ window.DATOS = {
     "img/ej/0026-relaxation.svg",
     "img/ej/0026-tension.svg"
    ],
-   "mapa": "img/mapa/ej_remo_barra.webp"
+   "mapa": "img/mapa/ej_remo_barra.webp",
+   "hueco": "espalda_horizontal",
+   "hueco_orden": 0
+  },
+  "remo_maquina": {
+   "clave": "remo_maquina",
+   "nombre": "Remo en máquina con pecho apoyado",
+   "equipo": "Máquina de remo",
+   "principal": [
+    "dorsal",
+    "trapecio"
+   ],
+   "secundario": [
+    "biceps",
+    "deltoide_posterior"
+   ],
+   "claves": [
+    "Pecho pegado al apoyo: así no trabaja la zona lumbar.",
+    "Tira con los codos hacia atrás y junta las escápulas al final.",
+    "Deja que los brazos se estiren del todo al volver."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_remo_maquina.webp",
+   "hueco": "espalda_horizontal",
+   "hueco_orden": 3
   },
   "remo_polea": {
    "clave": "remo_polea",
@@ -1888,7 +2181,9 @@ window.DATOS = {
     "img/ej/0025-relaxation.svg",
     "img/ej/0025-tension.svg"
    ],
-   "mapa": "img/mapa/ej_remo_polea.webp"
+   "mapa": "img/mapa/ej_remo_polea.webp",
+   "hueco": "espalda_horizontal",
+   "hueco_orden": 1
   },
   "remo_t": {
    "clave": "remo_t",
@@ -1912,7 +2207,9 @@ window.DATOS = {
     "img/ej/0029-relaxation.svg",
     "img/ej/0029-tension.svg"
    ],
-   "mapa": "img/mapa/ej_remo_t.webp"
+   "mapa": "img/mapa/ej_remo_t.webp",
+   "hueco": "espalda_horizontal",
+   "hueco_orden": 2
   },
   "sentadilla": {
    "clave": "sentadilla",
@@ -1936,7 +2233,31 @@ window.DATOS = {
     "img/ej/0122-relaxation.svg",
     "img/ej/0122-tension.svg"
    ],
-   "mapa": "img/mapa/ej_sentadilla.webp"
+   "mapa": "img/mapa/ej_sentadilla.webp",
+   "hueco": "cuad_press",
+   "hueco_orden": 0
+  },
+  "sentadilla_multipower": {
+   "clave": "sentadilla_multipower",
+   "nombre": "Sentadilla en multipower",
+   "equipo": "Multipower",
+   "principal": [
+    "cuadriceps"
+   ],
+   "secundario": [
+    "gluteo_mayor",
+    "aductores"
+   ],
+   "claves": [
+    "Pies un poco por delante de la barra para bajar con el tronco recto.",
+    "Baja hasta que los muslos queden al menos paralelos al suelo.",
+    "Empuja con todo el pie y sin bloquear las rodillas arriba."
+   ],
+   "nota_img": "",
+   "imgs": [],
+   "mapa": "img/mapa/ej_sentadilla_multipower.webp",
+   "hueco": "cuad_press",
+   "hueco_orden": 3
   },
   "step_up": {
    "clave": "step_up",
@@ -1960,7 +2281,9 @@ window.DATOS = {
     "img/ej/0137-relaxation.svg",
     "img/ej/0137-tension.svg"
    ],
-   "mapa": "img/mapa/ej_step_up.webp"
+   "mapa": "img/mapa/ej_step_up.webp",
+   "hueco": "unilateral",
+   "hueco_orden": 2
   },
   "triceps_cuerda": {
    "clave": "triceps_cuerda",
@@ -1979,7 +2302,9 @@ window.DATOS = {
     "img/ej/0206-relaxation.svg",
     "img/ej/0206-tension.svg"
    ],
-   "mapa": "img/mapa/ej_triceps_cuerda.webp"
+   "mapa": "img/mapa/ej_triceps_cuerda.webp",
+   "hueco": "triceps",
+   "hueco_orden": 1
   },
   "triceps_overhead": {
    "clave": "triceps_overhead",
@@ -1999,7 +2324,9 @@ window.DATOS = {
     "img/ej/0192-relaxation.svg",
     "img/ej/0192-tension.svg"
    ],
-   "mapa": "img/mapa/ej_triceps_overhead.webp"
+   "mapa": "img/mapa/ej_triceps_overhead.webp",
+   "hueco": "triceps",
+   "hueco_orden": 0
   },
   "zancadas": {
    "clave": "zancadas",
@@ -2023,7 +2350,9 @@ window.DATOS = {
     "img/ej/0121-relaxation.svg",
     "img/ej/0121-tension.svg"
    ],
-   "mapa": "img/mapa/ej_zancadas.webp"
+   "mapa": "img/mapa/ej_zancadas.webp",
+   "hueco": "unilateral",
+   "hueco_orden": 1
   }
  },
  "musculos": {

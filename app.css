@@ -560,3 +560,74 @@ ul.claves li { margin-bottom: 6px; }
   70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 60px)) rotate(calc(var(--r) + 260deg)) scale(1); } }
 
 @media (prefers-reduced-motion: reduce) { .entra .confeti i { animation: none; } }
+
+/* ================================================================ MI RUTINA (editor) */
+.tarjeta-rutina.t3.on { background: linear-gradient(135deg, #c8ff4d 0%, #6fbf00 55%, #234200 100%); box-shadow: 0 14px 34px -12px rgba(166,255,0,.6); color: #0b1400; }
+.tarjeta-rutina.t3.on p { color: rgba(0,0,0,.65); }
+.tarjeta-rutina.t3.on .tr-dias span { background: rgba(0,0,0,.18); color: #0b1400; }
+.pd-acceso { display: flex; align-items: center; gap: 14px; margin: 12px 16px 0; padding: 16px; border-radius: 22px; color: #fff;
+  background: linear-gradient(135deg, rgba(166,255,0,.16), rgba(166,255,0,.04)); box-shadow: inset 0 0 0 1px rgba(166,255,0,.35); transition: transform .4s var(--muelle); }
+.pd-acceso.active-state { transform: scale(.97); transition-duration: .12s; }
+.pd-acceso > .f7-icons:first-child { font-size: 26px; color: #a6ff00; }
+.pd-acceso div { flex: 1; } .pd-acceso b { display: block; font-size: 17px; } .pd-acceso span { font-size: 13px; color: var(--gris); }
+.pd-acceso > .f7-icons:last-child { font-size: 14px; color: var(--gris); }
+
+.pd-intro { margin: 10px 16px; padding: 24px 20px; border-radius: 28px; text-align: center; background: linear-gradient(160deg, rgba(166,255,0,.18), var(--tarjeta) 60%); }
+.pd-icono { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 20px; display: flex; align-items: center; justify-content: center; background: #a6ff00; color: #000; box-shadow: 0 10px 30px -8px rgba(166,255,0,.7); }
+.pd-icono .f7-icons { font-size: 32px; }
+.pd-intro h2 { margin: 0 0 8px; font-family: var(--redonda); font-size: 28px; font-weight: 900; }
+.pd-intro p { margin: 0 0 18px; color: rgba(255,255,255,.75); font-size: 15px; line-height: 1.45; }
+.pd-intro .dias-num button { background: var(--tarjeta-2); color: #fff; height: 54px; border-radius: 16px; border: 0; font-family: var(--redonda); font-size: 22px; font-weight: 800; }
+.pd-tipos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 18px; }
+.pd-tipos span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,.06); color: var(--gris); }
+
+.pd-balance { margin: 6px 16px 14px; padding: 16px; border-radius: 24px; background: var(--tarjeta); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.pd-bal-tit { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+.pd-ok { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--verde-ok); }
+.pd-ok .f7-icons { font-size: 16px; }
+.pd-barra { display: grid; grid-template-columns: 84px 1fr 30px; align-items: center; gap: 8px; margin: 7px 0; font-size: 13px; }
+.pd-barra span { color: rgba(255,255,255,.8); font-weight: 600; }
+.pd-barra div { position: relative; height: 8px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; }
+.pd-barra em { position: absolute; top: 0; bottom: 0; background: rgba(48,209,88,.16); }
+.pd-barra i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; z-index: 1; transition: width .6s var(--suave); }
+.pd-barra b { text-align: right; font-family: var(--redonda); }
+.pd-barra.bien i { background: var(--verde-ok); } .pd-barra.justo i { background: #ffd60a; } .pd-barra.mal i { background: #ff453a; } .pd-barra.ojo i { background: #ff9f0a; }
+.pd-avisos { margin-top: 12px; display: grid; gap: 6px; }
+.pd-avisos div { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.35; padding: 8px 10px; border-radius: 12px; background: rgba(255,159,10,.1); color: #ffd28a; }
+.pd-avisos div.mal { background: rgba(255,69,58,.12); color: #ffb3ad; }
+.pd-avisos .f7-icons { font-size: 16px; margin-top: 1px; }
+
+.pd-dia { margin: 0 16px 12px; padding: 12px; border-radius: 24px; background: var(--tarjeta); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), inset 3px 0 0 var(--c); }
+.pd-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.pd-tipo { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: #fff; font: inherit; font-family: var(--redonda); font-size: 20px; font-weight: 800; padding: 0; cursor: pointer; }
+.pd-tipo .f7-icons { font-size: 13px; color: var(--gris); }
+.pd-series { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--gris); }
+.pd-mini { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--tarjeta-2); color: #fff; cursor: pointer; }
+.pd-mini .f7-icons { font-size: 16px; }
+.pd-ej { display: grid; grid-template-columns: 54px 1fr auto 28px; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.pd-ej .anim.fig.mini { width: 54px; height: 54px; border-radius: 12px; background: #0d0d0f; }
+.pd-ej-txt { min-width: 0; color: #fff; }
+.pd-ej-txt small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; color: var(--c); }
+.pd-ej-txt b { display: block; font-size: 14px; line-height: 1.2; }
+.pd-ej-txt span { font-size: 12px; color: var(--gris); } .pd-ej-txt span .f7-icons { font-size: 10px; }
+.pd-stepper { display: flex; align-items: center; gap: 2px; background: var(--tarjeta-2); border-radius: 12px; padding: 2px; }
+.pd-stepper button { width: 28px; height: 28px; border: 0; border-radius: 10px; background: none; color: #fff; cursor: pointer; }
+.pd-stepper button .f7-icons { font-size: 13px; font-weight: 800; }
+.pd-stepper b { min-width: 16px; text-align: center; font-family: var(--redonda); font-size: 15px; }
+.pd-quitar { width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; color: var(--gris); cursor: pointer; }
+.pd-quitar .f7-icons { font-size: 14px; }
+.pd-anadir { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 6px; padding: 10px; border: 0; border-radius: 14px;
+  background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.pd-anadir .f7-icons { font-size: 18px; }
+.pd-anadir-dia { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 32px); margin: 0 16px; padding: 16px; border-radius: 22px;
+  border: 2px dashed rgba(255,255,255,.14); background: none; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.pd-elegir-cab { margin: 6px 20px 12px; font-size: 14px; color: var(--gris); line-height: 1.4; }
+.pd-elegir-cab b { color: #fff; }
+button.ej-card { width: 100%; border: 0; font: inherit; text-align: left; color: #fff; cursor: pointer; }
+.ej-card.pd-opcion.on { background: color-mix(in srgb, var(--verde-ok) 9%, var(--tarjeta)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--verde-ok) 55%, transparent); }
+.ej-card.pd-opcion .ec-musc, .ej-card.pd-opcion .ec-receta { display: block; }
+.ej-card.pd-opcion .marcar-ej { display: inline-flex; align-items: center; justify-content: center; }
+.entra .pd-dia, .entra .pd-balance, .entra .pd-intro { animation: subir .55s var(--suave) both; }
+.pd-series { white-space: nowrap; }
+.ej-card.pd-opcion.on .ec-info b { color: #fff; text-decoration: none; }
+.ej-card.pd-opcion.on .anim { opacity: 1; }
