@@ -692,3 +692,18 @@ button.ej-card { width: 100%; border: 0; font: inherit; text-align: left; color:
 .enlace-suave { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: #fff; opacity: .8; font: inherit; font-size: 15px; cursor: pointer; padding: 10px; width: auto; }
 .enlace-suave .f7-icons { font-size: 17px; }
 .pd-pie .enlace-peligro { width: auto; }
+
+/* selectores segmentados: la opción elegida en blanco, bien visible */
+.segmented-strong { background: var(--tarjeta) !important; padding: 3px; border-radius: 14px; }
+.segmented-strong .button { color: var(--gris) !important; border-radius: 11px !important; font-weight: 600; transition: background .25s, color .25s; }
+.segmented-strong .button.button-active { background: #fff !important; color: #000 !important; font-weight: 800; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.segmented-strong .segmented-highlight { display: none !important; }
+
+/* versiones (días por semana) dentro de cada tarjeta de rutina */
+.tarjeta-rutina { cursor: pointer; }
+.tr-versiones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tr-versiones button { width: auto; height: 32px; padding: 0 12px; border: 0; border-radius: 99px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  background: rgba(0,0,0,.25); color: inherit; }
+.tarjeta-rutina:not(.on) .tr-versiones button { background: var(--tarjeta-2); color: #fff; }
+.tr-versiones button.on { background: #fff; color: #000; }
+.tarjeta-rutina { box-sizing: border-box; }

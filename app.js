@@ -125,6 +125,7 @@
     if (e.activa) e.activa.diaId = ids(e.activa.diaId);
     if (!personas().includes(e.familia)) e.familia = null;
     if (!DIAS_POSIBLES.includes(e.dias)) e.dias = 4;
+    if (e.familia && personas().includes(e.familia) && !diasDe(e.familia).includes(e.dias)) e.dias = diasDe(e.familia)[0];
     delete e.cal; delete e.rutinaId; delete e.semanaManual;
     if (e.activa && !D.rutinas.some((r) => r.dias.some((d) => d.id === e.activa.diaId))) e.activa = null;
     return e;
@@ -248,17 +249,17 @@
     const quedan = Math.max(0, E.dias - sem.hechos);
     // cabecera: fecha y tu plan
     let html = `<div class="fecha-cab">${esc(mayus(nombreFecha(h)))}</div>
-      <a href="/ajustes/" class="pastilla-plan"><span class="pp-punto"></span><b>${esc(nombrePersona(E.familia))}</b><span>${E.dias} días por semana</span>${ic('chevron_down')}</a>`;
+      <a href="#view-plan" class="pastilla-plan tab-link"><span class="pp-punto"></span><b>${esc(nombrePersona(E.familia))}</b><span>${E.dias} días por semana</span>${ic('chevron_down')}</a>`;
     // tarjeta principal: lo que toca, con la demostración del primer ejercicio
     const marc = a ? a.ejercicios.filter(ejHecho).length : 0; const n = foco.ejercicios.length;
     const musc = nombresMusculos(Object.entries(foco.principales || {}).sort((p, q) => q[1] - p[1]).map((p) => p[0]), 3);
     html += `<a href="/dia/${foco.id}/" class="hero-dia">
-        <div class="hd-texto"><div class="hd-eti">${a ? 'A medias' : ya.get(foco.id) ? 'Otra vez' : 'Te toca'}</div>
+        <div class="hd-texto"><div class="hd-eti">${a && marc ? 'A medias' : ya.get(foco.id) ? 'Otra vez' : 'Te toca'}</div>
           <h2>${esc(nombreCorto(foco))}</h2><p>${esc(musc)}</p>
           <div class="hd-datos"><div><b>${n}</b>ejercicios</div><div><b>${series(foco)}</b>series</div><div><b>${minutosDia(foco)}</b>min</div></div>
-          <span class="hd-boton">${ic('play_fill')}${a ? `Seguir (${marc} de ${n})` : 'Empezar'}</span></div>
+          <span class="hd-boton">${ic('play_fill')}${a && marc ? `Seguir (${marc} de ${n})` : 'Empezar'}</span></div>
         <div class="hd-fig">${animacion(D.ejercicios[foco.ejercicios[0].ej], 'hero')}</div>
-        ${a ? `<div class="hd-progreso"><i style="width:${Math.round((marc / n) * 100)}%"></i></div>` : ''}</a>`;
+        ${a && marc ? `<div class="hd-progreso"><i style="width:${Math.round((marc / n) * 100)}%"></i></div>` : ''}</a>`;
     const hechoHoy = sesionesDel(h).pop();
     if (hechoHoy) { const b = buscarDia(hechoHoy.diaId);
       html += `<a href="/resumen/${hechoHoy.id}/" class="hecho-hoy">${ic('checkmark_circle_fill')}<span>Hoy ya has hecho <b>${esc(b ? nombreCorto(b.d) : 'un entreno')}</b></span>${ic('chevron_right')}</a>`; }
@@ -275,7 +276,7 @@
       const sub = ax && m ? `A medias: ${m} de ${x.ejercicios.length}` : s ? `Hecho el ${DIAS_LARGOS[deIso(isoDeInstante(s.fin)).getDay()]}` : `${x.ejercicios.length} ejercicios, unos ${minutosDia(x)} min`;
       return item({ href: `/dia/${x.id}/`, media: disco(x.id, 40, s ? ic('checkmark') : undefined), titulo: esc(nombreCorto(x)), sub,
         texto: `<span class="musc-dia">${esc(nombresMusculos(Object.entries(x.principales || {}).sort((p, q) => q[1] - p[1]).map((p) => p[0])))}</span>`,
-        after: x.id === foco.id && !s ? (a ? 'En curso' : 'Te toca') : '', liClase: [s ? 'dia-hecho' : '', x.id === foco.id ? 'dia-sel' : ''].join(' ') });
+        after: x.id === foco.id && !s ? (a && a.ejercicios.some(ejHecho) ? 'En curso' : 'Te toca') : '', liClase: [s ? 'dia-hecho' : '', x.id === foco.id ? 'dia-sel' : ''].join(' ') });
     });
     html += seccion('Tu rutina') + lista(filas, 'media-list lista-semana');
     return { titulo: 'Hoy', grande: true, html };
@@ -641,18 +642,16 @@
   function pAjustes() {
     const r = rutina(); const dias = E.familia ? diasDe(E.familia) : [];
     const tarjetas = personas().map((f, k) => { const rf = rutinaDe(f); const on = E.familia === f;
-      return `<button class="tarjeta-rutina t${k + 1} ${on ? 'on' : ''}" data-familia="${f}">
+      const versiones = diasDe(f); const nSel = on ? E.dias : versiones[0];
+      return `<div class="tarjeta-rutina t${k + 1} ${on ? 'on' : ''}" data-familia="${f}" role="button">
         <div class="tr-cab"><b>${esc(nombrePersona(f))}</b><span class="tr-check">${ic('checkmark_alt')}</span></div>
         <p>${esc(rf.subtitulo)}</p>
-        <div class="tr-dias">${rf.dias.map((d) => `<span style="--c:${HEX[colorDia(d.id)]}">${esc(nombreCorto(d))}</span>`).join('')}</div></button>`; }).join('');
+        <div class="tr-dias">${rf.dias.map((d) => `<span style="--c:${HEX[colorDia(d.id)]}">${esc(nombreCorto(d))}</span>`).join('')}</div>
+        <div class="tr-versiones">${versiones.map((n) => `<button class="${on && n === nSel ? 'on' : ''}" data-familia-dias="${f}:${n}">${n} días por semana</button>`).join('')}</div></div>`; }).join('');
     const html = `${seccion('Rutina')}<div class="tarjetas-rutina">${tarjetas}</div>
       <a href="/personal/" class="pd-acceso">${ic(E.personal ? 'slider_horizontal_3' : 'wand_stars')}<div><b>${E.personal ? 'Editar mi rutina' : 'Crear mi rutina'}</b>
         <span>${E.personal ? 'Cambia días y ejercicios cuando quieras' : 'Elige tus días y tus ejercicios, con lógica'}</span></div>${ic('chevron_right')}</a>
-      ${E.familia ? `${seccion('Días por semana')}<div class="bloque-dias">
-        <div class="dias-num">${DIAS_POSIBLES.map((n) => `<button data-dias="${n}" class="${E.dias === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-        <div class="ciclo">${Array.from({ length: E.dias }, (_, i) => { const d = r.dias[i % r.dias.length];
-          return `<span style="--c:${HEX[colorDia(d.id)]}"><i>${i + 1}</i>${esc(nombreCorto(d))}</span>`; }).join('')}</div>
-        <p class="nota-dias">Tú eliges qué días de la semana entrenas: la app solo cuenta cuántos llevas y te propone el siguiente en orden. ${notaDias(r, dias)}${r.dias.filter((d) => /Pierna/.test(d.nombre)).length > 1 ? ' Si puedes, deja un día de descanso entre los dos de pierna.' : ''}</p></div>` : ''}
+      <p class="nota-dias" style="margin:12px 20px 0">Los días de la semana los eliges tú: la app cuenta cuántos llevas y te propone el siguiente en orden.</p>
       ${seccion('Cuerpo 3D')}<div class="bloque-dias"><div class="pd-chips cuerpo-chips">
         <button class="${E.cuerpo !== 'mujer' ? 'on' : ''}" data-cuerpo="hombre">${ic('person_fill')}Hombre</button>
         <button class="${E.cuerpo === 'mujer' ? 'on' : ''}" data-cuerpo="mujer">${ic('person_fill')}Mujer</button></div>
@@ -663,7 +662,7 @@
         <li><a href="#" class="item-link item-content" data-borrar-todo><div class="item-media">${ic('trash')}</div><div class="item-inner"><div class="item-title color-red">Borrar todos los datos</div></div></a></li></ul></div>
       <div class="block creditos">Tus datos solo se guardan en este iPhone. Interfaz: Framework7 (MIT). Modelo 3D: BodyParts3D, © The Database Center for Life Science (CC BY 4.0); la versión de mujer es una adaptación de sus proporciones.
         Figuras animadas propias; dibujos de los PDF: Everkinetic (CC BY-SA 4.0). Orientativo: no sustituye a un profesional si tienes lesiones.</div>`;
-    return { titulo: 'Tu plan', atras: true, html };
+    return { titulo: 'Ajustes', grande: true, html };
   }
 
   // ---------------------------------------------------------------- MI RUTINA: editor
@@ -919,9 +918,10 @@
   app.views.create('#view-hoy', { url: '/', main: true });
   app.views.create('#view-historial', { url: '/historial/' });
   app.views.create('#view-cuerpo', { url: '/cuerpo/' });
+  app.views.create('#view-plan', { url: '/ajustes/' });
 
   // ---------------------------------------------------------------- eventos
-  const SEL = '[data-cuerpo],[data-pd-compartir],[data-pd-importar],[data-similar-sel],[data-pd-enfoque],[data-pd-reenfoque],[data-pd-redias],[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
+  const SEL = '[data-familia-dias],[data-cuerpo],[data-pd-compartir],[data-pd-importar],[data-similar-sel],[data-pd-enfoque],[data-pd-reenfoque],[data-pd-redias],[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest(SEL); if (!t) return;
     const ds = t.dataset; if (t.tagName === 'A') ev.preventDefault();
@@ -939,7 +939,8 @@
     else if (ds.periodo) { periodoCalor = Number(ds.periodo); refrescar(); }
     else if (ds.empezar) empezar(ds.empezar);
     else if (ds.dias) { E.dias = Number(ds.dias); diaElegido = null; guardar(); refrescar(); }
-    else if (ds.familia) { const nueva = !E.familia; E.familia = ds.familia; if (nueva) E.dias = diasDe(E.familia)[0]; diaElegido = null; guardar(); refrescar(); }
+    else if (ds.familiaDias) { const [f, n] = ds.familiaDias.split(':'); E.familia = f; E.dias = Number(n); diaElegido = null; guardar(); refrescar(); }
+    else if (ds.familia) { E.familia = ds.familia; if (!diasDe(E.familia).includes(E.dias)) E.dias = diasDe(E.familia)[0]; diaElegido = null; guardar(); refrescar(); }
     else if (ds.hecho) { const [i, j] = ds.hecho.split(':').map(Number); serieHecha(i, j); }
     else if (ds.paso) {
       const [k, sgn] = ds.paso.split(':'); const caja = t.closest('.caja'); const inp = caja.querySelector('input'); const v = num(inp.value) || 0;
