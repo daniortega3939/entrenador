@@ -678,3 +678,10 @@ button.ej-card { width: 100%; border: 0; font: inherit; text-align: left; color:
 .item-subtitle .pd-musc { font-size: 13px; }
 .pd-ej-txt .pd-musc .m-p, .item-subtitle .pd-musc .m-p { color: #ff5c86; font-weight: 600; }
 .pd-ej-txt .pd-musc .m-s, .item-subtitle .pd-musc .m-s { color: #ffb340; }
+
+/* similar: cambiar un ejercicio solo por hoy */
+.ec-info > a { display: block; color: #fff; }
+.ec-similar { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 8px;
+  background: rgba(255,255,255,.08); color: #fff; }
+.ec-similar .f7-icons { font-size: 12px; }
+.ec-cambiado { margin-top: 4px; font-size: 12px; font-weight: 600; color: #ffd60a; }

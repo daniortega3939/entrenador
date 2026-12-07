@@ -296,13 +296,16 @@
         <div class="dh-datos"><div><b>${series(d)}</b>series</div><div><b>${minutosDia(d)}</b>min</div><div><b>${n}</b>ejercicios</div></div>
         <div class="dh-chips">${musDia.map((m) => `<span>${esc(D.musculos[m] ? D.musculos[m].nombre : m)}</span>`).join('')}</div></div>`;
     if (ya) html += `<div class="hecho-hoy">${ic('checkmark_circle_fill')}<span>Ya lo hiciste el ${DIAS_LARGOS[deIso(isoDeInstante(ya.fin)).getDay()]}</span></div>`;
-    html += `<div class="ej-lista">${d.ejercicios.map((e, i) => { const ej = D.ejercicios[e.ej]; const on = a && ejHecho(a.ejercicios[i]);
+    html += `<div class="ej-lista">${d.ejercicios.map((e, i) => { const hoyEj = a ? a.ejercicios[i].ej : e.ej; const ej = D.ejercicios[hoyEj]; const on = a && ejHecho(a.ejercicios[i]);
+      const cambiado = hoyEj !== e.ej;
       const nS = a ? a.ejercicios[i].series.length : e.series;
       const musc = `<span class="m-p">${esc(nombresMusculos(ej.principal, 2))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, 2))}</span>` : ''}`;
       return `<div class="ej-card ${on ? 'on' : ''} ${ultimoMarcado === `${id}:${i}` ? 'pop' : ''}">
-        <a href="/ej/${e.ej}/${id}/${i}/" class="ec-fig">${animacion(ej, 'mini')}<span class="ec-n">${i + 1}</span></a>
-        <a href="/ej/${e.ej}/${id}/${i}/" class="ec-info"><b>${esc(ej.nombre)}</b><div class="ec-musc">${musc}</div>
-          <div class="ec-receta"><span class="ec-series">${nS} × ${esc(e.reps)}</span><span>${esc(e.descanso)}</span></div></a>
+        <a href="/ej/${hoyEj}/${id}/${i}/" class="ec-fig">${animacion(ej, 'mini')}<span class="ec-n">${i + 1}</span></a>
+        <div class="ec-info"><a href="/ej/${hoyEj}/${id}/${i}/"><b>${esc(ej.nombre)}</b><div class="ec-musc">${musc}</div>
+          ${cambiado ? `<div class="ec-cambiado">Hoy en lugar de ${esc(D.ejercicios[e.ej].nombre)}</div>` : ''}</a>
+          <div class="ec-receta"><span class="ec-series">${nS} × ${esc(e.reps)}</span><span>${esc(e.descanso)}</span>
+            <a href="/similar/${id}/${i}/" class="ec-similar">${ic('arrow_2_squarepath')}Similar</a></div></div>
         <button class="marcar-ej ${on ? 'on' : ''}" data-check="${id}:${i}" aria-label="Marcar ${esc(ej.nombre)}">${ic('checkmark_alt')}</button></div>`; }).join('')}</div>`;
     html += marcados ? '<div style="text-align:center;margin-top:4px"><button class="enlace-peligro" data-desmarcar>Desmarcar todo</button></div>'
       : '<div class="block-footer" style="text-align:center;margin-top:6px">Toca el círculo de cada ejercicio cuando lo acabes. Toca el dibujo para ver cómo se hace.</div>';
@@ -317,18 +320,30 @@
         series: Array.from({ length: sem === 5 ? Math.max(1, Math.ceil(e.series / 2)) : e.series }, () => ({ peso: '', reps: '', hecho: false })) })) };
   }
   let ultimoMarcado = null; // el ejercicio recién marcado rebota una vez
+  // entra en el entreno de ese día (si había otro a medias, pregunta antes de descartarlo) y luego hace el cambio
+  function enEntreno(diaId, hacer) {
+    const seguir = () => { if (!E.activa || E.activa.diaId !== diaId) { nuevoEntreno(diaId); pedirPantallaEncendida(); } hacer(); };
+    if (E.activa && E.activa.diaId !== diaId && E.activa.ejercicios.some(ejHecho)) {
+      const b = buscarDia(E.activa.diaId);
+      app.dialog.confirm(`Tienes ${esc(b ? nombreCorto(b.d) : 'otro día')} a medias sin terminar. Si sigues aquí, se descarta.`, 'Cambiar de día', seguir); return;
+    }
+    seguir();
+  }
   function marcarEjercicio(diaId, i) {
-    const hacer = () => {
-      if (!E.activa || E.activa.diaId !== diaId) { nuevoEntreno(diaId); pedirPantallaEncendida(); } // pantalla encendida mientras entrenas
+    enEntreno(diaId, () => {
       const x = E.activa.ejercicios[i]; const on = !ejHecho(x); x.series.forEach((z) => { z.hecho = on; });
       ultimoMarcado = on ? `${diaId}:${i}` : null; guardar(); refrescar(); ultimoMarcado = null;
       if (on && navigator.vibrate) navigator.vibrate(12);
-    };
-    if (E.activa && E.activa.diaId !== diaId && E.activa.ejercicios.some(ejHecho)) {
-      const b = buscarDia(E.activa.diaId);
-      app.dialog.confirm(`Tienes ${esc(b ? nombreCorto(b.d) : 'otro día')} a medias sin terminar. Si marcas aquí, se descarta.`, 'Cambiar de día', hacer); return;
-    }
-    hacer();
+    });
+  }
+  // similar: cambia el ejercicio solo en este entreno (se guarda así en el historial); la próxima vez vuelve el habitual
+  function pSimilar({ dia, idx }) {
+    const b = buscarDia(dia); const i = Number(idx); const e = b && b.d.ejercicios[i]; if (!e) return { titulo: 'Similares', atras: true, html: '' };
+    usarColor(colorDia(dia));
+    const habitual = D.ejercicios[e.ej]; const actual = E.activa && E.activa.diaId === dia ? E.activa.ejercicios[i].ej : e.ej;
+    const html = `<div class="pd-elegir-cab">Ejercicios que trabajan lo mismo (<b>${esc(HUECO_NOMBRE[habitual.hueco] || 'mismo hueco')}</b>). El cambio vale <b>solo para hoy</b>: la próxima vez vuelve a salir ${esc(habitual.nombre)}.</div>
+      <div class="ej-lista">${ejerciciosDe(habitual.hueco).map((ej) => tarjetaOpcion(ej, `data-similar-sel="${dia}:${i}:${ej.clave}"`, ej.clave === actual, ej.clave === e.ej ? 'Tu habitual' : '')).join('')}</div>`;
+    return { titulo: 'Similares', atras: true, html };
   }
 
   // ---------------------------------------------------------------- EJERCICIO (cómo se hace)
@@ -694,7 +709,7 @@
           <button class="pd-mini" data-pd-mas="${k}" aria-label="Más opciones">${ic('ellipsis')}</button></div>
         ${d.ejercicios.map((x, i) => { const ej = D.ejercicios[x.ej]; if (!ej) return '';
           return `<div class="pd-ej"><a href="/elegir/${k}/${i}/" class="pd-ej-fig">${animacion(ej, 'mini')}</a>
-            <a href="/elegir/${k}/${i}/" class="pd-ej-txt"><small>${esc(HUECO_NOMBRE[x.hueco])}</small><b>${esc(ej.nombre)}</b><span class="pd-musc">${muscTxt(ej)}</span><span>Cambiar ${ic('chevron_right')}</span></a>
+            <a href="/elegir/${k}/${i}/" class="pd-ej-txt"><small>${esc(HUECO_NOMBRE[x.hueco])}</small><b>${esc(ej.nombre)}</b><span class="pd-musc">${muscTxt(ej)}</span><span>${ic('arrow_2_squarepath')} Similares ${ic('chevron_right')}</span></a>
             <div class="pd-stepper"><button data-pd-series="${k}:${i}:-1" aria-label="Menos series">${ic('minus')}</button><b>${x.series}</b><button data-pd-series="${k}:${i}:1" aria-label="Más series">${ic('plus')}</button></div>
             <button class="pd-quitar" data-pd-quitar="${k}:${i}" aria-label="Quitar">${ic('xmark')}</button></div>`; }).join('')}
         <button class="pd-anadir" data-pd-anadir-ej="${k}">${ic('plus_circle_fill')}Añadir ejercicio</button></div>`;
@@ -806,7 +821,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pedirPantallaEncendida(); if (tIntervalo) pintarDescanso(); } });
 
   // ---------------------------------------------------------------- páginas y navegación
-  const PANTALLAS = { personal: pPersonal, elegir: pElegir, anadir: pAnadir, hoy: pHoy, dia: pDia, ej: pEjercicio, sesion: pSesion, resumen: pResumen, historial: pHistorial, cuerpo: pCuerpo, ajustes: pAjustes };
+  const PANTALLAS = { similar: pSimilar, personal: pPersonal, elegir: pElegir, anadir: pAnadir, hoy: pHoy, dia: pDia, ej: pEjercicio, sesion: pSesion, resumen: pResumen, historial: pHistorial, cuerpo: pCuerpo, ajustes: pAjustes };
   function navbar(c) {
     return `<div class="navbar ${c.grande ? 'navbar-large' : ''}"><div class="navbar-bg"></div><div class="navbar-inner sliding">
       ${c.atras ? '<div class="left"><a href="#" class="link back"><i class="icon icon-back"></i><span class="if-not-md">Atrás</span></a></div>' : ''}
@@ -848,7 +863,7 @@
   const app = new Framework7({
     el: '#app', name: 'Entrenador', theme: 'ios', darkMode: true, colors: { primary: HEX.rosa },
     view: { browserHistory: false, iosSwipeBack: true },
-    routes: [ruta('/', 'hoy'), ruta('/historial/', 'historial'), ruta('/cuerpo/', 'cuerpo'), ruta('/ajustes/', 'ajustes'), ruta('/personal/', 'personal'), ruta('/elegir/:dia/:idx/', 'elegir'), ruta('/anadir/:dia/', 'anadir'),
+    routes: [ruta('/', 'hoy'), ruta('/historial/', 'historial'), ruta('/cuerpo/', 'cuerpo'), ruta('/ajustes/', 'ajustes'), ruta('/personal/', 'personal'), ruta('/elegir/:dia/:idx/', 'elegir'), ruta('/anadir/:dia/', 'anadir'), ruta('/similar/:dia/:idx/', 'similar'),
       ruta('/dia/:id/', 'dia'), ruta('/ej/:clave/:dia/:idx/', 'ej'), ruta('/sesion/', 'sesion'), ruta('/resumen/:id/', 'resumen')],
     on: {
       pageInit(page) { tras(page.el); },
@@ -861,10 +876,12 @@
   app.views.create('#view-cuerpo', { url: '/cuerpo/' });
 
   // ---------------------------------------------------------------- eventos
-  const SEL = '[data-pd-enfoque],[data-pd-reenfoque],[data-pd-redias],[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
+  const SEL = '[data-similar-sel],[data-pd-enfoque],[data-pd-reenfoque],[data-pd-redias],[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest(SEL); if (!t) return;
     const ds = t.dataset; if (t.tagName === 'A') ev.preventDefault();
+    if (ds.similarSel) { const [dia, i, clave] = ds.similarSel.split(':');
+      enEntreno(dia, () => { E.activa.ejercicios[Number(i)].ej = clave; guardar(); app.views.current.router.back(); refrescar(); aviso(`Hoy haces: ${D.ejercicios[clave].nombre}`); }); return; }
     if (Object.keys(ds).some((k) => k.startsWith('pd'))) { accionesPersonal(ds); return; }
     if (ds.check) { const [dia, i] = ds.check.split(':'); marcarEjercicio(dia, Number(i)); }
     else if ('desmarcar' in ds) { E.activa = null; guardar(); refrescar(); }
