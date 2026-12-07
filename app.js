@@ -690,7 +690,8 @@
         ${seccion('Punto de partida')}${tarjetasEnfoque(enfoqueElegido)}
         ${seccion('Días por semana')}<div class="bloque-dias"><div class="dias-num">${DIAS_POSIBLES.map((n) => `<button data-pd-crear="${n}" ${ef.dias[n] ? '' : 'disabled'}>${n}</button>`).join('')}</div>
         <div class="pd-repartos">${DIAS_POSIBLES.filter((n) => ef.dias[n]).map((n) => `<div><b>${n} días</b><span>${ef.dias[n].map((t) => esc(TIPOS_DIA[t.split('*')[0]].nombre)).join(', ')}</span></div>`).join('')}</div>
-        <p class="nota-dias">Toca el número de días para crearla.</p></div>` };
+        <p class="nota-dias">Toca el número de días para crearla.</p></div>
+        <div class="block" style="text-align:center"><button class="enlace-suave" data-pd-importar>${ic('square_arrow_down')}¿Te han pasado una rutina? Impórtala</button></div>` };
     }
     const r = rutinaPersonal(pp); usarColor(E.familia === 'personal' ? colorDia(rutina().dias[0].id) : 'lima');
     const { vol, av } = avisosPersonal(r); const efA = pp.enfoque || 'equilibrada';
@@ -715,8 +716,9 @@
         <button class="pd-anadir" data-pd-anadir-ej="${k}">${ic('plus_circle_fill')}Añadir ejercicio</button></div>`;
     });
     if (pp.dias.length < 6) html += `<button class="pd-anadir-dia" data-pd-anadir-dia>${ic('plus')}Añadir día</button>`;
-    html += `<div class="block"><button class="boton-grande" data-pd-usar>${ic('checkmark_alt')}${E.familia === 'personal' ? 'Ya la estás usando' : 'Usar mi rutina'}</button>
-      <div style="text-align:center;margin-top:10px"><button class="enlace-peligro" data-pd-reset>Empezar de cero</button></div></div>`;
+    html += `<div class="block"><button class="boton-grande secundario pd-compartir" data-pd-compartir>${ic('square_arrow_up')}Compartir mi rutina</button></div>
+      <div class="block" style="margin-top:0"><button class="boton-grande" data-pd-usar>${ic('checkmark_alt')}${E.familia === 'personal' ? 'Ya la estás usando' : 'Usar mi rutina'}</button>
+      <div class="pd-pie"><button class="enlace-suave" data-pd-importar>${ic('square_arrow_down')}Importar otra rutina</button><button class="enlace-peligro" data-pd-reset>Empezar de cero</button></div></div>`;
     return { titulo: 'Mi rutina', atras: true, html };
   }
   const muscTxt = (ej, n = 2) => `<span class="m-p">${esc(nombresMusculos(ej.principal, n))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, n))}</span>` : ''}`;
@@ -748,8 +750,45 @@
     if (E.activa && /^personal_/.test(E.activa.diaId)) E.activa = null; // los ejercicios del día han cambiado
     instalarPersonal(E); guardar(); refrescar();
   }
+  // ---------------------------------------------------------------- MI RUTINA: compartir por enlace
+  // La rutina va codificada en el propio enlace (después de #, que el navegador no envía a ningún servidor).
+  const b64e = (t) => btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const b64d = (t) => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
+  const codigoRutina = (pp) => b64e(JSON.stringify({ v: 1, e: pp.enfoque || 'equilibrada', d: pp.dias.map((d) => [d.tipo, d.ejercicios.map((x) => [x.hueco, x.ej, x.series])]) }));
+  // lee un enlace o un código y comprueba todo: tipos de día, ejercicios que existen y que encajan en su hueco, series de 1 a 6
+  function leerCodigo(txt) {
+    try {
+      const m = String(txt).match(/rutina=([A-Za-z0-9_-]+)/); const o = JSON.parse(b64d(m ? m[1] : String(txt).trim()));
+      if (o.v !== 1 || !Array.isArray(o.d) || !o.d.length || o.d.length > 6) return null;
+      const dias = o.d.map(([tipo, ejs]) => { if (!TIPOS_DIA[tipo] || !Array.isArray(ejs)) throw new Error('tipo');
+        return { tipo, ejercicios: ejs.filter(([h, ej]) => D.ejercicios[ej] && D.ejercicios[ej].hueco === h).slice(0, 10)
+          .map(([h, ej, n]) => ({ hueco: h, ej, series: Math.max(1, Math.min(6, Number(n) || 4)) })) }; });
+      if (dias.some((d) => !d.ejercicios.length)) return null;
+      return { enfoque: ENFOQUES[o.e] ? o.e : 'equilibrada', dias, base: JSON.stringify(dias) };
+    } catch (_) { return null; }
+  }
+  async function compartirRutina() {
+    const url = `${location.origin}${location.pathname}#rutina=${codigoRutina(E.personal)}`;
+    const texto = `Te paso mi rutina de entreno (${E.personal.dias.map((d) => TIPOS_DIA[d.tipo].nombre).join(', ')}). Ábrela con la app Entrenador: ${url}`;
+    if (navigator.share) { try { await navigator.share({ title: 'Mi rutina', text: texto }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(texto); aviso('Enlace copiado: pégalo en WhatsApp'); } catch (_) { app.dialog.alert(esc(url), 'Copia este enlace'); }
+  }
+  function ofrecerImportar(pp) {
+    const ios = /iPhone|iPad/.test(navigator.userAgent); const enSafari = ios && !navigator.standalone;
+    const txt = `${pp.dias.length} días: ${esc(pp.dias.map((d) => TIPOS_DIA[d.tipo].nombre).join(', '))}.${E.personal ? ' Sustituirá tu rutina personalizada actual.' : ''}`
+      + (enSafari ? '<br><br>Estás en Safari. Si usas la app desde la pantalla de inicio, copia el enlace y pégalo allí en Mi rutina, Importar rutina.' : '');
+    app.dialog.confirm(txt, 'Te han pasado una rutina', () => {
+      E.personal = pp; E.familia = 'personal'; E.dias = pp.dias.length; cambioPersonal(); navegar('/personal/'); aviso('Rutina importada: ya la estás usando'); });
+  }
+  function importarDesdeTexto() {
+    app.dialog.prompt('Pega aquí el enlace que te han pasado.', 'Importar rutina', (txt) => {
+      const pp = leerCodigo(txt); if (!pp) { aviso('Ese enlace no es una rutina válida'); return; } ofrecerImportar(pp); });
+  }
+
   function accionesPersonal(ds) {
     const pp = E.personal;
+    if ('pdCompartir' in ds) { compartirRutina(); return; }
+    if ('pdImportar' in ds) { importarDesdeTexto(); return; }
     if (ds.pdCrear) { E.personal = plantillaPersonal(Number(ds.pdCrear), enfoqueElegido); cambioPersonal(); return; }
     if (ds.pdEnfoque) { enfoqueElegido = ds.pdEnfoque; refrescar(); return; }
     if (ds.pdReenfoque || ds.pdRedias) {
@@ -862,6 +901,7 @@
   const ruta = (path, nombre) => ({ path, async({ to, resolve }) { resolve({ content: construir(nombre, to.params) }); } });
   const app = new Framework7({
     el: '#app', name: 'Entrenador', theme: 'ios', darkMode: true, colors: { primary: HEX.rosa },
+    dialog: { buttonOk: 'Aceptar', buttonCancel: 'Cancelar' },
     view: { browserHistory: false, iosSwipeBack: true },
     routes: [ruta('/', 'hoy'), ruta('/historial/', 'historial'), ruta('/cuerpo/', 'cuerpo'), ruta('/ajustes/', 'ajustes'), ruta('/personal/', 'personal'), ruta('/elegir/:dia/:idx/', 'elegir'), ruta('/anadir/:dia/', 'anadir'), ruta('/similar/:dia/:idx/', 'similar'),
       ruta('/dia/:id/', 'dia'), ruta('/ej/:clave/:dia/:idx/', 'ej'), ruta('/sesion/', 'sesion'), ruta('/resumen/:id/', 'resumen')],
@@ -876,7 +916,7 @@
   app.views.create('#view-cuerpo', { url: '/cuerpo/' });
 
   // ---------------------------------------------------------------- eventos
-  const SEL = '[data-similar-sel],[data-pd-enfoque],[data-pd-reenfoque],[data-pd-redias],[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
+  const SEL = '[data-pd-compartir],[data-pd-importar],[data-similar-sel],[data-pd-enfoque],[data-pd-reenfoque],[data-pd-redias],[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest(SEL); if (!t) return;
     const ds = t.dataset; if (t.tagName === 'A') ev.preventDefault();
@@ -928,4 +968,7 @@
     rd.readAsText(f);
   }
   guardar(); if (E.activa) pedirPantallaEncendida();
+  const enlaceRutina = location.hash.match(/rutina=([A-Za-z0-9_-]+)/);
+  if (enlaceRutina) { history.replaceState(null, '', location.pathname); const pp = leerCodigo(enlaceRutina[1]);
+    setTimeout(() => (pp ? ofrecerImportar(pp) : aviso('El enlace de rutina no es válido')), 700); }
 })();
