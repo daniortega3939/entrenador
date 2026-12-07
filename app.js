@@ -664,14 +664,26 @@
       <div style="text-align:center;margin-top:10px"><button class="enlace-peligro" data-pd-reset>Empezar de cero</button></div></div>`;
     return { titulo: 'Mi rutina', atras: true, html };
   }
+  const tarjetaOpcion = (ej, attrs, on, nota = '') => `<button class="ej-card pd-opcion ${on ? 'on' : ''}" ${attrs}>
+      <span class="ec-fig">${animacion(ej, 'mini')}</span><span class="ec-info"><b>${esc(ej.nombre)}</b>
+      <span class="ec-musc"><span class="m-p">${esc(nombresMusculos(ej.principal, 2))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, 2))}</span>` : ''}</span>
+      <span class="ec-receta"><span>${esc(ej.equipo)}</span>${nota ? `<span class="pd-nota">${esc(nota)}</span>` : ''}</span></span>
+      <span class="marcar-ej ${on ? 'on' : ''}">${ic(on ? 'checkmark_alt' : 'plus')}</span></button>`;
+  // añadir: todos los ejercicios que encajan en ese tipo de día, agrupados por hueco y con su figura
+  function pAnadir({ dia }) {
+    const k = Number(dia); const d = E.personal && E.personal.dias[k]; if (!d) return { titulo: 'Añadir', atras: true, html: '' };
+    const enDia = new Set(d.ejercicios.map((x) => x.ej)); const enSemana = new Set(E.personal.dias.flatMap((x) => x.ejercicios.map((y) => y.ej)));
+    const huecos = [...new Set([...TIPOS_DIA[d.tipo].huecos, ...TIPOS_DIA[d.tipo].extra])];
+    const html = `<div class="pd-elegir-cab">Ejercicios que encajan en un día de <b>${esc(TIPOS_DIA[d.tipo].nombre)}</b>. Toca uno para añadirlo.</div>
+      ${huecos.map((h) => `${seccion(HUECO_NOMBRE[h])}<div class="ej-lista">${ejerciciosDe(h).map((ej) =>
+        tarjetaOpcion(ej, `data-pd-anadir-sel="${k}:${h}:${ej.clave}"`, false, enDia.has(ej.clave) ? 'Ya está en este día' : enSemana.has(ej.clave) ? 'Ya está en otro día' : '')).join('')}</div>`).join('')}`;
+    return { titulo: 'Añadir ejercicio', atras: true, html };
+  }
   function pElegir({ dia, idx }) {
     const d = E.personal && E.personal.dias[Number(dia)]; const x = d && d.ejercicios[Number(idx)];
     if (!x) return { titulo: 'Elegir', atras: true, html: '' };
     const html = `<div class="pd-elegir-cab">Ejercicios que encajan en <b>${esc(HUECO_NOMBRE[x.hueco])}</b> (${esc(TIPOS_DIA[d.tipo].nombre)}).</div>
-      <div class="ej-lista">${ejerciciosDe(x.hueco).map((ej) => `<button class="ej-card pd-opcion ${ej.clave === x.ej ? 'on' : ''}" data-pd-escoger="${dia}:${idx}:${ej.clave}">
-        <span class="ec-fig">${animacion(ej, 'mini')}</span><span class="ec-info"><b>${esc(ej.nombre)}</b>
-        <span class="ec-musc"><span class="m-p">${esc(nombresMusculos(ej.principal, 2))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, 2))}</span>` : ''}</span>
-        <span class="ec-receta"><span>${esc(ej.equipo)}</span></span></span><span class="marcar-ej ${ej.clave === x.ej ? 'on' : ''}">${ic('checkmark_alt')}</span></button>`).join('')}</div>`;
+      <div class="ej-lista">${ejerciciosDe(x.hueco).map((ej) => tarjetaOpcion(ej, `data-pd-escoger="${dia}:${idx}:${ej.clave}"`, ej.clave === x.ej)).join('')}</div>`;
     return { titulo: HUECO_NOMBRE[x.hueco], atras: true, html };
   }
   function cambioPersonal() {
@@ -689,10 +701,10 @@
       app.actions.create({ buttons: [[{ text: 'Tipo de día', label: true }, ...Object.entries(TIPOS_DIA).map(([t, info]) => ({ text: info.nombre, bold: pp.dias[k].tipo === t,
         onClick: () => { const usados = new Set(pp.dias.flatMap((d, j) => (j === k ? [] : d.ejercicios.map((x) => x.ej)))); pp.dias[k] = diaPersonal(t, usados); cambioPersonal(); } }))],
       [{ text: 'Cancelar', color: 'red' }]] }).open(); return; }
-    if (ds.pdAnadirEj) { const k = Number(ds.pdAnadirEj); const d = pp.dias[k]; const opciones = [...new Set([...TIPOS_DIA[d.tipo].huecos, ...TIPOS_DIA[d.tipo].extra])];
-      app.actions.create({ buttons: [[{ text: `Ejercicios que encajan en ${TIPOS_DIA[d.tipo].nombre}`, label: true }, ...opciones.map((h) => ({ text: HUECO_NOMBRE[h],
-        onClick: () => { const usados = new Set(pp.dias.flatMap((dd) => dd.ejercicios.map((x) => x.ej))); d.ejercicios.push({ hueco: h, ej: elegirEj(h, usados), series: PESADO.has(h) ? 4 : 3 }); cambioPersonal(); } }))],
-      [{ text: 'Cancelar', color: 'red' }]] }).open(); return; }
+    if (ds.pdAnadirEj) { navegar(`/anadir/${ds.pdAnadirEj}/`); return; }
+    if (ds.pdAnadirSel) { const [k, h, clave] = ds.pdAnadirSel.split(':');
+      pp.dias[Number(k)].ejercicios.push({ hueco: h, ej: clave, series: PESADO.has(h) ? 4 : 3 }); cambioPersonal(); app.views.current.router.back();
+      aviso(`Añadido: ${D.ejercicios[clave].nombre}`); return; }
     if (ds.pdMas) { const k = Number(ds.pdMas);
       app.actions.create({ buttons: [[
         ...(k > 0 ? [{ text: 'Subir este día', onClick: () => { [pp.dias[k - 1], pp.dias[k]] = [pp.dias[k], pp.dias[k - 1]]; cambioPersonal(); } }] : []),
@@ -741,7 +753,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pedirPantallaEncendida(); if (tIntervalo) pintarDescanso(); } });
 
   // ---------------------------------------------------------------- páginas y navegación
-  const PANTALLAS = { personal: pPersonal, elegir: pElegir, hoy: pHoy, dia: pDia, ej: pEjercicio, sesion: pSesion, resumen: pResumen, historial: pHistorial, cuerpo: pCuerpo, ajustes: pAjustes };
+  const PANTALLAS = { personal: pPersonal, elegir: pElegir, anadir: pAnadir, hoy: pHoy, dia: pDia, ej: pEjercicio, sesion: pSesion, resumen: pResumen, historial: pHistorial, cuerpo: pCuerpo, ajustes: pAjustes };
   function navbar(c) {
     return `<div class="navbar ${c.grande ? 'navbar-large' : ''}"><div class="navbar-bg"></div><div class="navbar-inner sliding">
       ${c.atras ? '<div class="left"><a href="#" class="link back"><i class="icon icon-back"></i><span class="if-not-md">Atrás</span></a></div>' : ''}
@@ -783,7 +795,7 @@
   const app = new Framework7({
     el: '#app', name: 'Entrenador', theme: 'ios', darkMode: true, colors: { primary: HEX.rosa },
     view: { browserHistory: false, iosSwipeBack: true },
-    routes: [ruta('/', 'hoy'), ruta('/historial/', 'historial'), ruta('/cuerpo/', 'cuerpo'), ruta('/ajustes/', 'ajustes'), ruta('/personal/', 'personal'), ruta('/elegir/:dia/:idx/', 'elegir'),
+    routes: [ruta('/', 'hoy'), ruta('/historial/', 'historial'), ruta('/cuerpo/', 'cuerpo'), ruta('/ajustes/', 'ajustes'), ruta('/personal/', 'personal'), ruta('/elegir/:dia/:idx/', 'elegir'), ruta('/anadir/:dia/', 'anadir'),
       ruta('/dia/:id/', 'dia'), ruta('/ej/:clave/:dia/:idx/', 'ej'), ruta('/sesion/', 'sesion'), ruta('/resumen/:id/', 'resumen')],
     on: {
       pageInit(page) { tras(page.el); },
@@ -796,7 +808,7 @@
   app.views.create('#view-cuerpo', { url: '/cuerpo/' });
 
   // ---------------------------------------------------------------- eventos
-  const SEL = '[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
+  const SEL = '[data-pd-anadir-sel],[data-pd-crear],[data-pd-series],[data-pd-quitar],[data-pd-escoger],[data-pd-tipo],[data-pd-anadir-ej],[data-pd-mas],[data-pd-anadir-dia],[data-pd-usar],[data-pd-reset],[data-check],[data-desmarcar],[data-elegir],[data-musculo],[data-modo-cuerpo],[data-periodo],[data-empezar],[data-dias],[data-familia],[data-hecho],[data-paso],[data-ir-ej],[data-ej-hecho],[data-saltar],[data-terminar],[data-cancelar],[data-t],[data-exportar],[data-borrar-todo],[data-borrar-sesion]';
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest(SEL); if (!t) return;
     const ds = t.dataset; if (t.tagName === 'A') ev.preventDefault();

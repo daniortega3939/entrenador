@@ -631,3 +631,6 @@ button.ej-card { width: 100%; border: 0; font: inherit; text-align: left; color:
 .pd-series { white-space: nowrap; }
 .ej-card.pd-opcion.on .ec-info b { color: #fff; text-decoration: none; }
 .ej-card.pd-opcion.on .anim { opacity: 1; }
+
+.pd-nota { background: rgba(255,214,10,.14) !important; color: #ffd60a !important; }
+.ej-card.pd-opcion .marcar-ej:not(.on) .f7-icons { color: var(--gris); font-size: 18px; }
