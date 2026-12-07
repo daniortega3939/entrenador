@@ -640,3 +640,31 @@ button.ej-card { width: 100%; border: 0; font: inherit; text-align: left; color:
 .ciclo span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 99px; font-size: 13px; font-weight: 700; background: rgba(255,255,255,.05); }
 .ciclo i { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 900;
   background: var(--c); color: #000; }
+
+/* ---------- Mi rutina: punto de partida ---------- */
+.enfoques { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px; }
+.enfoque { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border: 0; border-radius: 20px; text-align: left; font: inherit; color: #fff; cursor: pointer;
+  background: var(--tarjeta); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.06); transition: transform .4s var(--muelle), box-shadow .3s, background .3s; }
+.enfoque.active-state { transform: scale(.96); transition-duration: .12s; }
+.enfoque .ef-ic { width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--tarjeta-2); margin-bottom: 4px; }
+.enfoque .ef-ic .f7-icons { font-size: 18px; }
+.enfoque b { font-size: 15px; line-height: 1.2; } .enfoque > span:last-child { font-size: 12px; color: var(--gris); line-height: 1.3; }
+.enfoque.on { box-shadow: inset 0 0 0 2px var(--ec), 0 10px 26px -12px var(--ec); background: color-mix(in srgb, var(--ec) 12%, var(--tarjeta)); }
+.enfoque.on .ef-ic { background: var(--ec); color: #000; }
+.e-equilibrada { --ec: #a6ff00; } .e-inferior { --ec: #ff9f0a; } .e-superior { --ec: #00e5ff; } .e-completo { --ec: #bf5af2; }
+.dias-num button[disabled] { opacity: .3; pointer-events: none; }
+.pd-repartos { display: grid; gap: 6px; margin-top: 14px; }
+.pd-repartos div { display: grid; grid-template-columns: 54px 1fr; gap: 8px; font-size: 13px; line-height: 1.35; }
+.pd-repartos b { color: #fff; } .pd-repartos span { color: var(--gris); }
+.pd-partida { margin: 6px 16px 12px; padding: 14px; border-radius: 22px; background: var(--tarjeta); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.pd-partida-cab { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: var(--gris); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
+.pd-partida-cab em { font-style: normal; text-transform: none; letter-spacing: 0; font-size: 12px; padding: 3px 8px; border-radius: 99px; background: rgba(255,214,10,.14); color: #ffd60a; }
+.pd-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.pd-chips::-webkit-scrollbar { display: none; }
+.pd-chips button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 0; border-radius: 99px; background: var(--tarjeta-2); color: #fff;
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.pd-chips button .f7-icons { font-size: 14px; }
+.pd-chips button.on { background: #fff; color: #000; }
+.pd-chips button[disabled] { opacity: .3; pointer-events: none; }
+.pd-chips-dias { margin-top: 8px; }
+.entra .enfoque { animation: subir .5s var(--suave) both; } .entra .enfoque:nth-child(2) { animation-delay: .04s; } .entra .enfoque:nth-child(3) { animation-delay: .08s; } .entra .enfoque:nth-child(4) { animation-delay: .12s; }
