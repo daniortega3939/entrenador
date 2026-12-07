@@ -476,8 +476,10 @@
       <div class="block block-strong inset"><div class="cifras"><div><b>${seriesHechas(s)}<small class="suave">/${b ? series(b.d) : seriesHechas(s)}</small></b>series</div>${min >= 1 ? `<div><b>${min}</b>minutos</div>` : ''}</div></div>`;
     if (s.records && s.records.length) html += `<div class="hecho-hoy">${ic('star_fill')}<span>Récord en ${s.records.map(esc).join(', ')}</span></div>`;
     const filas = s.ejercicios.map((x) => item({ media: `<i class="f7-icons marca-ok">checkmark_circle_fill</i>`, titulo: esc(D.ejercicios[x.ej] ? D.ejercicios[x.ej].nombre : x.ej),
+      sub: D.ejercicios[x.ej] ? `<span class="pd-musc">${muscTxt(D.ejercicios[x.ej])}</span>` : '',
       texto: x.series.some((z) => z.reps) ? `<span class="marcas">${x.series.map(marca).join('   ')}</span>` : `${x.series.length} series` }));
-    if (b) for (const e of b.d.ejercicios) if (!s.ejercicios.some((x) => x.ej === e.ej)) filas.push(item({ media: `<i class="f7-icons suave">circle</i>`, titulo: `<span class="suave">${esc(D.ejercicios[e.ej].nombre)}</span>`, texto: 'No hecho' }));
+    if (b) for (const e of b.d.ejercicios) if (!s.ejercicios.some((x) => x.ej === e.ej)) filas.push(item({ media: `<i class="f7-icons suave">circle</i>`, titulo: `<span class="suave">${esc(D.ejercicios[e.ej].nombre)}</span>`,
+      sub: `<span class="pd-musc" style="opacity:.6">${muscTxt(D.ejercicios[e.ej])}</span>`, texto: 'No hecho' }));
     html += seccion('Lo que hiciste') + lista(filas, 'media-list lista-ej');
     html += `<div class="block" style="text-align:center"><button class="enlace-peligro" data-borrar-sesion="${s.id}">Borrar este entreno</button></div>`;
     return { titulo: b ? nombreCorto(b.d) : 'Entreno', atras: true, html };
@@ -692,7 +694,7 @@
           <button class="pd-mini" data-pd-mas="${k}" aria-label="Más opciones">${ic('ellipsis')}</button></div>
         ${d.ejercicios.map((x, i) => { const ej = D.ejercicios[x.ej]; if (!ej) return '';
           return `<div class="pd-ej"><a href="/elegir/${k}/${i}/" class="pd-ej-fig">${animacion(ej, 'mini')}</a>
-            <a href="/elegir/${k}/${i}/" class="pd-ej-txt"><small>${esc(HUECO_NOMBRE[x.hueco])}</small><b>${esc(ej.nombre)}</b><span>Cambiar ${ic('chevron_right')}</span></a>
+            <a href="/elegir/${k}/${i}/" class="pd-ej-txt"><small>${esc(HUECO_NOMBRE[x.hueco])}</small><b>${esc(ej.nombre)}</b><span class="pd-musc">${muscTxt(ej)}</span><span>Cambiar ${ic('chevron_right')}</span></a>
             <div class="pd-stepper"><button data-pd-series="${k}:${i}:-1" aria-label="Menos series">${ic('minus')}</button><b>${x.series}</b><button data-pd-series="${k}:${i}:1" aria-label="Más series">${ic('plus')}</button></div>
             <button class="pd-quitar" data-pd-quitar="${k}:${i}" aria-label="Quitar">${ic('xmark')}</button></div>`; }).join('')}
         <button class="pd-anadir" data-pd-anadir-ej="${k}">${ic('plus_circle_fill')}Añadir ejercicio</button></div>`;
@@ -702,6 +704,7 @@
       <div style="text-align:center;margin-top:10px"><button class="enlace-peligro" data-pd-reset>Empezar de cero</button></div></div>`;
     return { titulo: 'Mi rutina', atras: true, html };
   }
+  const muscTxt = (ej, n = 2) => `<span class="m-p">${esc(nombresMusculos(ej.principal, n))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, n))}</span>` : ''}`;
   const tarjetaOpcion = (ej, attrs, on, nota = '') => `<button class="ej-card pd-opcion ${on ? 'on' : ''}" ${attrs}>
       <span class="ec-fig">${animacion(ej, 'mini')}</span><span class="ec-info"><b>${esc(ej.nombre)}</b>
       <span class="ec-musc"><span class="m-p">${esc(nombresMusculos(ej.principal, 2))}</span>${ej.secundario.length ? `<span class="m-s">, ${esc(nombresMusculos(ej.secundario, 2))}</span>` : ''}</span>
